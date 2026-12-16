@@ -19,11 +19,11 @@ Everything runs on GitHub’s servers. You only need the GitHub app or a mobile 
 ### Render a video
 1. Open the repository on github.com (mobile browser: tap **⋯ → Desktop site** if the *Run workflow* button is hidden) or in the GitHub app.
 2. **Actions** tab → **Render video** → **Run workflow**.
-3. Pick the branch `claude/beautiful-sagan-gldz3f` and the options:
+3. Pick the branch `main` (after the pull request is merged) and the options:
    - **Composition** — `KojaKnots` (silent v2), `KojaKnotsNarrated`, or `KojaKnotsV1`.
    - **Narration source** (narrated only) — `placeholder` (beeps, timing test, free) · `edge` (Microsoft Edge voice, internal testing only, free) · `import` (your own MP3/WAV, e.g. ElevenLabs) · `google` (Chirp 3 HD, **billable**).
-   - **I approve billable Google TTS usage** — leave **off** unless you intend to pay for Google audio. When off, a `google` run only prints the character count and stops.
-   - **Max characters** — hard cap for billable text per run (default 1500; the full script is ~656 characters).
+   - **I approve billable Google TTS usage** — leave **off** unless you intend to pay for Google audio. When off, a `google` run only checks the credentials (free voice list), prints the character count and stops.
+   - **Max characters** — hard cap for billable text per run (1–1500, default 1500; the full script is ~656 characters).
    - **Sound effects** — off by default.
    - **Output scale** — `0.5` for a fast low-res check, `1` for full 1080×1920.
 4. Wait for the green tick (about 10–20 min at full size). Open the run → scroll to **Artifacts** → tap the artifact to download a `.zip` containing the MP4, the QA report, and (narrated) the timeline and audio clips. Most phones open the zip in Files / Google Files.
@@ -39,6 +39,8 @@ Upload one file per scene to `projects/koja-knots/audio-import/` named by scene 
 ---
 
 ## 🔑 Google Cloud Text-to-Speech setup (one time, for `google`)
+**Android, step by step (recommended): [`docs/GOOGLE_CLOUD_SETUP_ANDROID.md`](docs/GOOGLE_CLOUD_SETUP_ANDROID.md)**, including a *free* credential test. Short version:
+
 Chirp 3 HD voices are **billable** (check current pricing on Google’s Text-to-Speech pricing page; a full run is ~656 characters, cached clips are never re-billed in the same cache).
 
 1. In Google Cloud Console (works in a mobile browser): create or choose a project and make sure **billing** is enabled.
@@ -88,6 +90,7 @@ npm run typecheck
 npm run qa                        # geometry/timing QA → out/qa/qa_report.md
 npm run stills                    # start/mid/end stills + contact sheets → out/checkpoints/KojaKnots/
 npm run vo:plan -- --provider google            # character count / cache status, no synthesis
+npx tsx engine/voiceover/cli.ts check-google    # free: verifies Google credentials + voice, no synthesis
 npm run vo:build -- --provider placeholder      # free timing test
 npm run vo:build -- --provider google --confirm-billable --char-limit 800   # billable
 npm run render:silent             # out/koja-v2-silent.mp4

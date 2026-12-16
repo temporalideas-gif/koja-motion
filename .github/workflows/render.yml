@@ -1,4 +1,7 @@
-# Manually triggered: generate narration (optional) and render a KOJA video.
+# Manually triggered only (workflow_dispatch): generate narration (optional) and render a KOJA video.
+# Safe defaults: no paid API calls unless tts_provider=google AND the approval box is ticked;
+# char limit 1500/run; read-only token; Google secrets only exposed to google runs; artifacts
+# contain only the MP4, QA report, timeline/manifest/usage JSON and audio clips (never credentials).
 # Run it from the GitHub app / mobile browser: Actions → "Render video" → Run workflow.
 # The MP4 is attached to the run as a downloadable artifact (Artifacts section at the bottom of the run page).
 #
@@ -26,7 +29,7 @@ on:
         type: boolean
         default: false
       char_limit:
-        description: 'Max characters sent to a billable provider in this run'
+        description: 'Max characters sent to a billable provider in this run (1-1500)'
         type: string
         default: '1500'
       enable_sfx:
@@ -57,10 +60,19 @@ jobs:
       NARRATED: ${{ inputs.composition == 'KojaKnotsNarrated' }}
       TTS_PROVIDER: ${{ inputs.tts_provider }}
       TTS_CHAR_LIMIT: ${{ inputs.char_limit }}
-      TTS_CONFIRM_BILLABLE: ${{ inputs.confirm_billable && 'true' || 'false' }}
+      # Billable synthesis is only ever confirmed for a google run with the approval box ticked.
+      TTS_CONFIRM_BILLABLE: ${{ inputs.tts_provider == 'google' && inputs.confirm_billable && 'true' || 'false' }}
       HAS_SA_KEY: ${{ secrets.GCP_SA_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Validate inputs
+        run: |
+          if ! [[ "$TTS_CHAR_LIMIT" =~ ^[0-9]+$ ]] || [ "$TTS_CHAR_LIMIT" -lt 1 ] || [ "$TTS_CHAR_LIMIT" -gt 1500 ]; then
+            echo "::error::char_limit must be a whole number from 1 to 1500 (got '$TTS_CHAR_LIMIT')."; exit 1
+          fi
 
       - uses: actions/setup-node@v4
         with:
@@ -77,23 +89,33 @@ jobs:
         if: env.NARRATED == 'true' && inputs.tts_provider == 'edge'
         run: pipx install edge-tts || pip install --user edge-tts
 
-      - name: Stop if billable audio is not approved
-        if: env.NARRATED == 'true' && inputs.tts_provider == 'google' && !inputs.confirm_billable
-        run: |
-          npx tsx engine/voiceover/cli.ts plan --project "$PROJECT" --provider google | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "::error::Google TTS is billable. Re-run with 'I approve billable Google TTS usage' ticked. Nothing was generated."
-          exit 1
-
       - name: Google auth (service account)
         if: env.NARRATED == 'true' && inputs.tts_provider == 'google' && env.HAS_SA_KEY == 'true'
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
+          # The temporary credentials file is outside the uploaded artifact paths and removed at job end.
+          cleanup_credentials: true
+
+      - name: Google credentials check (free, no synthesis)
+        if: env.NARRATED == 'true' && inputs.tts_provider == 'google'
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          GOOGLE_CLOUD_PROJECT: ${{ secrets.GOOGLE_CLOUD_PROJECT }}
+        run: |
+          npx tsx engine/voiceover/cli.ts check-google --project "$PROJECT" | tee -a "$GITHUB_STEP_SUMMARY"
+          npx tsx engine/voiceover/cli.ts plan --project "$PROJECT" --provider google | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Stop if billable audio is not approved
+        if: env.NARRATED == 'true' && inputs.tts_provider == 'google' && !inputs.confirm_billable
+        run: |
+          echo "::error::Google TTS is billable. Credentials were checked (free); no audio was generated. Re-run with 'I approve billable Google TTS usage' ticked to synthesise."
+          exit 1
 
       - name: Check environment
         run: node scripts/check-env.mjs --tts ${{ env.NARRATED == 'true' && inputs.tts_provider || 'none' }}
         env:
-          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ inputs.tts_provider == 'google' && env.NARRATED == 'true' && secrets.GOOGLE_TTS_API_KEY || '' }}
 
       - name: Restore narration cache
         if: env.NARRATED == 'true'
@@ -107,8 +129,8 @@ jobs:
       - name: Build narration + timeline
         if: env.NARRATED == 'true'
         env:
-          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
-          GOOGLE_CLOUD_PROJECT: ${{ secrets.GOOGLE_CLOUD_PROJECT }}
+          GOOGLE_TTS_API_KEY: ${{ inputs.tts_provider == 'google' && secrets.GOOGLE_TTS_API_KEY || '' }}
+          GOOGLE_CLOUD_PROJECT: ${{ inputs.tts_provider == 'google' && secrets.GOOGLE_CLOUD_PROJECT || '' }}
         run: |
           npx tsx engine/voiceover/cli.ts plan  --project "$PROJECT" --provider "$TTS_PROVIDER"
           npx tsx engine/voiceover/cli.ts build --project "$PROJECT" --provider "$TTS_PROVIDER" ${{ inputs.enable_sfx && '--sfx' || '' }}

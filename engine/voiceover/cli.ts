@@ -5,6 +5,7 @@
 //   tsx engine/voiceover/cli.ts generate --project ... [--provider P] [--confirm-billable] [--char-limit N] [--force]
 //   tsx engine/voiceover/cli.ts resolve  --project ... [--sfx]
 //   tsx engine/voiceover/cli.ts build    (= generate + resolve)
+//   tsx engine/voiceover/cli.ts check-google --project ...   (free: verifies credentials + voice, no synthesis)
 //
 // Providers: google (billable; Chirp 3 HD), edge (testing), import (files), placeholder (timing tests).
 // Env: TTS_PROVIDER, TTS_CHAR_LIMIT (default 1500), TTS_CONFIRM_BILLABLE=true,
@@ -16,7 +17,7 @@ import type {ClipMeasure, ProviderId} from '../timeline/types';
 import {DEFAULT_AUDIO, solveTimeline} from '../timeline/solve';
 import {audioDir, loadProject, LoadedProject, manifestPath, outDir, publicRel, timelinePath, usagePath} from './project';
 import {peakDb, probeDuration, requireTools} from './media';
-import {googleProvider} from './providers/google';
+import {googleProvider, listGoogleVoices} from './providers/google';
 import {edgeProvider} from './providers/edge';
 import {placeholderProvider} from './providers/placeholder';
 import type {SynthesisProvider} from './providers/types';
@@ -165,16 +166,28 @@ const resolve = (p: LoadedProject) => {
   for (const w of tl.warnings) console.log(`WARNING: ${w}`);
 };
 
+// Free Google check: credentials work and the configured voice exists. Makes no synthesis request.
+const checkGoogle = async (p: LoadedProject) => {
+  const g = p.spec.voice?.google;
+  if (!g) throw new Error('voice.google is not configured');
+  const voices = await listGoogleVoices(g.languageCode);
+  const chirp = voices.filter((v) => v.includes('Chirp3-HD'));
+  console.log(`Google credentials OK · ${voices.length} ${g.languageCode} voices (${chirp.length} Chirp 3 HD) · no audio synthesised, nothing billed`);
+  if (!voices.includes(g.name)) throw new Error(`configured voice ${g.name} not offered; Chirp 3 HD voices: ${chirp.join(', ') || 'none'}`);
+  console.log(`voice ${g.name}: available`);
+};
+
 const main = async () => {
   const p = loadProject(opt('project', 'projects/koja-knots/project.json')!);
   if (cmd === 'plan') plan(p);
+  else if (cmd === 'check-google') await checkGoogle(p);
   else if (cmd === 'generate') await generate(p);
   else if (cmd === 'resolve') resolve(p);
   else if (cmd === 'build') {
     await generate(p);
     resolve(p);
   } else {
-    console.log('usage: cli.ts plan|generate|resolve|build --project <project.json> [--provider google|edge|import|placeholder] [--confirm-billable] [--char-limit N] [--sfx] [--force]');
+    console.log('usage: cli.ts plan|check-google|generate|resolve|build --project <project.json> [--provider google|edge|import|placeholder] [--confirm-billable] [--char-limit N] [--sfx] [--force]');
     process.exit(2);
   }
 };
