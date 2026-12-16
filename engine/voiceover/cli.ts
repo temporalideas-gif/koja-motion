@@ -16,7 +16,7 @@ import path from 'node:path';
 import type {ClipMeasure, ProviderId} from '../timeline/types';
 import {DEFAULT_AUDIO, solveTimeline} from '../timeline/solve';
 import {audioDir, loadProject, LoadedProject, manifestPath, outDir, publicRel, timelinePath, usagePath} from './project';
-import {peakDb, probeDuration, requireTools} from './media';
+import {peakDb, probeDuration, requireTools, silenceBounds} from './media';
 import {googleProvider, listGoogleVoices} from './providers/google';
 import {edgeProvider} from './providers/edge';
 import {placeholderProvider} from './providers/placeholder';
@@ -150,6 +150,9 @@ const resolve = (p: LoadedProject) => {
     const abs = path.join(p.root, 'public', c.file);
     if (!fs.existsSync(abs)) throw new Error(`manifest references missing file ${c.file}`);
     c.durationSec = probeDuration(abs);
+    const sb = silenceBounds(abs, p.spec.audio?.silenceDb ?? DEFAULT_AUDIO.silenceDb, c.durationSec);
+    c.leadSilenceSec = sb.lead;
+    c.trailSilenceSec = sb.trail;
   }
   const spec = flag('sfx') ? {...p.spec, sfx: p.spec.sfx ? {...p.spec.sfx, enabled: true} : undefined} : p.spec;
   let sfxDurations: Record<string, number> | undefined;
@@ -162,6 +165,7 @@ const resolve = (p: LoadedProject) => {
   const narr = tl.audio.filter((a) => a.kind === 'narration');
   console.log(`timeline: ${path.relative(p.root, timelinePath(p))} · ${tl.durationInFrames} frames (${(tl.durationInFrames / tl.fps).toFixed(2)} s) · ${narr.length} narration clips · sfx ${spec.sfx?.enabled ? 'on' : 'off'}`);
   for (const s of tl.scenes) console.log(`  ${s.id} start ${s.start} dur ${s.duration} stretch ${s.stretch} pauses ${JSON.stringify(s.pauses)}`);
+  for (const c of Object.values(m.clips)) if ((c.leadSilenceSec ?? 0) + (c.trailSilenceSec ?? 0) > 0.05) console.log(`  ${c.sceneId} clip ${c.durationSec.toFixed(2)} s · silence lead ${c.leadSilenceSec} s / trail ${c.trailSilenceSec} s${spec.audio?.trimSilence === false ? '' : ' (trimmed at playback)'}`);
   if (narr.some((a) => a.placeholder)) console.log('WARNING: placeholder narration — timing test only, not for publication');
   for (const w of tl.warnings) console.log(`WARNING: ${w}`);
 };

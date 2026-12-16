@@ -10,7 +10,7 @@ export interface SolveOptions {
   sfxDurations?: Record<string, number>;
 }
 
-export const DEFAULT_AUDIO = {tailPadFrames: 8, minGapFrames: 6, peakTargetDb: -1, narrationVolume: 1};
+export const DEFAULT_AUDIO = {tailPadFrames: 8, minGapFrames: 6, peakTargetDb: -1, narrationVolume: 1, trimSilence: true, silenceDb: -45, keepPadSec: 0.06};
 
 export const cueFrame = (scene: {src: [number, number]; cues?: Record<string, number>}, cue: string): number => {
   if (cue === 'start') return scene.src[0];
@@ -53,11 +53,18 @@ export const solveTimeline = (p: ProjectSpec, opts: SolveOptions = {}): Resolved
     const clip = opts.clips?.[s.id];
     let narrLocal = 0;
     let narrFrames = 0;
+    let trimBefore = 0;
 
     if (clip && s.narration) {
       const cueC = cueFrame(s, s.narration.cue);
       const offset = Math.max(0, s.narration.offset ?? 0);
-      narrFrames = Math.ceil(clip.durationSec * fps);
+      // Speech span: optionally skip measured leading/trailing silence (never time-stretched).
+      const trim = audioSpec.trimSilence !== false;
+      const pad = audioSpec.keepPadSec ?? 0.06;
+      const lead = trim ? Math.max(0, (clip.leadSilenceSec ?? 0) - pad) : 0;
+      const trail = trim ? Math.max(0, (clip.trailSilenceSec ?? 0) - pad) : 0;
+      trimBefore = Math.floor(lead * fps);
+      narrFrames = Math.ceil(Math.max(0.1, clip.durationSec - trail) * fps) - trimBefore;
       const sceneEndNeeded = (st: number, ps: Pause[]) => localOf(from, st, ps, cueC) + offset + narrFrames + audioSpec.tailPadFrames;
       // 1. slow the action (never beyond maxStretch)
       const maxS = Math.max(stretch, s.maxStretch ?? stretch);
@@ -84,7 +91,7 @@ export const solveTimeline = (p: ProjectSpec, opts: SolveOptions = {}): Resolved
     scenes.push({id: s.id, method: s.method, caption: s.caption, review: !!s.review, start: t, duration, src: [from, to], stretch, pauses, cues});
 
     if (clip && s.narration) {
-      audio.push({kind: 'narration', sceneId: s.id, file: clip.file, start: t + narrLocal, durationFrames: narrFrames, volume: audioSpec.narrationVolume * clip.gain, text: clip.text, placeholder: clip.placeholder, peakDb: clip.peakDb});
+      audio.push({kind: 'narration', sceneId: s.id, file: clip.file, start: t + narrLocal, durationFrames: narrFrames, trimBefore, volume: audioSpec.narrationVolume * clip.gain, text: clip.text, placeholder: clip.placeholder, peakDb: clip.peakDb});
     }
     t += duration;
   }
