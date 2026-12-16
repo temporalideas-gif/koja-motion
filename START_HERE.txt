@@ -1,0 +1,1 @@
+Upload/extract this package into the root of your GitHub repository. Open the repository in Claude Code. Send: “Read CLAUDE.md and STORYBOARD.md, inspect the reference video and keyframes, then implement the project. Start by verifying the knot geometry and rendering the storyboard checkpoints. Do not render the final video until I approve the checkpoints.”
