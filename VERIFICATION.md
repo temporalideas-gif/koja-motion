@@ -63,3 +63,9 @@ the bottom, point on the right pointing up.
 Geometry is an interpretation of the visible topology. **No knot is claimed correct, and no
 strength claim is made.** Shots A03, A04, B02, B03 (and, more weakly, A05, B04) need your
 review against the source before final production rendering.
+
+## Preview approval (2026-12-16)
+The checkpoints were approved **for preview rendering only**, using the routing assumptions
+above (A-1, A-2, A-3, B-1, B-2, B-3) unchanged. These concerns remain **unresolved** and the
+preview (`preview/koja-2-cara-ikat-mata-kail_PREVIEW.mp4`) is **not approved for publication**.
+Approved revisions applied: step indicators removed; no QA/REVIEW overlays in the export.

@@ -1,7 +1,7 @@
 # KOJA Fishing — “2 Cara Ikat Mata Kail” (Remotion)
 
 1080×1920, 30 fps, 960 frames (32 s). Original SVG geometry only; no source footage is rendered.
-**Status: visual checkpoints awaiting approval. Do not render the final video before approval** (CLAUDE.md).
+**Status: preview rendered (`preview/`, approved for preview only — not for publication).** Unresolved topology: see `VERIFICATION.md`.
 
 ## Structure
 | Path | Role |
@@ -27,8 +27,7 @@ npm run typecheck
 npx tsx scripts/qa.ts                 # geometry QA (exit 1 on failure)
 node scripts/render-checkpoints.mjs   # QA stills + contact sheets in out/checkpoints/
 npm run studio                        # interactive preview
-# After checkpoint approval only:
-npm run preview                       # out/preview.mp4 (half resolution)
+npm run preview                       # out/preview.mp4 (1080x1920, H.264, no QA overlay)
 npm run render                        # out/koja-2-cara-ikat-mata-kail.mp4 (full 1080x1920 H.264)
 ```
 `KojaKnotsQA` is the same composition with the scene/frame/REVIEW badge; the final render uses `KojaKnots`.

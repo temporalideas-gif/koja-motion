@@ -1,6 +1,6 @@
 import React from 'react';
 import {COLORS, FONT, LAYOUT} from '../theme';
-import {METHOD_TITLE, Scene, stepIndex} from '../timeline';
+import {METHOD_TITLE, Scene} from '../timeline';
 import {prog} from '../geometry/vec';
 
 export const Header: React.FC<{scene: Scene; frame: number; methodStart: number}> = ({scene, frame, methodStart}) => {
@@ -20,13 +20,10 @@ export const Header: React.FC<{scene: Scene; frame: number; methodStart: number}
 
 export const Caption: React.FC<{scene: Scene; frame: number}> = ({scene, frame}) => {
   const t = prog(frame, scene.from, scene.from + 10);
-  const {index, total} = stepIndex(scene);
+  // Step indicator removed (approved revision); caption text keeps its previous vertical position.
   return (
-    <div style={{position: 'absolute', left: LAYOUT.marginX, top: LAYOUT.captionTop, width: 780, fontFamily: FONT, opacity: t, transform: `translateY(${(1 - t) * 16}px)`}}>
-      <div style={{color: COLORS.line, fontSize: 28, fontWeight: 700, letterSpacing: 3}}>
-        {String(index).padStart(2, '0')} / {String(total).padStart(2, '0')}
-      </div>
-      <div style={{color: COLORS.text, fontSize: 64, fontWeight: 700, marginTop: 8, lineHeight: 1.1}}>{scene.caption}</div>
+    <div style={{position: 'absolute', left: LAYOUT.marginX, top: LAYOUT.captionTop + 42, width: 780, fontFamily: FONT, opacity: t, transform: `translateY(${(1 - t) * 16}px)`}}>
+      <div style={{color: COLORS.text, fontSize: 64, fontWeight: 700, lineHeight: 1.1}}>{scene.caption}</div>
     </div>
   );
 };
