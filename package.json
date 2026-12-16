@@ -1,0 +1,27 @@
+{
+  "name": "koja-motion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KOJA Fishing — 2 Cara Ikat Mata Kail (Remotion motion graphics)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "stills": "node scripts/render-checkpoints.mjs",
+    "preview": "remotion render src/index.ts KojaKnots out/preview.mp4 --scale=0.5 --crf=28",
+    "render": "remotion render src/index.ts KojaKnots out/koja-2-cara-ikat-mata-kail.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
