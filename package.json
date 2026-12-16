@@ -1,0 +1,36 @@
+{
+  "name": "koja-motion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KOJA Fishing \u2014 2 Cara Ikat Mata Kail (Remotion motion graphics)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "check:env": "node scripts/check-env.mjs",
+    "qa": "tsx scripts/qa.ts",
+    "stills": "node scripts/render-checkpoints.mjs KojaKnots",
+    "vo:plan": "tsx engine/voiceover/cli.ts plan --project projects/koja-knots/project.json",
+    "vo:generate": "tsx engine/voiceover/cli.ts generate --project projects/koja-knots/project.json",
+    "vo:resolve": "tsx engine/voiceover/cli.ts resolve --project projects/koja-knots/project.json",
+    "vo:build": "tsx engine/voiceover/cli.ts build --project projects/koja-knots/project.json",
+    "render:silent": "remotion render src/index.ts KojaKnots out/koja-v2-silent.mp4 --codec=h264 --crf=18",
+    "render:narrated": "remotion render src/index.ts KojaKnotsNarrated out/koja-v2-narrated.mp4 --codec=h264 --crf=18 --audio-codec=aac",
+    "render:v1": "remotion render src/index.ts KojaKnotsV1 out/koja-v1-approved-silent.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "google-auth-library": "9.15.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}
