@@ -107,4 +107,11 @@ export const buildB = (f: number): LineState => {
   return {pts: join(main, eye, leg, wraps, catmull(tail, 3)), arrows};
 };
 
+/** Vertical extent of the knot (bight top to the eye) at a canonical frame — used by camera QA. */
+export const knotExtentB = (f: number): [number, number] => {
+  const k = prog(f, B_TIMES.tightStart, B_TIMES.tightEnd);
+  const top = helixB(k).yAt(0);
+  return [top - lerp(25, 12, k) - 6, 785];
+};
+
 export const B_INTERNAL = {helixB, G};

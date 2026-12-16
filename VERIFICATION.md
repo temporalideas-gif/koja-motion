@@ -69,3 +69,21 @@ The checkpoints were approved **for preview rendering only**, using the routing 
 above (A-1, A-2, A-3, B-1, B-2, B-3) unchanged. These concerns remain **unresolved** and the
 preview (`preview/koja-2-cara-ikat-mata-kail_PREVIEW.mp4`) is **not approved for publication**.
 Approved revisions applied: step indicators removed; no QA/REVIEW overlays in the export.
+
+## v2 revision (motion pacing, camera, narration engine) — 2026-12-16
+**Topology is unchanged.** v2 only remaps *time* (stretch, end holds, narration pauses) and
+adds a camera (zoom about a focus point + small pan). Line/hook geometry is evaluated on the
+same canonical animation clock as v1, so every routing assumption above is carried over as is.
+- Automated check (`scripts/qa.ts`): per scene, the crossing structure and the final turn count
+  (A = 11, B = 5) are identical to v1; there are no polyline gaps, no teleporting, and the knot core stays
+  inside the safe stage area at every zoom level.
+- **A-1, A-2, A-3, B-1, B-2 and B-3 remain UNRESOLVED.** The camera zoom makes the assumed routing
+  *more* visible (notably the B-1 bight at the top of the doubled line and the A-1 middle
+  transition), so these shots need review against the source before anything is published.
+- The caption “Bentuk loop” became “Buat lengkungan” (“Bentuk loop ganda” → “Buat lengkungan ganda”).
+  No topology claim is attached to the wording.
+- The narrated version has been tested with **placeholder tones only**. Real speech has not been
+  generated (no billable audio without approval), so narration timing must be re-checked
+  with `scripts/qa.ts --mix` once real audio exists.
+- Status: v2 silent preview (`preview/koja-2-cara-ikat-mata-kail_v2-silent_PREVIEW.mp4`) is
+  **for review only — not finalized or approved for publication.**

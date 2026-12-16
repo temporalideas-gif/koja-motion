@@ -1,33 +1,98 @@
 # KOJA Fishing — “2 Cara Ikat Mata Kail” (Remotion)
 
-1080×1920, 30 fps, 960 frames (32 s). Original SVG geometry only; no source footage is rendered.
-**Status: preview rendered (`preview/`, approved for preview only — not for publication).** Unresolved topology: see `VERIFICATION.md`.
+1080×1920 · 30 fps · original SVG geometry only (no source footage is rendered).
+**Status: preview stage — not approved for publication.** Unresolved knot topology is tracked in `VERIFICATION.md`.
 
-## Structure
+## Versions (compositions)
+| Composition | What it is | Length |
+|---|---|---|
+| `KojaKnotsV1` | **Frozen approved preview** (v1): silent, 32 s, original captions. Kept for reference/regression. | 960 f (32.0 s) |
+| `KojaKnots` | **v2 silent**: subtle camera zoom during threading/wrapping, ~1.8 s hold on each finished knot, “Buat lengkungan” captions, slower/eased pacing. Same topology as v1. | 1058 f (35.3 s) |
+| `KojaKnotsNarrated` | v2 driven by narration audio: timeline stretches/pauses so each spoken line fits its animation event. Needs `npm run vo:build` first. | depends on audio |
+
+---
+
+## 📱 Run everything from your phone (no local installs)
+
+Everything runs on GitHub’s servers. You only need the GitHub app or a mobile browser.
+
+### Render a video
+1. Open the repository on github.com (mobile browser: tap **⋯ → Desktop site** if the *Run workflow* button is hidden) or in the GitHub app.
+2. **Actions** tab → **Render video** → **Run workflow**.
+3. Pick the branch `claude/beautiful-sagan-gldz3f` and the options:
+   - **Composition** — `KojaKnots` (silent v2), `KojaKnotsNarrated`, or `KojaKnotsV1`.
+   - **Narration source** (narrated only) — `placeholder` (beeps, timing test, free) · `edge` (Microsoft Edge voice, internal testing only, free) · `import` (your own MP3/WAV, e.g. ElevenLabs) · `google` (Chirp 3 HD, **billable**).
+   - **I approve billable Google TTS usage** — leave **off** unless you intend to pay for Google audio. When off, a `google` run only prints the character count and stops.
+   - **Max characters** — hard cap for billable text per run (default 1500; the full script is ~656 characters).
+   - **Sound effects** — off by default.
+   - **Output scale** — `0.5` for a fast low-res check, `1` for full 1080×1920.
+4. Wait for the green tick (about 10–20 min at full size). Open the run → scroll to **Artifacts** → tap the artifact to download a `.zip` containing the MP4, the QA report, and (narrated) the timeline and audio clips. Most phones open the zip in Files / Google Files.
+
+Artifacts are kept for 14 days. The run page’s **Summary** shows resolution/duration and the QA report.
+
+### Or ask Claude Code
+From a Claude Code session on this repository you can say e.g. *“run the Render video workflow for KojaKnots”*; it dispatches the workflow through the GitHub API and gives you the run link.
+
+### Use your own narration (ElevenLabs or any MP3/WAV)
+Upload one file per scene to `projects/koja-knots/audio-import/` named by scene id: `A01.mp3 … A06.mp3, B01.mp3 … B06.mp3` (`.wav .m4a .flac .ogg` also work). On the phone: GitHub → that folder → **Add file → Upload files**. Then run the workflow with **Narration source = import**.
+
+---
+
+## 🔑 Google Cloud Text-to-Speech setup (one time, for `google`)
+Chirp 3 HD voices are **billable** (check current pricing on Google’s Text-to-Speech pricing page; a full run is ~656 characters, cached clips are never re-billed in the same cache).
+
+1. In Google Cloud Console (works in a mobile browser): create or choose a project and make sure **billing** is enabled.
+2. **APIs & Services → Library → “Cloud Text-to-Speech API” → Enable.**
+3. Choose **one** credential type:
+   - **A. API key (simplest):** *APIs & Services → Credentials → Create credentials → API key*. Then **Edit key → API restrictions → Restrict key → Cloud Text-to-Speech API** → Save. Copy the key.
+   - **B. Service account:** *IAM & Admin → Service accounts → Create*. No project role is required to call Text-to-Speech, but the account must belong to the billing-enabled project (if calls are refused, add the role *Service Usage Consumer*). Open it → **Keys → Add key → JSON** — a file downloads. Open it and copy all of its text.
+4. In GitHub: repository **Settings → Secrets and variables → Actions → New repository secret**:
+   - Option A: name `GOOGLE_TTS_API_KEY`, value = the key.
+   - Option B: name `GCP_SA_KEY`, value = the full JSON text; optionally `GOOGLE_CLOUD_PROJECT` = project id.
+5. Delete the downloaded JSON from your phone afterwards. **Never commit keys or JSON files to the repository** (`.gitignore` blocks `.env` and common credential file names, but do not rely on it).
+
+Voice: `id-ID-Chirp3-HD-Charon` (set in `projects/koja-knots/project.json → voice.google.name`; any `id-ID-Chirp3-HD-*` voice can be used).
+
+---
+
+## How the narration engine works (`engine/`)
+Reusable across projects: a project is one JSON file (`projects/<id>/project.json`).
+
+1. **Per-scene narration** — each scene has `narration.text` and a `cue` (an animation event, e.g. `wrapStart`) plus optional `offset`.
+2. **Generate (cache-first)** — each clip is cached under `public/voiceover/<id>/audio/<scene>-<hash>` where the hash covers provider + voice settings + text. Unchanged lines are never re-synthesised (and never re-billed). Billable providers need explicit confirmation and respect `TTS_CHAR_LIMIT`; usage is logged to `usage.json`.
+3. **Measure** — durations via FFprobe, peaks via FFmpeg (gain only ever attenuates to −1 dBFS).
+4. **Solve timeline** — audio is never time-stretched (natural speech speed). If a line is longer than its animation, the scene’s animation is first slowed (up to `maxStretch`), then a pause is inserted at `extendAt`. Clips start on their cue, never overlap (`minGapFrames`) and end before the scene ends (`tailPadFrames`). Output: `timeline.json`, read by the `KojaKnotsNarrated` composition.
+5. **Optional SFX** — `sfx.enabled` / `--sfx`, events tied to cues, off by default.
+
 | Path | Role |
 |---|---|
-| `src/theme.ts` | Colours, stroke widths, layout zones, stage scale |
-| `src/timeline.ts` | Scene list (frames, Indonesian captions, review flags) |
-| `src/geometry/hook.ts` | Hook geometry (3D eye ring, shank, bend), threading axis |
-| `src/geometry/helix.ts` | Wrap helix, tail hold point, wrap timing |
-| `src/geometry/methodA.ts` / `methodB.ts` | Line topology + motion per method. One continuous polyline per frame |
-| `src/geometry/vec.ts` | Deterministic math, centripetal Catmull-Rom, easing |
-| `src/render/DepthScene.tsx` | Depth/occlusion: line + hook segments depth-sorted, outlined crossings |
-| `src/components/*` | Static hook point, arrows, header/caption, QA overlay |
-| `scripts/qa.ts` | Per-frame geometry QA → `out/checkpoints/qa_report.md` |
-| `scripts/render-checkpoints.mjs` | Start/mid/end stills per scene + contact sheets |
-| `VERIFICATION.md` | Source-motion analysis, turn counts, **unresolved topology** |
-| `checkpoints/` | Committed review set (contact sheets, key stills, QA report) |
+| `projects/koja-knots/project.json` | v2 scenes, captions, cues, narration, camera keys, voice, audio, sfx |
+| `projects/koja-knots/project.v1.json` | Frozen v1 timeline (approved preview) |
+| `engine/timeline/*` | Pure timeline solver + output→animation frame mapping + camera interpolation |
+| `engine/voiceover/cli.ts` | `plan` · `generate` · `resolve` · `build` |
+| `engine/voiceover/providers/*` | `google` (REST, API key or ADC), `edge` (edge-tts CLI), `placeholder`; `import` is built into the CLI |
+| `src/geometry/*` | Hook + line geometry per method (canonical animation clock — unchanged topology) |
+| `src/render/DepthScene.tsx` | Depth-sorted, outlined line/hook segments (occlusion) |
+| `src/camera.ts` | Zoom about a focus point that keeps its screen position (+ optional pan) |
+| `src/KojaKnots.tsx`, `src/Root.tsx` | Composition and the three versions |
+| `scripts/qa.ts` | Per-frame QA (continuity, topology, zoom, safe area, captions, holds, narration sync/overlap/peak, `--mix` file check) |
+| `scripts/check-env.mjs` | Node / Remotion / FFmpeg / FFprobe / Chromium / fonts / TTS-credential check (never prints secrets) |
+| `.github/workflows/render.yml` | Manual “Render video” workflow |
 
-## Commands
+## Commands (desktop / Claude Code / CI)
 ```bash
-npm install
-export REMOTION_BROWSER=/path/to/chrome-headless-shell   # optional; else Remotion downloads one
+npm ci
+cp .env.example .env              # local only; fill in if using google
+npm run check:env                 # add: -- --tts google   or   -- --render
 npm run typecheck
-npx tsx scripts/qa.ts                 # geometry QA (exit 1 on failure)
-node scripts/render-checkpoints.mjs   # QA stills + contact sheets in out/checkpoints/
-npm run studio                        # interactive preview
-npm run preview                       # out/preview.mp4 (1080x1920, H.264, no QA overlay)
-npm run render                        # out/koja-2-cara-ikat-mata-kail.mp4 (full 1080x1920 H.264)
+npm run qa                        # geometry/timing QA → out/qa/qa_report.md
+npm run stills                    # start/mid/end stills + contact sheets → out/checkpoints/KojaKnots/
+npm run vo:plan -- --provider google            # character count / cache status, no synthesis
+npm run vo:build -- --provider placeholder      # free timing test
+npm run vo:build -- --provider google --confirm-billable --char-limit 800   # billable
+npm run render:silent             # out/koja-v2-silent.mp4
+npm run render:narrated           # out/koja-v2-narrated.mp4 (after vo:build)
+npx tsx scripts/qa.ts --mix out/koja-v2-narrated.mp4   # audio peak + onset sync on the rendered file
+npm run render:v1                 # frozen approved v1
 ```
-`KojaKnotsQA` is the same composition with the scene/frame/REVIEW badge; the final render uses `KojaKnots`.
+Set `REMOTION_BROWSER=/path/to/chrome-headless-shell` to use an existing browser; otherwise Remotion downloads one.

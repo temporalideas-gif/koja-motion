@@ -1,31 +1,46 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {COLORS, H, LAYOUT, STAGE, W} from './theme';
-import {sceneAt} from './timeline';
+import {AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+import {COLORS, H, LAYOUT, W} from './theme';
 import {DepthScene} from './render/DepthScene';
 import {HookPoint} from './components/HookStatic';
 import {ArrowLayer} from './components/ArrowLayer';
 import {Caption, Header, QAOverlay} from './components/Typography';
-import {EYE, hookBodyPolyline, ringPolyline} from './geometry/hook';
-import {buildA} from './geometry/methodA';
-import {buildB, B0} from './geometry/methodB';
-import {prog} from './geometry/vec';
+import {hookBodyPolyline, ringPolyline} from './geometry/hook';
+import {lineFor} from './geometry/lineFor';
+import {locate, stageOpacity} from '../engine/timeline/remap';
+import type {ResolvedTimeline} from '../engine/timeline/types';
+import {cameraState, cameraTransform} from './camera';
+import {fontsReady} from './fonts';
 
-export interface KojaProps {
+export type KojaProps = {
+  timeline: ResolvedTimeline;
   qa?: boolean;
-}
+  /** Render audio tracks (narration / sfx) present in the timeline. */
+  withAudio?: boolean;
+  note?: string;
+};
 
 const RING = ringPolyline();
 const BODY = hookBodyPolyline();
 
-export const lineAt = (frame: number) => (frame < B0 ? buildA(frame) : buildB(frame));
 
-export const KojaKnots: React.FC<KojaProps> = ({qa = false}) => {
+const useFonts = () => {
+  const [handle] = React.useState(() => delayRender('fonts'));
+  React.useEffect(() => {
+    fontsReady.then(() => continueRender(handle)).catch((e) => {
+      console.error(e);
+      continueRender(handle);
+    });
+  }, [handle]);
+};
+
+export const KojaKnots: React.FC<KojaProps> = ({timeline, qa = false, withAudio = false, note}) => {
+  useFonts();
   const frame = useCurrentFrame();
-  const scene = sceneAt(frame);
-  const line = lineAt(frame);
-  // Reset between methods only: dip the stage to background and back (no camera move).
-  const stage = frame < B0 ? 1 - prog(frame, 470, 479) : prog(frame, B0, B0 + 8);
+  const {scene, method, canonical} = locate(timeline, frame);
+  const cam = cameraState(method.camera, canonical);
+  const line = lineFor(scene.method, canonical);
+  const stage = stageOpacity(timeline, frame);
   const {stageTop: st, stageBottom: sb} = LAYOUT;
 
   return (
@@ -43,22 +58,29 @@ export const KojaKnots: React.FC<KojaProps> = ({qa = false}) => {
           </mask>
         </defs>
         <g opacity={stage} mask="url(#stageMask)">
-          <g transform={`translate(${EYE[0]} ${STAGE.eyeScreenY}) scale(${STAGE.scale}) translate(${-EYE[0]} ${-EYE[1]})`}>
-          <HookPoint />
-          <DepthScene
-            strands={[
-              {pts: BODY, kind: 'hook'},
-              {pts: RING, kind: 'hook'},
-              {pts: line.pts, kind: 'line'},
-            ]}
-          />
-          <ArrowLayer arrows={line.arrows} frame={frame} />
+          <g transform={cameraTransform(cam)}>
+            <HookPoint />
+            <DepthScene
+              strands={[
+                {pts: BODY, kind: 'hook'},
+                {pts: RING, kind: 'hook'},
+                {pts: line.pts, kind: 'line'},
+              ]}
+            />
+            <ArrowLayer arrows={line.arrows} frame={canonical} />
           </g>
         </g>
       </svg>
-      <Header scene={scene} frame={frame} methodStart={scene.method === 'A' ? 0 : B0} />
+      <Header method={method} frame={frame} />
       <Caption scene={scene} frame={frame} />
-      {qa ? <QAOverlay scene={scene} frame={frame} /> : null}
+      {withAudio
+        ? timeline.audio.map((a, i) => (
+            <Sequence key={i} from={a.start} durationInFrames={a.durationFrames} layout="none">
+              <Audio src={staticFile(a.file)} volume={a.volume} />
+            </Sequence>
+          ))
+        : null}
+      {qa ? <QAOverlay scene={scene} frame={frame} canonical={canonical} zoom={cam.zoom} note={note} /> : null}
     </AbsoluteFill>
   );
 };

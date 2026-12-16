@@ -140,5 +140,12 @@ export const buildA = (f: number): LineState => {
   return {pts, arrows};
 };
 
+/** Vertical extent of the knot (wraps + loop) at a canonical frame — used by camera QA. */
+export const knotExtentA = (f: number): [number, number] => {
+  const k = prog(f, A_TIMES.tightStart, A_TIMES.tightEnd);
+  const wb = helixA(k).yAt(A_TURNS.total);
+  return [WRAP_TOP - 58, lerp(1225, wb + 15, k) + 10];
+};
+
 // Exposed for QA.
 export const A_INTERNAL = {helixA, AX, WRAP_TOP, loopEye, sub};

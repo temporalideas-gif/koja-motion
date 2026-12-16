@@ -9,7 +9,16 @@
     "skipLibCheck": true,
     "esModuleInterop": true,
     "allowImportingTsExtensions": false,
-    "lib": ["DOM", "ES2020"]
+    "lib": [
+      "DOM",
+      "ES2020"
+    ],
+    "resolveJsonModule": true
   },
-  "include": ["src", "scripts"]
+  "include": [
+    "src",
+    "scripts",
+    "engine",
+    "projects"
+  ]
 }

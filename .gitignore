@@ -1,3 +1,16 @@
 node_modules/
 out/
 .remotion/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*service-account*.json
+*-sa.json
+*.credentials.json
+gha-creds-*.json
+credentials/
+
+# Generated voice-over cache and timelines (regenerate with npm run vo:build)
+public/voiceover/
