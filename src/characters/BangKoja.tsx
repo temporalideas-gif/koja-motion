@@ -152,7 +152,7 @@ export const HeadFront: React.FC<{cx: number; cy: number; R: number; e: Expressi
 );
 
 /** Silver fish (generic, original shape) centred at (x, y), facing left. */
-const Fish: React.FC<{x: number; y: number; L: number}> = ({x, y, L}) => {
+export const Fish: React.FC<{x: number; y: number; L: number}> = ({x, y, L}) => {
   const h = L * 0.5;
   return (
     <g strokeLinejoin="round">
@@ -226,10 +226,10 @@ export const BangKojaFront: React.FC<{pose: FrontPose; e?: Expression}> = ({pose
 };
 
 /** Side view (facing right) holding a rod, line running from the rod tip. */
-export const BangKojaFishing: React.FC<{lineTo?: [number, number]}> = ({lineTo = [330, 40]}) => {
+export const BangKojaFishing: React.FC<{lineTo?: [number, number] | null; surprised?: boolean; rodTip?: [number, number]}> = ({lineTo = [330, 40], surprised = false, rodTip = [340, -500]}) => {
   const hx = 70;
   const hy = -214;
-  const tip: [number, number] = [340, -500];
+  const tip = rodTip;
   return (
     <g>
       {/* back leg, front leg */}
@@ -254,7 +254,7 @@ export const BangKojaFishing: React.FC<{lineTo?: [number, number]}> = ({lineTo =
       <circle cx={hx + 18} cy={hy + 10} r={18} fill={SILVER} stroke={O} strokeWidth={OW} />
       <circle cx={hx + 18} cy={hy + 10} r={6} fill={COLORS.hookDark} />
       {/* line (KOJA lime) */}
-      <path d={`M ${tip[0]} ${tip[1]} Q ${tip[0] + 10} ${(tip[1] + lineTo[1]) / 2} ${lineTo[0]} ${lineTo[1]}`} fill="none" stroke={LIME} strokeWidth={3.5} />
+      {lineTo ? <path d={`M ${tip[0]} ${tip[1]} Q ${tip[0] + 10} ${(tip[1] + lineTo[1]) / 2} ${lineTo[0]} ${lineTo[1]}`} fill="none" stroke={LIME} strokeWidth={3.5} /> : null}
       {/* neck + head (profile, facing right) */}
       <rect x={-6} y={-300} width={28} height={14} fill={SKIN} />
       <g>
@@ -266,7 +266,11 @@ export const BangKojaFishing: React.FC<{lineTo?: [number, number]}> = ({lineTo =
         <circle cx={40} cy={-344} r={6} fill={O} />
         <path d="M 22 -350 L 32 -338 L 48 -336 L 56 -348 L 48 -360 L 30 -362 Z" fill={GLASS} fillOpacity={0.14} stroke={GLASS} strokeWidth={3.5} strokeLinejoin="round" />
         <path d="M 22 -352 L -10 -356" stroke={GLASS} strokeWidth={3.2} strokeLinecap="round" />
-        <path d="M 38 -318 Q 48 -312 56 -320" fill="none" stroke={O} strokeWidth={5} strokeLinecap="round" />
+        {surprised ? (
+          <ellipse cx={48} cy={-316} rx={7} ry={10} fill="#6B2B2B" stroke={O} strokeWidth={4} />
+        ) : (
+          <path d="M 38 -318 Q 48 -312 56 -320" fill="none" stroke={O} strokeWidth={5} strokeLinecap="round" />
+        )}
       </g>
       {/* front arm to the rod */}
       <Limb x={20} y={-252} a1={65} a2={-20} l1={48} l2={56} w={30} fill={JACKET} handFill={SKIN} />

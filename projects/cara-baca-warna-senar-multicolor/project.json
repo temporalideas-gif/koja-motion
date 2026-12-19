@@ -1,6 +1,6 @@
 {
   "id": "cara-baca-warna-senar-multicolor",
-  "version": "draft-1",
+  "version": "draft-2",
   "fps": 30,
   "width": 1080,
   "height": 1920,
@@ -14,56 +14,24 @@
           "at": 0,
           "zoom": 1.0,
           "focus": [
-            537,
-            846
+            540,
+            1100
           ]
         },
         {
           "at": 112,
-          "zoom": 1.12,
+          "zoom": 1.05,
           "focus": [
-            537,
-            846
+            540,
+            1100
           ]
         },
         {
           "at": 150,
           "zoom": 1.0,
           "focus": [
-            537,
-            846
-          ]
-        },
-        {
-          "at": 545,
-          "zoom": 1.0,
-          "focus": [
             540,
-            970
-          ]
-        },
-        {
-          "at": 592,
-          "zoom": 1.25,
-          "focus": [
-            540,
-            970
-          ]
-        },
-        {
-          "at": 690,
-          "zoom": 1.25,
-          "focus": [
-            540,
-            970
-          ]
-        },
-        {
-          "at": 732,
-          "zoom": 1.0,
-          "focus": [
-            540,
-            970
+            1100
           ]
         }
       ]
@@ -153,11 +121,27 @@
       "stretch": 0.87
     },
     {
-      "id": "S06",
+      "id": "S05B",
       "method": "T",
       "src": [
         690,
-        899
+        879
+      ],
+      "caption": "Ingat Warna Saat Ikan Makan",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Ikan menyambar? Ingat warnanya, lalu turunkan lagi ke warna yang sama.",
+        "cue": "start",
+        "offset": 6
+      },
+      "stretch": 0.9
+    },
+    {
+      "id": "S06",
+      "method": "T",
+      "src": [
+        880,
+        1089
       ],
       "caption": "Berapa Meter Senarmu?",
       "maxStretch": 1,
@@ -172,8 +156,8 @@
       "id": "END",
       "method": "T",
       "src": [
-        900,
-        1004
+        1090,
+        1194
       ],
       "caption": "KOJA Fishing | Kenali Senarmu"
     }

@@ -1,6 +1,22 @@
-# Review — “Cara Baca Warna Senar Multicolor” (draft-1)
+# Review — “Cara Baca Warna Senar Multicolor” (draft-2)
 
-Status: **checkpoints for review. Not approved for preview rendering or publication.**
+Status: **draft-2 silent preview for review** (`preview/cara-baca-warna-senar-multicolor_draft2-silent_PREVIEW.mp4`,
+35.7 s). Not approved for publication. No Google narration generated.
+
+## Draft-2 changes (approved direction: character + evaluate against the original)
+The user approved the Bang Koja character (concept v3) and asked to evaluate the plan against the original.
+| Change | Why (from the original) |
+|---|---|
+| **Real multicolour line**: 5 colours (lime, blue, orange, pink, yellow), one per interval, lime at the free end | The original's whole point is a visibly striped line; silver bands on a lime line did not read as “multicolour” (draft-1 deviation 2) |
+| **Bang Koja** holds the line's free end (S01–S02, “?” in S01), stands in a boat with the rod (S04–S05B), points / thumbs-up (S06/END) | The original is character-led; our character is original (styled after the KOJA owner), nothing from the reel is copied |
+| The line leaves the **rod tip** (S04–S05B); the dashed reference line became the **water surface** | Physically consistent: colours pay out through the rod tip into the water, as in the original's jigging shots |
+| **New scene S05B “Ingat Warna Saat Ikan Makan”** (190 canonical frames, 90 %): fish strikes the lure → “INGAT WARNA INI” → fish lifted out → line drops back until the same colour change reaches the surface → “WARNA YANG SAMA” | Fills the content gap (draft-1 deviation 0): the original's main practical point (22–27 s) |
+| S05 zoom removed; S01 zoom 1.05 about [540,1100] | Keeps the character's head/rod and feet inside the stage |
+| Duration **35.7 s** silent (was 30.0) | +5.7 s for S05B; GPT's 30 s target is exceeded on purpose |
+
+Still open: “10 METER” stays an example interval (check the packaging of the line that will be named); colours are
+illustrative, not a specific product's colour order.
+
 Source: `storyboard.gpt.json` (GPT package, saved unchanged). The reference reel (56.3 s, 720×1280,
 illustrated characters) was supplied in the session and checked frame by frame. It is **not stored in
 this public repository**, and none of its frames, characters, overlay text or audio are used. Our
