@@ -1,0 +1,201 @@
+{
+  "id": "cara-baca-warna-senar-multicolor",
+  "version": "draft-1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "methodFade": 8,
+  "methods": [
+    {
+      "id": "T",
+      "title": "Cara Baca Warna Senar Multicolor",
+      "camera": [
+        {
+          "at": 0,
+          "zoom": 1.0,
+          "focus": [
+            537,
+            846
+          ]
+        },
+        {
+          "at": 112,
+          "zoom": 1.12,
+          "focus": [
+            537,
+            846
+          ]
+        },
+        {
+          "at": 150,
+          "zoom": 1.0,
+          "focus": [
+            537,
+            846
+          ]
+        },
+        {
+          "at": 545,
+          "zoom": 1.0,
+          "focus": [
+            540,
+            970
+          ]
+        },
+        {
+          "at": 592,
+          "zoom": 1.25,
+          "focus": [
+            540,
+            970
+          ]
+        },
+        {
+          "at": 690,
+          "zoom": 1.25,
+          "focus": [
+            540,
+            970
+          ]
+        },
+        {
+          "at": 732,
+          "zoom": 1.0,
+          "focus": [
+            540,
+            970
+          ]
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "method": "T",
+      "src": [
+        0,
+        119
+      ],
+      "caption": "Kenapa Senar Beda Warna?",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Kenapa senar pancing punya banyak warna?",
+        "cue": "start",
+        "offset": 6
+      },
+      "stretch": 0.88
+    },
+    {
+      "id": "S02",
+      "method": "T",
+      "src": [
+        120,
+        269
+      ],
+      "caption": "Warna Jadi Penanda",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Warna bisa menjadi penanda jarak pada senar.",
+        "cue": "start",
+        "offset": 6
+      },
+      "stretch": 0.86
+    },
+    {
+      "id": "S03",
+      "method": "T",
+      "src": [
+        270,
+        389
+      ],
+      "caption": "Cek Interval Warna",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Cek dulu interval warna pada kemasan senar.",
+        "cue": "start",
+        "offset": 6
+      },
+      "stretch": 0.91
+    },
+    {
+      "id": "S04",
+      "method": "T",
+      "src": [
+        390,
+        539
+      ],
+      "caption": "Amati Saat Jigging",
+      "maxStretch": 1,
+      "cues": {
+        "descentStart": 460
+      },
+      "narration": {
+        "text": "Saat jigging, amati pergantian warna senar.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S05",
+      "method": "T",
+      "src": [
+        540,
+        689
+      ],
+      "caption": "Hitung Segmen Warna",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Jika satu interval sepuluh meter, dua segmen sekitar dua puluh meter.",
+        "cue": "start",
+        "offset": 6
+      },
+      "stretch": 0.87
+    },
+    {
+      "id": "S06",
+      "method": "T",
+      "src": [
+        690,
+        899
+      ],
+      "caption": "Berapa Meter Senarmu?",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Berapa meter tiap pergantian warna di senarmu? Tulis di komentar!",
+        "cue": "start",
+        "offset": 6
+      },
+      "stretch": 0.81
+    },
+    {
+      "id": "END",
+      "method": "T",
+      "src": [
+        900,
+        1004
+      ],
+      "caption": "KOJA Fishing | Kenali Senarmu"
+    }
+  ],
+  "voice": {
+    "provider": "google",
+    "google": {
+      "languageCode": "id-ID",
+      "name": "id-ID-Chirp3-HD-Charon"
+    },
+    "edge": {
+      "voice": "id-ID-ArdiNeural"
+    },
+    "placeholder": {
+      "charsPerSecond": 14
+    },
+    "importDir": "audio-import"
+  },
+  "audio": {
+    "tailPadFrames": 8,
+    "minGapFrames": 6,
+    "peakTargetDb": -1,
+    "narrationVolume": 1
+  }
+}

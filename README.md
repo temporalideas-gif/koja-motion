@@ -3,6 +3,17 @@
 1080×1920 · 30 fps · original SVG geometry only (no source footage is rendered).
 **Status: preview stage — not approved for publication.** Unresolved knot topology is tracked in `VERIFICATION.md`.
 
+## Videos in this repository
+| Video | Compositions | Project | Status |
+|---|---|---|---|
+| 2 Cara Ikat Mata Kail | `KojaKnots`, `KojaKnotsNarrated`, `KojaKnotsV1` | `projects/koja-knots/` | preview |
+| Cara Baca Warna Senar Multicolor (tips) | `SenarMulticolor`, `SenarMulticolorNarrated` | `projects/cara-baca-warna-senar-multicolor/` | checkpoints for review (`REVIEW.md`) |
+
+New videos come from a GPT package (storyboard JSON + optional VO/assets/reference). The package is saved
+as `projects/<slug>/storyboard.gpt.json`, turned into `project.json` + a scene module, checked
+(`npm run qa:tips` / `npm run qa`), reviewed as checkpoints, and only then rendered with the
+**Render video** workflow (pick the composition).
+
 ## Versions (compositions)
 | Composition | What it is | Length |
 |---|---|---|
