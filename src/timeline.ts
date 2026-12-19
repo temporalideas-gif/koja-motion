@@ -21,6 +21,12 @@ export const PROJECT_MULTICOLOR = projectMulticolor as unknown as ProjectSpec;
 export const TIMELINE_MULTICOLOR: ResolvedTimeline = solveTimeline(PROJECT_MULTICOLOR);
 export const NARRATED_MULTICOLOR_PATH = `voiceover/${PROJECT_MULTICOLOR.id}/timeline.json`;
 
+// --- Tips/quiz: "Ombak atau Ikan?" (draft; checkpoints pending approval) ---
+import projectOmbak from '../projects/ombak-atau-ikan/project.json';
+export const PROJECT_OMBAK = projectOmbak as unknown as ProjectSpec;
+export const TIMELINE_OMBAK: ResolvedTimeline = solveTimeline(PROJECT_OMBAK);
+export const NARRATED_OMBAK_PATH = `voiceover/${PROJECT_OMBAK.id}/timeline.json`;
+
 /** Composition id -> silent timeline / narrated timeline path (used by scripts). */
 export const COMPOSITIONS: Record<string, {silent: ResolvedTimeline; narratedPath?: string; project: string; qa: string}> = {
   KojaKnots: {silent: TIMELINE_SILENT, project: 'projects/koja-knots/project.json', qa: 'scripts/qa.ts'},
@@ -28,4 +34,6 @@ export const COMPOSITIONS: Record<string, {silent: ResolvedTimeline; narratedPat
   KojaKnotsV1: {silent: TIMELINE_V1, project: 'projects/koja-knots/project.v1.json', qa: 'scripts/qa.ts'},
   SenarMulticolor: {silent: TIMELINE_MULTICOLOR, project: 'projects/cara-baca-warna-senar-multicolor/project.json', qa: 'scripts/qa-tips.ts'},
   SenarMulticolorNarrated: {silent: TIMELINE_MULTICOLOR, narratedPath: NARRATED_MULTICOLOR_PATH, project: 'projects/cara-baca-warna-senar-multicolor/project.json', qa: 'scripts/qa-tips.ts'},
+  OmbakAtauIkan: {silent: TIMELINE_OMBAK, project: 'projects/ombak-atau-ikan/project.json', qa: 'scripts/qa-ombak.ts'},
+  OmbakAtauIkanNarrated: {silent: TIMELINE_OMBAK, narratedPath: NARRATED_OMBAK_PATH, project: 'projects/ombak-atau-ikan/project.json', qa: 'scripts/qa-ombak.ts'},
 };

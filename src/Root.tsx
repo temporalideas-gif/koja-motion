@@ -1,8 +1,9 @@
 import React from 'react';
 import {CalculateMetadataFunction, Composition, staticFile} from 'remotion';
 import {KojaKnots, KojaProps} from './KojaKnots';
-import {NARRATED_MULTICOLOR_PATH, NARRATED_TIMELINE_PATH, TIMELINE_MULTICOLOR, TIMELINE_SILENT, TIMELINE_V1} from './timeline';
+import {NARRATED_MULTICOLOR_PATH, NARRATED_OMBAK_PATH, NARRATED_TIMELINE_PATH, TIMELINE_MULTICOLOR, TIMELINE_OMBAK, TIMELINE_SILENT, TIMELINE_V1} from './timeline';
 import {SenarMulticolor} from './tips/SenarMulticolor';
+import {OmbakAtauIkan} from './tips/ombak/OmbakAtauIkan';
 import {CharacterSheet} from './characters/CharacterSheet';
 import {BangKojaSheet} from './characters/BangKojaSheet';
 import type {TipsProps} from './tips/TipsShell';
@@ -51,6 +52,9 @@ export const Root: React.FC = () => (
     <Composition id="SenarMulticolor" component={SenarMulticolor} durationInFrames={TIMELINE_MULTICOLOR.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_MULTICOLOR, qa: false} as TipsProps} />
     <Composition id="SenarMulticolorNarrated" component={SenarMulticolor} durationInFrames={TIMELINE_MULTICOLOR.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_MULTICOLOR, qa: false} as TipsProps} calculateMetadata={narratedFrom(NARRATED_MULTICOLOR_PATH, TIMELINE_MULTICOLOR)} />
     {/* KOJA character concepts (still, for selection only). */}
+    {/* Tips/quiz: "Ombak atau Ikan?" (draft, KOJA Visual v2). */}
+    <Composition id="OmbakAtauIkan" component={OmbakAtauIkan} durationInFrames={TIMELINE_OMBAK.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_OMBAK, qa: false} as TipsProps} />
+    <Composition id="OmbakAtauIkanNarrated" component={OmbakAtauIkan} durationInFrames={TIMELINE_OMBAK.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_OMBAK, qa: false} as TipsProps} calculateMetadata={narratedFrom(NARRATED_OMBAK_PATH, TIMELINE_OMBAK)} />
     <Composition id="KojaCharacterConcepts" component={CharacterSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="BangKojaSheet" component={BangKojaSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
   </>

@@ -1,0 +1,235 @@
+{
+  "id": "ombak-atau-ikan",
+  "version": "draft-1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "methodFade": 8,
+  "methods": [
+    {
+      "id": "T",
+      "title": "Ombak atau Ikan?",
+      "camera": [
+        {
+          "at": 0,
+          "zoom": 1.0,
+          "focus": [
+            540,
+            900
+          ]
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "method": "T",
+      "src": [
+        0,
+        215
+      ],
+      "caption": "Banyak yang salah *baca*",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Joran tiba-tiba lurus, senar kendor. Ikannya lepas, atau malah lagi makan? Banyak yang salah baca.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S02",
+      "method": "T",
+      "src": [
+        216,
+        335
+      ],
+      "caption": "Tebak dalam *3 ronde*",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Coba tebak dulu: ombak atau ikan? Ada tiga ronde.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S03",
+      "method": "T",
+      "src": [
+        336,
+        485
+      ],
+      "caption": "Perhatikan *ujung joran*",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Ronde satu. Perhatikan ujung jorannya.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S04",
+      "method": "T",
+      "src": [
+        486,
+        725
+      ],
+      "caption": "Seirama ombak? *Biarkan.*",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Ombak. Ujung joran manggut-manggut pelan, lalu balik lagi, pas seirama sama ombak. Itu cuma ombak, biarkan saja.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S05",
+      "method": "T",
+      "src": [
+        726,
+        875
+      ],
+      "caption": "Perhatikan *ujung joran*",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Ronde dua.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S06",
+      "method": "T",
+      "src": [
+        876,
+        1040
+      ],
+      "caption": "Di luar irama = *ikan*",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Ikan. Ketukannya kecil tapi tajam, datang di sela ombak, nggak ikut irama.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S07",
+      "method": "T",
+      "src": [
+        1041,
+        1235
+      ],
+      "caption": "Tunggu *melengkung*, gulung",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Jangan buru-buru dihentak. Tunggu joran melengkung dulu, baru gulung sampai senar tegang.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S08",
+      "method": "T",
+      "src": [
+        1236,
+        1385
+      ],
+      "caption": "Yang tadi di *awal*",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Ronde terakhir. Yang tadi di awal.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S09",
+      "method": "T",
+      "src": [
+        1386,
+        1635
+      ],
+      "caption": "Ikan lari, senar *kendor*",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Ikan makan! Umpan disambar, lalu ikannya lari ke arah pantai. Timah ikut tercabut dari dasar, makanya senar kendor.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S10",
+      "method": "T",
+      "src": [
+        1636,
+        1770
+      ],
+      "caption": "Gulung *cepat* sampai tegang",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Gulung cepat sampai senarnya tegang lagi.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S11",
+      "method": "T",
+      "src": [
+        1771,
+        2020
+      ],
+      "caption": "Di luar irama? Itu *ikan*.",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Jadi, perhatikan iramanya. Ombak itu datang teratur. Kalau gerakannya keluar dari irama, besar kemungkinan itu ikan.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "S12",
+      "method": "T",
+      "src": [
+        2021,
+        2155
+      ],
+      "caption": "Tulis *skormu* di komentar",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Kamu benar berapa dari tiga? Tulis skormu di kolom komentar.",
+        "cue": "start",
+        "offset": 6
+      }
+    },
+    {
+      "id": "END",
+      "method": "T",
+      "src": [
+        2156,
+        2260
+      ],
+      "caption": "KOJA Fishing | Baca Ujung Joran"
+    }
+  ],
+  "voice": {
+    "provider": "edge",
+    "google": {
+      "languageCode": "id-ID",
+      "name": "id-ID-Chirp3-HD-Charon"
+    },
+    "edge": {
+      "voice": "id-ID-ArdiNeural"
+    },
+    "placeholder": {
+      "charsPerSecond": 14
+    },
+    "importDir": "audio-import"
+  },
+  "audio": {
+    "tailPadFrames": 8,
+    "minGapFrames": 6,
+    "peakTargetDb": -1,
+    "narrationVolume": 1
+  }
+}
