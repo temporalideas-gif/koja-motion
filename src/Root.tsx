@@ -4,6 +4,7 @@ import {KojaKnots, KojaProps} from './KojaKnots';
 import {NARRATED_MULTICOLOR_PATH, NARRATED_TIMELINE_PATH, TIMELINE_MULTICOLOR, TIMELINE_SILENT, TIMELINE_V1} from './timeline';
 import {SenarMulticolor} from './tips/SenarMulticolor';
 import {CharacterSheet} from './characters/CharacterSheet';
+import {BangKojaSheet} from './characters/BangKojaSheet';
 import type {TipsProps} from './tips/TipsShell';
 import type {ResolvedTimeline} from '../engine/timeline/types';
 
@@ -51,5 +52,6 @@ export const Root: React.FC = () => (
     <Composition id="SenarMulticolorNarrated" component={SenarMulticolor} durationInFrames={TIMELINE_MULTICOLOR.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_MULTICOLOR, qa: false} as TipsProps} calculateMetadata={narratedFrom(NARRATED_MULTICOLOR_PATH, TIMELINE_MULTICOLOR)} />
     {/* KOJA character concepts (still, for selection only). */}
     <Composition id="KojaCharacterConcepts" component={CharacterSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="BangKojaSheet" component={BangKojaSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
   </>
 );
