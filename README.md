@@ -3,6 +3,17 @@
 1080×1920 · 30 fps · original SVG geometry only (no source footage is rendered).
 **Status: preview stage — not approved for publication.** Unresolved knot topology is tracked in `VERIFICATION.md`.
 
+## Videos in this repository
+| Video | Compositions | Project | Status |
+|---|---|---|---|
+| 2 Cara Ikat Mata Kail | `KojaKnots`, `KojaKnotsNarrated`, `KojaKnotsV1` | `projects/koja-knots/` | preview |
+| Cara Baca Warna Senar Multicolor (tips) | `SenarMulticolor`, `SenarMulticolorNarrated` | `projects/cara-baca-warna-senar-multicolor/` | checkpoints for review (`REVIEW.md`) |
+
+New videos come from a GPT package (storyboard JSON + optional VO/assets/reference). The package is saved
+as `projects/<slug>/storyboard.gpt.json`, turned into `project.json` + a scene module, checked
+(`npm run qa:tips` / `npm run qa`), reviewed as checkpoints, and only then rendered with the
+**Render video** workflow (pick the composition).
+
 ## Versions (compositions)
 | Composition | What it is | Length |
 |---|---|---|
@@ -62,7 +73,7 @@ Reusable across projects: a project is one JSON file (`projects/<id>/project.jso
 
 1. **Per-scene narration** — each scene has `narration.text` and a `cue` (an animation event, e.g. `wrapStart`) plus optional `offset`.
 2. **Generate (cache-first)** — each clip is cached under `public/voiceover/<id>/audio/<scene>-<hash>` where the hash covers provider + voice settings + text. Unchanged lines are never re-synthesised (and never re-billed). Billable providers need explicit confirmation and respect `TTS_CHAR_LIMIT`; usage is logged to `usage.json`.
-3. **Measure** — durations via FFprobe, peaks via FFmpeg (gain only ever attenuates to −1 dBFS).
+3. **Measure** — durations via FFprobe, peaks via FFmpeg (gain only ever attenuates to −1 dBFS). Leading/trailing silence that TTS services add is measured and skipped at playback (`audio.trimSilence`, default on; 0.06 s kept; files untouched, speech speed unchanged).
 4. **Solve timeline** — audio is never time-stretched (natural speech speed). If a line is longer than its animation, the scene’s animation is first slowed (up to `maxStretch`), then a pause is inserted at `extendAt`. Clips start on their cue, never overlap (`minGapFrames`) and end before the scene ends (`tailPadFrames`). Output: `timeline.json`, read by the `KojaKnotsNarrated` composition.
 5. **Optional SFX** — `sfx.enabled` / `--sfx`, events tied to cues, off by default.
 

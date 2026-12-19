@@ -284,7 +284,7 @@ if (mixFile) {
       return m && Number(m[1]) <= 0.001 ? Number(m[2]) * T.fps : 0;
     };
     const rows = T.audio.filter((a) => a.kind === 'narration').map((a) => {
-      const exp = a.start + leadIn(a.file);
+      const exp = a.start + Math.max(0, leadIn(a.file) - (a.trimBefore ?? 0));
       const near = onsets.reduce((b, o) => (Math.abs(o - exp) < Math.abs(b - exp) ? o : b), Infinity);
       const d = near - exp;
       if (!(Math.abs(d) <= 3)) results[results.length - 1].failures.push(`rendered mix: narration ${a.sceneId} onset off by ${d.toFixed(1)} frames`);

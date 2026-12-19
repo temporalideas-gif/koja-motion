@@ -1,0 +1,139 @@
+{
+  "title": "Cara Baca Warna Senar Multicolor",
+  "slug": "cara-baca-warna-senar-multicolor",
+  "type": "tips",
+  "language": "id-ID",
+  "targetDurationSec": 30,
+  "source": {
+    "durationSec": 56.27,
+    "seenClearly": "Hook pertanyaan tentang senar PE belang, ilustrasi senar dengan beberapa warna, pergantian warna, contoh dua warna sekitar 20 meter, tiga warna sekitar 30 meter, penggunaan jigging, strike, pengaturan drag, casting, dan CTA komentar.",
+    "unclear": "Tidak ada verifikasi spesifikasi interval warna untuk semua jenis senar. Pengukuran jarak aktual tidak diperlihatkan dengan alat ukur. Beberapa detail gerakan karakter dan senar berlangsung cepat."
+  },
+  "atm": {
+    "amati": [
+      "0-4 detik: pertanyaan pembuka mengenai senar PE multicolor.",
+      "4-11 detik: penjelasan hubungan warna dan penanda meter.",
+      "11-16 detik: ilustrasi pergantian warna setiap 10 meter.",
+      "16-27 detik: demonstrasi penggunaan warna saat jigging.",
+      "27-47 detik: ilustrasi strike, senar keluar, dan pengaturan drag.",
+      "47-56 detik: ilustrasi casting dan ajakan berkomentar."
+    ],
+    "tiru": [
+      "Menggunakan hook berbentuk pertanyaan.",
+      "Mengikuti alur masalah, penjelasan, simulasi, dan kesimpulan.",
+      "Mempertahankan caption singkat dan penjelasan bertahap.",
+      "Menggunakan gerakan visual untuk memperjelas informasi."
+    ],
+    "modifikasi": [
+      "Mengganti karakter dan latar ilustrasi dengan motion graphics vektor minimalis.",
+      "Menggunakan latar navy, senar lime, kail silver, dan teks off-white.",
+      "Memvisualisasikan pergantian segmen senar melalui penanda visual.",
+      "Menambahkan pengingat untuk memeriksa interval warna berdasarkan spesifikasi senar.",
+      "Menggunakan pertanyaan interaktif sebagai penutup video."
+    ]
+  },
+  "voice": {
+    "source": "tts",
+    "style": "Pria dewasa, santai, informatif, tenang, artikulasi jelas, tempo sedang."
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "ref": [0.0, 4.0],
+      "durationSec": 4,
+      "action": "Video asli memperlihatkan dua karakter memegang senar dengan beberapa warna. Karakter pertama menunjukkan senar kepada karakter lainnya.",
+      "visual": "Latar navy gelap. Senar lime membentang diagonal dengan beberapa penanda silver. Kamera melakukan zoom perlahan menuju senar. Teks KOJA muncul kecil di bagian atas.",
+      "caption": "Kenapa Senar Beda Warna?",
+      "vo": "Kenapa senar pancing punya banyak warna?",
+      "voFile": null,
+      "emphasis": "zoom",
+      "assets": [],
+      "confidence": "high",
+      "notes": "Hook baru menggunakan pertanyaan yang berbeda dari narasi kreator asli."
+    },
+    {
+      "id": "S02",
+      "ref": [4.0, 11.0],
+      "durationSec": 5,
+      "action": "Video asli menampilkan senar multicolor secara close-up. Warna pada senar terlihat berganti sepanjang bentangannya.",
+      "visual": "Satu senar lime muncul dari kiri bawah ke kanan atas. Penanda silver muncul berurutan pada senar. Panah menunjuk setiap penanda dan teks menjelaskan fungsi penanda warna.",
+      "caption": "Warna Jadi Penanda",
+      "vo": "Warna bisa menjadi penanda jarak pada senar.",
+      "voFile": null,
+      "emphasis": "arrow",
+      "assets": [],
+      "confidence": "high",
+      "notes": "Warna fisik senar asli terlihat jelas. Visual baru menggunakan penanda silver agar tetap mengikuti palet KOJA."
+    },
+    {
+      "id": "S03",
+      "ref": [11.0, 16.0],
+      "durationSec": 4,
+      "action": "Video asli memperlihatkan ilustrasi pergantian warna senar dan menampilkan keterangan pergantian setiap 10 meter.",
+      "visual": "Senar lime tampil horizontal. Tiga penanda silver muncul bergantian. Teks 10 METER muncul di antara dua penanda dengan panah pengukur.",
+      "caption": "Cek Interval Warna",
+      "vo": "Cek dulu interval warna pada kemasan senar.",
+      "voFile": null,
+      "emphasis": "highlight",
+      "assets": [],
+      "confidence": "high",
+      "notes": "Angka 10 meter merupakan informasi yang ditampilkan video asli, bukan ketentuan universal semua senar multicolor."
+    },
+    {
+      "id": "S04",
+      "ref": [16.0, 22.0],
+      "durationSec": 5,
+      "action": "Video asli memperlihatkan senar diturunkan secara vertikal dalam ilustrasi jigging. Pergantian warna senar terlihat ketika senar masuk ke dalam air.",
+      "visual": "Senar lime bergerak vertikal dari atas layar menuju bawah. Penanda silver melewati garis referensi satu per satu. Panah mengarah ke bawah dan teks JIGGING muncul.",
+      "caption": "Amati Saat Jigging",
+      "vo": "Saat jigging, amati pergantian warna senar.",
+      "voFile": null,
+      "emphasis": "arrow",
+      "assets": [],
+      "confidence": "high",
+      "notes": "Gerakan senar turun terlihat jelas. Tidak ada pengukuran kedalaman aktual dalam video."
+    },
+    {
+      "id": "S05",
+      "ref": [22.0, 27.0],
+      "durationSec": 5,
+      "action": "Video asli menampilkan dua segmen warna senar dan keterangan perkiraan kedalaman sekitar 20 meter.",
+      "visual": "Senar lime ditampilkan vertikal dengan dua penanda segmen silver. Kamera zoom ke dua segmen tersebut. Teks muncul bertahap: 2 SEGMEN, lalu PERKIRAAN JARAK.",
+      "caption": "Hitung Segmen Warna",
+      "vo": "Jika satu interval sepuluh meter, dua segmen sekitar dua puluh meter.",
+      "voFile": null,
+      "emphasis": "zoom",
+      "assets": [],
+      "confidence": "medium",
+      "notes": "Perhitungan merupakan simulasi berdasarkan interval 10 meter yang disebutkan dalam video asli. Hasil aktual bergantung pada spesifikasi senar dan cara pengukuran."
+    },
+    {
+      "id": "S06",
+      "ref": [53.0, 56.27],
+      "durationSec": 7,
+      "action": "Video asli memperlihatkan karakter menghadap penonton dan mengajak audiens menuliskan jawaban di komentar.",
+      "visual": "Senar lime bergerak perlahan membentuk lengkungan sederhana. Mata kail silver muncul di bagian bawah. Teks KOJA tampil di tengah, disusul pertanyaan interaktif dan CTA.",
+      "caption": "Berapa Meter Senarmu?",
+      "vo": "Berapa meter tiap pergantian warna di senarmu? Tulis di komentar!",
+      "voFile": null,
+      "emphasis": "highlight",
+      "assets": [],
+      "confidence": "high",
+      "notes": "CTA dibuat baru. Tidak menggunakan karakter, produk, maupun identitas visual video asli."
+    }
+  ],
+  "ending": {
+    "holdSec": 1.5,
+    "caption": "KOJA Fishing | Kenali Senarmu",
+    "cta": "Follow KOJA untuk tips mancing lainnya."
+  },
+  "review": [
+    "Pastikan interval warna senar yang dijadikan contoh sesuai spesifikasi produk sebenarnya.",
+    "Pastikan visual dua segmen tidak dianggap sebagai aturan universal 20 meter.",
+    "Periksa kembali ejaan dan keterbacaan caption pada layar smartphone.",
+    "Pastikan seluruh aset visual mengikuti palet warna KOJA.",
+    "Pastikan durasi akhir termasuk ending tidak melebihi target produksi.",
+    "Pastikan VO terdengar natural dan tidak terlalu cepat.",
+    "Jangan menambahkan foto produk atau logo resmi sebelum aset disediakan."
+  ]
+}

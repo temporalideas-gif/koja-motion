@@ -72,3 +72,12 @@ export const cameraAt = (keys: CameraKey[], canonical: number, fallbackFocus: Ve
     pan: [pan(a)[0] + (pan(b)[0] - pan(a)[0]) * e, pan(a)[1] + (pan(b)[1] - pan(a)[1]) * e],
   };
 };
+
+/** Canonical frame -> first output frame showing it (inverse of `locate`; null if not on screen). */
+export const outputFrameOf = (t: ResolvedTimeline, canonical: number): number | null => {
+  const scene = t.scenes.find((s) => canonical >= s.src[0] && canonical <= s.src[1]);
+  if (!scene) return null;
+  let acc = 0;
+  for (const p of scene.pauses) if (p.at < canonical) acc += p.frames;
+  return scene.start + Math.round((canonical - scene.src[0]) * scene.stretch) + acc;
+};

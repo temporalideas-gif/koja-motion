@@ -26,16 +26,17 @@ for (const m of T.methods) {
 }
 const avoidFade = (f, dir) => { while (fadeFrames.has(f)) f += dir; return f; };
 
-for (const s of T.scenes) {
+for (const [si, s] of T.scenes.entries()) {
   const end = s.start + s.duration - 1;
   const frames = [avoidFade(s.start, 1), s.start + Math.floor(s.duration / 2), avoidFade(end, -1)];
   for (const [i, frame] of frames.entries()) {
-    const file = path.join(out, `${s.id}_${i + 1}${['start', 'mid', 'end'][i]}_f${String(frame).padStart(4, '0')}.png`);
+    const file = path.join(out, `${String(si + 1).padStart(2, '0')}_${s.id}_${i + 1}${['start', 'mid', 'end'][i]}_f${String(frame).padStart(4, '0')}.png`);
     await renderStill({composition, serveUrl, frame, output: file, inputProps, browserExecutable});
     console.log(`rendered ${path.basename(file)}`);
   }
 }
-const glob = path.join(out, '[AB]0*_f*.png');
+const glob = path.join(out, '*_f*.png');
+const isKnot = id.startsWith('KojaKnots');
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-pattern_type', 'glob', '-i', glob, '-vf', 'scale=270:480,tile=6x6:padding=6:color=0x05080c', '-frames:v', '1', path.join(out, 'contact_sheet.jpg')]);
-execFileSync('ffmpeg', ['-v', 'error', '-y', '-pattern_type', 'glob', '-i', glob, '-vf', 'crop=600:900:240:360,scale=300:450,tile=6x6:padding=6:color=0x05080c', '-frames:v', '1', path.join(out, 'knot_detail_sheet.jpg')]);
+if (isKnot) execFileSync('ffmpeg', ['-v', 'error', '-y', '-pattern_type', 'glob', '-i', glob, '-vf', 'crop=600:900:240:360,scale=300:450,tile=6x6:padding=6:color=0x05080c', '-frames:v', '1', path.join(out, 'knot_detail_sheet.jpg')]);
 console.log(`sheets: ${out}`);
