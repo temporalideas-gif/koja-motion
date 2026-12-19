@@ -2,13 +2,14 @@
 // Layers (back → front): Beach environment · character · rod + line · stage cards (intro, top view,
 // summary) · UI (headline, round chip, answer buttons, countdown, stamp) · trace card · caption.
 import React from 'react';
-import {useCurrentFrame} from 'remotion';
+import {Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {COLORS, FONT, W, H} from '../../theme';
-import {locate} from '../../../engine/timeline/remap';
+import {locate, outputFrameOf} from '../../../engine/timeline/remap';
+import type {ResolvedTimeline} from '../../../engine/timeline/types';
 import {AudioTracks, TipsProps, TipsQA, useFonts} from '../TipsShell';
 import {Beach} from '../env/Beach';
 import {BangKojaFront} from '../../characters/BangKoja';
-import {BASE, BEATS, BUTT, KIND_COLOR, Kind, P2, SC, WATER, beatsBetween, lineCtrl, rodCurve, tapTimes, topViewAt, traceAt, uiState} from './state';
+import {BASE, BEATS, BUTT, KIND_COLOR, Kind, P2, SC, WATER, beatsBetween, lineCtrl, rodCurve, sfxEvents, tapTimes, topViewAt, traceAt, uiState} from './state';
 
 export const END_CTA = 'Follow KOJA untuk tips mancing lainnya.';
 export const LAYOUT = {
@@ -402,7 +403,39 @@ const Score: React.FC<{s: NonNullable<ReturnType<typeof uiState>['score']>}> = (
   </g>
 );
 
-export const OmbakAtauIkan: React.FC<TipsProps> = ({timeline, qa = false, withAudio = false, note}) => {
+const SFX = sfxEvents();
+const sfxFile = (name: string) => staticFile(`sfx/beach/${name}.mp3`);
+/** Ambience + content-synced effects. Waves and bed duck under the narration. */
+const SoundDesign: React.FC<{timeline: ResolvedTimeline}> = ({timeline}) => {
+  const narr = timeline.audio.filter((a) => a.kind === 'narration');
+  const duck = (f: number) => {
+    let d = 0;
+    for (const a of narr) d = Math.max(d, Math.min(1, (f - a.start + 6) / 6, (a.start + a.durationFrames + 6 - f) / 10));
+    return 1 - 0.45 * Math.max(0, d);
+  };
+  const bedLen = 90 * 30;
+  return (
+    <>
+      {Array.from({length: Math.ceil(timeline.durationInFrames / bedLen)}, (_, i) => (
+        <Sequence key={`bed${i}`} from={i * bedLen} durationInFrames={bedLen} layout="none">
+          <Audio src={sfxFile('surf_bed')} volume={(f) => 0.5 * duck(f + i * bedLen) * Math.min(1, (timeline.durationInFrames - (f + i * bedLen)) / 20)} />
+        </Sequence>
+      ))}
+      {SFX.map((e, i) => {
+        const at = outputFrameOf(timeline, e.at);
+        if (at === null || at >= timeline.durationInFrames) return null;
+        const base = e.file === 'wave' ? (f: number) => e.volume * duck(f + at) : e.volume;
+        return (
+          <Sequence key={i} from={at} durationInFrames={Math.min(110, timeline.durationInFrames - at)} layout="none">
+            <Audio src={sfxFile(e.file)} volume={base} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+};
+
+export const OmbakAtauIkan: React.FC<TipsProps & {sfx?: boolean}> = ({timeline, qa = false, withAudio = false, note, sfx = true}) => {
   useFonts();
   const frame = useCurrentFrame();
   const {scene, canonical: c} = locate(timeline, frame);
@@ -461,6 +494,7 @@ export const OmbakAtauIkan: React.FC<TipsProps> = ({timeline, qa = false, withAu
         {scene.id === 'END' ? <div style={{color: COLORS.textDim, fontSize: 34, fontWeight: 600, marginTop: 14, opacity: Math.min(1, Math.max(0, (frame - scene.start - 12) / 12))}}>{END_CTA}</div> : null}
       </div>
       {withAudio ? <AudioTracks timeline={timeline} /> : null}
+      {sfx ? <SoundDesign timeline={timeline} /> : null}
       {qa ? <TipsQA scene={scene} frame={frame} canonical={c} zoom={1} note={note} /> : null}
     </div>
   );

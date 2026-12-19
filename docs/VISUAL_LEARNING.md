@@ -35,3 +35,14 @@ colour for keywords; (5) constant subtle motion (waves, stars, grain) so no fram
 8. **Bang Koja** is present in every environment scene and reacts (think → surprised → proud).
 9. Unchanged: Inter, off-white text, lime line, KOJA as plain text, captions ≤ 2 lines above the
    platform UI zone (≤ 1640 px), no copied overlays (no “cam” HUD, timestamps or app branding).
+
+## Sound (added after review: “flat because it is only a voice”)
+10. **Ambience bed** under every environment (surf rumble + distant foam), ducked ~5 dB while the
+    narration plays.
+11. **Content-synced effects** from the same canonical events as the animation (mapped to output frames
+    with `outputFrameOf`, so they stay in sync with narration pauses): wave wash on every crest, rod-tip
+    taps, snap-back when the line goes slack, countdown ticks, chime + stamp on each answer, reel
+    ratchet, strike splash, whooshes on cards. All synthesised by `scripts/make-sfx-beach.sh`
+    (no samples, no licences).
+12. **Voice:** TTS is for drafts. For publication prefer a human recording (`import`, see
+    `docs/REKAM_SUARA_ANDROID.md`; cleaned automatically) or Google Chirp 3 HD.

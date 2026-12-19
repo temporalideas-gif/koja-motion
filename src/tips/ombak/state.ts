@@ -236,3 +236,40 @@ export const topViewAt = (c: number) => {
   const bow = Math.sqrt(Math.max(0, L0 * L0 - Ld * Ld)) * 0.5 * (1 - reel);
   return {u, you, sinker, bait, fish, fishAngle, fishAlpha: Math.min(prog(u, 20, 30), 1), bite: u >= 56 && u < 76 ? (u - 56) / 20 : 0, bow, pop: pop ? prog(u, 84, 96) : 0, labels: {pop: prog(u, 90, 104), run: prog(u, 70, 84), slack: prog(u, 130, 144)}};
 };
+
+// ---- sound events (canonical frames; mapped to output frames by the composition) -------------
+export interface SfxEvent {
+  at: number;
+  file: string;
+  volume: number;
+}
+export const sfxEvents = (): SfxEvent[] => {
+  const ev: SfxEvent[] = [];
+  const add = (at: number, file: string, volume: number) => ev.push({at: Math.round(at), file, volume});
+  // waves: the wash starts ~1 s before the crest reaches the shore
+  for (const b of BEATS) if (b - 30 >= 0 && b - 30 < END_FRAME) add(b - 30, 'wave', 0.62);
+  // taps: hook (S01), replay (S08), round 2 (S05–S07)
+  for (const t of [24, 32, 52]) add(start('S01') + t, 'tap', 0.55);
+  for (const t of [24, 32, 52]) add(start('S08') + 10 + t, 'tap', 0.55);
+  for (const t of tapTimes(start('S05') + 20, SC.S07[0] + 20)) add(t, 'tap', 0.5);
+  add(start('S01') + EVENT.S01, 'snap', 0.6);
+  add(start('S08') + EVENT.S08, 'snap', 0.6);
+  // round UI: countdown ticks, reveal (chime + stamp)
+  for (const q of ['S03', 'S05', 'S08']) for (const k of [75, 50, 25]) add(SC[q][1] + 1 - k, 'tick', 0.5);
+  for (const r of ['S04', 'S06', 'S09']) {
+    add(start(r), 'correct', 0.45);
+    add(start(r) + 1, 'stamp', 0.55);
+  }
+  add(start('S02'), 'whoosh', 0.5);
+  // reeling: S07 (after "gulung") and S10 (reel fast)
+  add(start('S07') + 100, 'reel', 0.45);
+  add(start('S10') + 14, 'reel', 0.5);
+  add(start('S10') + 34, 'reel', 0.45);
+  // top view: the strike
+  add(start('S09') + 56, 'splash', 0.45);
+  add(start('S09'), 'whoosh', 0.4);
+  // summary rows and score chips
+  for (const t of [24, 86, 148]) add(start('S11') + t, 'whoosh', 0.35);
+  for (const t of [12, 24, 36, 48]) add(start('S12') + t, 'tick', 0.4);
+  return ev.filter((e) => e.at >= 0 && e.at < END_FRAME).sort((a, b) => a.at - b.at);
+};

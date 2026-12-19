@@ -5,7 +5,9 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import type {ResolvedTimeline} from '../engine/timeline/types';
 
-const [mixFile, timelineFile] = process.argv.slice(2);
+// Optional 3rd argument: a narration-only stem (same timeline, effects off). Onsets are measured on
+// it when given, because an ambience bed leaves no silence in the full mix.
+const [mixFile, timelineFile, stemFile] = process.argv.slice(2);
 if (!mixFile || !timelineFile) throw new Error('usage: qa-mix.ts <rendered.mp4> <timeline.json>');
 const T = JSON.parse(fs.readFileSync(timelineFile, 'utf8')) as ResolvedTimeline;
 const failures: string[] = [];
@@ -15,7 +17,7 @@ const m = /max_volume:\s*(-?[\d.]+) dB/.exec(ff(['-i', mixFile, '-map', '0:a:0',
 const peak = m ? Number(m[1]) : NaN;
 if (!(peak <= -0.5)) failures.push(`peak ${peak} dBFS (limit -0.5)`);
 
-const onsets = [...ff(['-i', mixFile, '-map', '0:a:0', '-af', 'silencedetect=n=-40dB:d=0.1']).matchAll(/silence_end: ([\d.]+)/g)].map((x) => Number(x[1]) * T.fps);
+const onsets = [...ff(['-i', stemFile ?? mixFile, '-map', '0:a:0', '-af', 'silencedetect=n=-40dB:d=0.1']).matchAll(/silence_end: ([\d.]+)/g)].map((x) => Number(x[1]) * T.fps);
 const leadIn = (file: string) => {
   const r = /silence_start: (-?[\d.e-]+)[\s\S]*?silence_end: ([\d.]+)/.exec(ff(['-i', path.resolve('public', file), '-af', 'silencedetect=n=-40dB:d=0.02']));
   return r && Number(r[1]) <= 0.001 ? Number(r[2]) * T.fps : 0;

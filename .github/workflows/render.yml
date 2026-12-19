@@ -151,7 +151,10 @@ jobs:
 
       - name: Audio QA on rendered file
         if: env.NARRATED == 'true'
-        run: npx tsx scripts/qa-mix.ts "out/$NAME.mp4" "public/voiceover/$PROJECT_ID/timeline.json"
+        run: |
+          # Narration-only stem (effects off) for onset timing; peak is checked on the full mix.
+          npx remotion render src/index.ts "$COMPOSITION" "out/qa/narration-stem.wav" --codec=wav --props='{"sfx":false}' --log=error
+          npx tsx scripts/qa-mix.ts "out/$NAME.mp4" "public/voiceover/$PROJECT_ID/timeline.json" "out/qa/narration-stem.wav"
 
       - name: Summary
         if: always()

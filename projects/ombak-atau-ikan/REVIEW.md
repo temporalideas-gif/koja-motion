@@ -25,3 +25,9 @@ No numbers, brands or strength claims.
    (blue/lime/orange), film grain. Text colours and font unchanged.
 4. The trace card is our own design (beat markers, tap rings, “kendor” threshold); no source HUD,
    timestamps, “cam” labels or app branding are reproduced.
+
+## Sound design (draft-1b)
+Surf bed + wave wash on every beat (ducked under narration), tip taps, snap, countdown ticks, answer
+chime/stamp, reel ratchet, splash, whooshes — all synthesised (`scripts/make-sfx-beach.sh`).
+Narration QA now measures onsets on a narration-only stem (`--props '{"sfx":false}'`), peak on the full mix.
+Voice: Edge is a draft voice. Human recording route: `docs/REKAM_SUARA_ANDROID.md`.
