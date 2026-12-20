@@ -90,8 +90,9 @@ export const rig = (c: number): Rig => {
 };
 
 // ---- rod / line geometry --------------------------------------------------------------------
-export const BUTT: P2 = [300, 1150];
-const TIP0: P2 = [740, 600];
+// Platform-safe layout (docs/PLATFORM_SAFE_ZONES.md): scene sits between the quiz UI (≤ 624) and the trace card (≥ 1118).
+export const BUTT: P2 = [300, 1090];
+const TIP0: P2 = [740, 690];
 const ROD_LEN = Math.hypot(TIP0[0] - BUTT[0], TIP0[1] - BUTT[1]);
 const A0 = Math.atan2(TIP0[1] - BUTT[1], TIP0[0] - BUTT[0]);
 const K = (13 * Math.PI) / 180; // tip angle per unit load
@@ -154,7 +155,8 @@ export const uiState = (c: number) => {
   const round = ROUND[id];
   // headline crossfade only when the text changes between scenes
   const prevId = project.scenes[Math.max(0, project.scenes.findIndex((s) => s.id === id) - 1)].id;
-  const headlineChanged = HEADLINE[prevId] !== HEADLINE[id] || id === 'S01';
+  // S01 has no fade-in: the dominant text must already be readable on frame 0 (feed autoplay / scrolling).
+  const headlineChanged = HEADLINE[prevId] !== HEADLINE[id];
   const headline = {text: HEADLINE[id], alpha: headlineChanged ? fadeSceneIn(12) : 1, dy: headlineChanged ? 14 * (1 - fadeSceneIn(12)) : 0};
 
   let buttons: null | {options: [string, string]; correct: number; revealed: number; alpha: number} = null;
@@ -218,16 +220,21 @@ export const uiState = (c: number) => {
 export const traceAt = (c: number, n = 150) => Array.from({length: n}, (_, i) => rig(Math.max(0, c - (n - 1) + i)).d);
 
 // ---- top view (S09): fish takes the bait, swims to the beach, sinker pops loose ----------------
+/** Top-view card bounds (y) and mapping from the authored 548–1158 card into the platform-safe one. */
+export const TV = {y0: 640, y1: 1104} as const;
+const TV_K = (TV.y1 - TV.y0) / (1158 - 548);
+const tvY = (y: number) => TV.y0 + (y - 548) * TV_K;
+export const TV_SHORE = tvY(1046);
 export const topViewAt = (c: number) => {
   const u = c - start('S09');
-  const you: P2 = [540, 1100];
-  const sinker0: P2 = [600, 650];
+  const you: P2 = [540, tvY(1100)];
+  const sinker0: P2 = [600, tvY(650)];
   const fishIn = prog(u, 24, 52);
   const run = prog(u, 64, 150);
   const pop = u >= 84;
-  const sinker: P2 = pop ? [lerp(sinker0[0], 560, prog(u, 84, 150)), lerp(sinker0[1], 830, prog(u, 84, 150))] : sinker0;
+  const sinker: P2 = pop ? [lerp(sinker0[0], 560, prog(u, 84, 150)), lerp(sinker0[1], tvY(830), prog(u, 84, 150))] : sinker0;
   const bait: P2 = [sinker[0] + 70, sinker[1] - 40];
-  const fish: P2 = u < 60 ? [lerp(900, bait[0] + 20, easeInOut(fishIn)), lerp(560, bait[1] - 10, easeInOut(fishIn))] : [bait[0] + 20, bait[1] + 26 * run];
+  const fish: P2 = u < 60 ? [lerp(900, bait[0] + 20, easeInOut(fishIn)), lerp(tvY(560), bait[1] - 10, easeInOut(fishIn))] : [bait[0] + 20, bait[1] + 26 * TV_K * run];
   const fishAngle = u < 60 ? 200 : 100; // degrees (head direction)
   // Line length stays the same, distance shrinks → sideways bow proportional to the lost distance.
   const L0 = Math.hypot(sinker0[0] - you[0], sinker0[1] - you[1]);

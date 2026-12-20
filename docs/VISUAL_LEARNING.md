@@ -34,7 +34,7 @@ colour for keywords; (5) constant subtle motion (waves, stars, grain) so no fram
    *ombak*, tap rings, *kendor* threshold) instead of describing motion in words only.
 8. **Bang Koja** is present in every environment scene and reacts (think → surprised → proud).
 9. Unchanged: Inter, off-white text, lime line, KOJA as plain text, captions ≤ 2 lines above the
-   platform UI zone (≤ 1640 px), no copied overlays (no “cam” HUD, timestamps or app branding).
+   platform UI zone (now ≤ 1470 px — see rule 13), no copied overlays (no “cam” HUD, timestamps or app branding).
 
 ## Sound (added after review: “flat because it is only a voice”)
 10. **Ambience bed** under every environment (surf rumble + distant foam), ducked ~5 dB while the
@@ -46,3 +46,8 @@ colour for keywords; (5) constant subtle motion (waves, stars, grain) so no fram
     (no samples, no licences).
 12. **Voice:** TTS is for drafts. For publication prefer a human recording (`import`, see
     `docs/REKAM_SUARA_ANDROID.md`; cleaned automatically) or Google Chirp 3 HD.
+
+## Platform layout (added after review: “judul kepotong di grid/feed”)
+13. **Safe zones** from `docs/PLATFORM_SAFE_ZONES.md` / `src/platform/safeZones.ts`: title in y 300–640 and
+    visible on frame 0; captions end ≤ 1470; nothing readable right of x 940 in the lower half or above
+    y 300. Check with `scripts/safe-zone-sheet.sh` before every preview.

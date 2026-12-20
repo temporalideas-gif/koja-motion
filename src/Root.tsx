@@ -7,6 +7,11 @@ import {OmbakAtauIkan} from './tips/ombak/OmbakAtauIkan';
 import {CharacterSheet} from './characters/CharacterSheet';
 import {BangKojaSheet} from './characters/BangKojaSheet';
 import type {TipsProps} from './tips/TipsShell';
+import {withSafeZones} from './platform/SafeZonePreview';
+
+const KojaKnotsZ = withSafeZones(KojaKnots);
+const SenarMulticolorZ = withSafeZones(SenarMulticolor);
+const OmbakAtauIkanZ = withSafeZones(OmbakAtauIkan);
 import type {ResolvedTimeline} from '../engine/timeline/types';
 
 // Narrated version: the timeline (durations, audio placement) is produced by
@@ -55,6 +60,10 @@ export const Root: React.FC = () => (
     {/* Tips/quiz: "Ombak atau Ikan?" (draft, KOJA Visual v2). */}
     <Composition id="OmbakAtauIkan" component={OmbakAtauIkan} durationInFrames={TIMELINE_OMBAK.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_OMBAK, qa: false} as TipsProps} />
     <Composition id="OmbakAtauIkanNarrated" component={OmbakAtauIkan} durationInFrames={TIMELINE_OMBAK.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_OMBAK, qa: false} as TipsProps} calculateMetadata={narratedFrom(NARRATED_OMBAK_PATH, TIMELINE_OMBAK)} />
+    {/* QA only: platform safe-zone overlays (Reels UI, feed 4:5, grid 3:4). Never exported. */}
+    <Composition id="SafeZone-KojaKnots" component={KojaKnotsZ} durationInFrames={TIMELINE_SILENT.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_SILENT, qa: false} as KojaProps} />
+    <Composition id="SafeZone-SenarMulticolor" component={SenarMulticolorZ} durationInFrames={TIMELINE_MULTICOLOR.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_MULTICOLOR, qa: false} as TipsProps} />
+    <Composition id="SafeZone-OmbakAtauIkan" component={OmbakAtauIkanZ} durationInFrames={TIMELINE_OMBAK.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_OMBAK, qa: false} as TipsProps} />
     <Composition id="KojaCharacterConcepts" component={CharacterSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="BangKojaSheet" component={BangKojaSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
   </>

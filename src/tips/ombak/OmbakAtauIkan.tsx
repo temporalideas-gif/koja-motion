@@ -9,23 +9,35 @@ import type {ResolvedTimeline} from '../../../engine/timeline/types';
 import {AudioTracks, TipsProps, TipsQA, useFonts} from '../TipsShell';
 import {Beach} from '../env/Beach';
 import {BangKojaFront} from '../../characters/BangKoja';
-import {BASE, BEATS, BUTT, KIND_COLOR, Kind, P2, SC, WATER, beatsBetween, lineCtrl, rodCurve, sfxEvents, tapTimes, topViewAt, traceAt, uiState} from './state';
+import {BASE, BEATS, BUTT, KIND_COLOR, Kind, P2, SC, TV, TV_SHORE, WATER, beatsBetween, lineCtrl, rodCurve, sfxEvents, tapTimes, topViewAt, traceAt, uiState} from './state';
 
 export const END_CTA = 'Follow KOJA untuk tips mancing lainnya.';
+// Platform-safe layout (src/platform/safeZones.ts, docs/PLATFORM_SAFE_ZONES.md):
+// readable content between y 300 (grid 3:4 / feed 4:5 crop, Reels top UI) and y 1470 (Reels username/caption),
+// and left of x 940 in the lower half (like/comment/share/save column).
 export const LAYOUT = {
   marginX: 96,
-  right: 950,
-  headlineTop: 196,
-  headlineSize: 64,
-  chipY: 362,
-  buttonsY: 432,
-  traceY: 1182,
-  traceH: 190,
-  captionTop: 1404,
+  right: 930,
+  brandTop: 300,
+  headlineTop: 348,
+  headlineSize: 60,
+  chipY: 490,
+  buttonsY: 548,
+  buttonW: 390,
+  stampY: 704,
+  traceY: 1118,
+  traceH: 176,
+  captionTop: 1318,
+  /** END: caption + CTA (no trace card), lifted to stay above the Reels caption UI. */
+  endCaptionTop: 1240,
   captionSize: 60,
   captionWidth: 820,
-  safeBottom: 1640,
-  char: {feet: [172, 1166] as P2, scale: 0.72},
+  safeBottom: 1470,
+  summaryTop: 484,
+  summaryStep: 272,
+  summaryH: 250,
+  scoreY: 506,
+  char: {feet: [172, 1100] as P2, scale: 0.66},
 } as const;
 const DARK = COLORS.outline;
 const CARD = 'rgba(9,16,24,0.84)';
@@ -121,7 +133,7 @@ const StampBadge: React.FC<{text: string; kind: Kind; t: number; alpha: number}>
   const pop = t < 8 ? 1.3 - 0.3 * Math.sin((Math.PI / 2) * (t / 8)) : 1;
   const w = text.length * 52 + 64;
   return (
-    <g transform={`translate(${LAYOUT.marginX + w / 2 + 6} 660) rotate(-6) scale(${pop})`} opacity={alpha * Math.min(1, t / 3)}>
+    <g transform={`translate(${LAYOUT.marginX + w / 2 + 6} ${LAYOUT.stampY}) rotate(-6) scale(${pop})`} opacity={alpha * Math.min(1, t / 3)}>
       <rect x={-w / 2} y={-62} width={w} height={124} rx={18} fill={KIND_COLOR[kind]} stroke={DARK} strokeWidth={7} />
       <text x={0} y={30} textAnchor="middle" fill={DARK} fontFamily={FONT} fontWeight={800} fontSize={84} letterSpacing={1}>
         {text}
@@ -135,8 +147,8 @@ const Check: React.FC<{x: number; y: number; color: string}> = ({x, y, color}) =
 const Buttons: React.FC<{b: NonNullable<ReturnType<typeof uiState>['buttons']>; kind: Kind}> = ({b, kind}) => (
   <g opacity={b.alpha} fontFamily={FONT}>
     {b.options.map((label, i) => {
-      const x = i === 0 ? LAYOUT.marginX : 540;
-      const w = 410;
+      const x = i === 0 ? LAYOUT.marginX : LAYOUT.right - LAYOUT.buttonW;
+      const w = LAYOUT.buttonW;
       const y = LAYOUT.buttonsY;
       const correct = i === b.correct;
       const r = b.revealed;
@@ -177,8 +189,8 @@ const TraceCard: React.FC<{c: number; ui: ReturnType<typeof uiState>}> = ({c, ui
   if (ui.traceAlpha <= 0) return null;
   const n = 150;
   const x0 = 128;
-  const x1 = 918;
-  const y0 = LAYOUT.traceY + 84;
+  const x1 = LAYOUT.right - 32;
+  const y0 = LAYOUT.traceY + 80;
   const y1 = LAYOUT.traceY + LAYOUT.traceH - 22;
   const X = (k: number) => x0 + ((x1 - x0) * k) / (n - 1);
   const Y = (d: number) => y1 - (Math.max(0, Math.min(1.6, d)) / 1.6) * (y1 - y0);
@@ -194,7 +206,7 @@ const TraceCard: React.FC<{c: number; ui: ReturnType<typeof uiState>}> = ({c, ui
       <text x={144} y={LAYOUT.traceY + 44} fill={COLORS.text} opacity={0.75} fontWeight={800} fontSize={22} letterSpacing={3}>
         GERAK UJUNG JORAN
       </text>
-      <text x={918} y={LAYOUT.traceY + 44} textAnchor="end" fill={color} fontWeight={800} fontSize={22} letterSpacing={2}>
+      <text x={LAYOUT.right - 32} y={LAYOUT.traceY + 44} textAnchor="end" fill={color} fontWeight={800} fontSize={22} letterSpacing={2}>
         {ui.status.text}
       </text>
       <line x1={x0} y1={Y(0.1)} x2={x1} y2={Y(0.1)} stroke={KIND_COLOR.slack} strokeOpacity={0.55} strokeWidth={2} strokeDasharray="8 8" />
@@ -235,9 +247,9 @@ const TopFish: React.FC<{at: P2; angle: number; alpha: number}> = ({at, angle, a
 const TopView: React.FC<{c: number; alpha: number; frame: number}> = ({c, alpha, frame}) => {
   if (alpha <= 0) return null;
   const tv = topViewAt(c);
-  const y0 = 548;
-  const y1 = 1158;
-  const shore = 1046;
+  const y0 = TV.y0;
+  const y1 = TV.y1;
+  const shore = TV_SHORE;
   const mid: P2 = [(tv.you[0] + tv.sinker[0]) / 2, (tv.you[1] + tv.sinker[1]) / 2];
   const dx = tv.sinker[0] - tv.you[0];
   const dy = tv.sinker[1] - tv.you[1];
@@ -254,7 +266,7 @@ const TopView: React.FC<{c: number; alpha: number; frame: number}> = ({c, alpha,
       <g clipPath="url(#tv-clip)">
         <rect x={LAYOUT.marginX} y={y0} width={LAYOUT.right - LAYOUT.marginX} height={y1 - y0} fill="#0E2334" />
         {[0, 1, 2, 3, 4, 5].map((i) => {
-          const y = y0 + ((frame * 1.2 + i * 90) % 520);
+          const y = y0 + ((frame * 1.2 + i * 75) % (shore - y0));
           return <path key={i} d={`M ${LAYOUT.marginX} ${y} q 60 -8 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0 t 120 0`} fill="none" stroke={COLORS.text} strokeOpacity={0.12} strokeWidth={2.5} />;
         })}
         <path d={`M ${LAYOUT.marginX} ${shore} q 107 -14 214 0 t 214 0 t 214 0 t 214 0 L ${LAYOUT.right} ${y1} L ${LAYOUT.marginX} ${y1} Z`} fill="#26323C" />
@@ -264,7 +276,7 @@ const TopView: React.FC<{c: number; alpha: number; frame: number}> = ({c, alpha,
       <text x={124} y={y0 + 44} fill={COLORS.text} opacity={0.75} fontWeight={800} fontSize={22} letterSpacing={3}>
         TAMPAK ATAS · APA YANG TERJADI
       </text>
-      <text x={890} y={shore + 52} textAnchor="end" fill={COLORS.text} opacity={0.5} fontWeight={700} fontSize={20} letterSpacing={2}>
+      <text x={LAYOUT.right - 40} y={shore + 46} textAnchor="end" fill={COLORS.text} opacity={0.5} fontWeight={700} fontSize={20} letterSpacing={2}>
         PANTAI
       </text>
       {/* line you → sinker (bows when the distance shrinks: slack) */}
@@ -339,18 +351,18 @@ const Summary: React.FC<{u: number; alpha: number}> = ({u, alpha}) => {
         const t0 = 24 + i * 62;
         const a = prog01(u, t0, t0 + 14);
         if (a <= 0) return null;
-        const y = 420 + i * 300;
+        const y = LAYOUT.summaryTop + i * LAYOUT.summaryStep;
         return (
           <g key={kind} opacity={a} transform={`translate(${(1 - a) * 30} 0)`}>
-            <rect x={LAYOUT.marginX} y={y} width={LAYOUT.right - LAYOUT.marginX} height={270} rx={24} fill={CARD} stroke={KIND_COLOR[kind]} strokeOpacity={0.35} strokeWidth={2} />
-            <Spark kind={kind} x={128} y={y + 70} w={230} h={130} t={prog01(u, t0, t0 + 40)} />
-            <text x={400} y={y + 82} fill={KIND_COLOR[kind]} fontWeight={800} fontSize={24} letterSpacing={2}>
+            <rect x={LAYOUT.marginX} y={y} width={LAYOUT.right - LAYOUT.marginX} height={LAYOUT.summaryH} rx={24} fill={CARD} stroke={KIND_COLOR[kind]} strokeOpacity={0.35} strokeWidth={2} />
+            <Spark kind={kind} x={128} y={y + 64} w={230} h={122} t={prog01(u, t0, t0 + 40)} />
+            <text x={400} y={y + 76} fill={KIND_COLOR[kind]} fontWeight={800} fontSize={24} letterSpacing={2}>
               {tag}
             </text>
-            <text x={400} y={y + 142} fill={COLORS.text} fontWeight={800} fontSize={36}>
+            <text x={400} y={y + 134} fill={COLORS.text} fontWeight={800} fontSize={36}>
               {verdict}
             </text>
-            <text x={400} y={y + 190} fill={COLORS.textDim} fontWeight={600} fontSize={26}>
+            <text x={400} y={y + 180} fill={COLORS.textDim} fontWeight={600} fontSize={26}>
               {detail}
             </text>
           </g>
@@ -383,20 +395,20 @@ const Score: React.FC<{s: NonNullable<ReturnType<typeof uiState>['score']>}> = (
       const x = LAYOUT.marginX + i * 112;
       return (
         <g key={i}>
-          <rect x={x} y={372} width={92} height={80} rx={18} fill={on ? COLORS.line : CARD} stroke={on ? DARK : COLORS.text} strokeOpacity={on ? 1 : 0.35} strokeWidth={on ? 4 : 2.5} />
-          <text x={x + 46} y={428} textAnchor="middle" fill={on ? DARK : COLORS.text} fontWeight={800} fontSize={42}>
+          <rect x={x} y={LAYOUT.scoreY} width={92} height={80} rx={18} fill={on ? COLORS.line : CARD} stroke={on ? DARK : COLORS.text} strokeOpacity={on ? 1 : 0.35} strokeWidth={on ? 4 : 2.5} />
+          <text x={x + 46} y={LAYOUT.scoreY + 56} textAnchor="middle" fill={on ? DARK : COLORS.text} fontWeight={800} fontSize={42}>
             {i}
           </text>
         </g>
       );
     })}
-    <text x={LAYOUT.marginX + 4 * 112} y={428} fill={COLORS.textDim} fontWeight={700} fontSize={36}>
+    <text x={LAYOUT.marginX + 4 * 112} y={LAYOUT.scoreY + 56} fill={COLORS.textDim} fontWeight={700} fontSize={36}>
       / 3
     </text>
     <g opacity={s.comment}>
-      <rect x={LAYOUT.marginX} y={476} width={560} height={70} rx={35} fill={CARD} stroke={COLORS.line} strokeWidth={2.5} />
-      <path d={`M ${LAYOUT.marginX + 30} 496 h 34 a 6 6 0 0 1 6 6 v 18 a 6 6 0 0 1 -6 6 h -18 l -10 9 v -9 h -6 a 6 6 0 0 1 -6 -6 v -18 a 6 6 0 0 1 6 -6 z`} fill={COLORS.line} />
-      <text x={LAYOUT.marginX + 92} y={522} fill={COLORS.text} fontWeight={700} fontSize={30}>
+      <rect x={LAYOUT.marginX} y={LAYOUT.scoreY + 104} width={560} height={70} rx={35} fill={CARD} stroke={COLORS.line} strokeWidth={2.5} />
+      <path d={`M ${LAYOUT.marginX + 30} ${LAYOUT.scoreY + 124} h 34 a 6 6 0 0 1 6 6 v 18 a 6 6 0 0 1 -6 6 h -18 l -10 9 v -9 h -6 a 6 6 0 0 1 -6 -6 v -18 a 6 6 0 0 1 6 -6 z`} fill={COLORS.line} />
+      <text x={LAYOUT.marginX + 92} y={LAYOUT.scoreY + 150} fill={COLORS.text} fontWeight={700} fontSize={30}>
         Tulis skormu di komentar
       </text>
     </g>
@@ -478,16 +490,16 @@ export const OmbakAtauIkan: React.FC<TipsProps & {sfx?: boolean}> = ({timeline, 
         <TraceCard c={c} ui={ui} />
       </svg>
       {/* header + headline */}
-      <div style={{position: 'absolute', left: LAYOUT.marginX, top: 150, right: W - LAYOUT.right, color: COLORS.text}}>
+      <div style={{position: 'absolute', left: LAYOUT.marginX, top: LAYOUT.brandTop, right: W - LAYOUT.right, color: COLORS.text}}>
         <div style={{fontSize: 30, fontWeight: 800, letterSpacing: 8}}>KOJA</div>
       </div>
       {ui.headline.text ? (
-        <div style={{position: 'absolute', left: LAYOUT.marginX, top: LAYOUT.headlineTop, width: LAYOUT.right - LAYOUT.marginX, fontSize: LAYOUT.headlineSize, fontWeight: 800, lineHeight: 1.08, letterSpacing: -1, opacity: ui.headline.alpha, transform: `translateY(${ui.headline.dy}px)`}}>
+        <div style={{position: 'absolute', left: LAYOUT.marginX, top: LAYOUT.headlineTop, width: LAYOUT.right - LAYOUT.marginX, fontSize: LAYOUT.headlineSize, fontWeight: 800, lineHeight: 1.06, letterSpacing: -1, textShadow: '0 2px 12px rgba(0,0,0,0.5)', opacity: ui.headline.alpha, transform: `translateY(${ui.headline.dy}px)`}}>
           <Marked text={ui.headline.text} />
         </div>
       ) : null}
       {/* caption */}
-      <div style={{position: 'absolute', left: LAYOUT.marginX, top: LAYOUT.captionTop, width: LAYOUT.captionWidth}}>
+      <div style={{position: 'absolute', left: LAYOUT.marginX, top: scene.id === 'END' ? LAYOUT.endCaptionTop : LAYOUT.captionTop, width: LAYOUT.captionWidth}}>
         <div style={{fontSize: LAYOUT.captionSize, fontWeight: 700, lineHeight: 1.1, opacity: capT, transform: `translateY(${(1 - capT) * 16}px)`, textShadow: '0 2px 12px rgba(0,0,0,0.6)'}}>
           <Marked text={scene.caption} />
         </div>

@@ -7,6 +7,7 @@ import {locate} from '../engine/timeline/remap';
 import type {ResolvedTimeline} from '../engine/timeline/types';
 import {rig, rodCurve, uiState} from '../src/tips/ombak/state';
 import {END_CTA, LAYOUT, plain} from '../src/tips/ombak/OmbakAtauIkan';
+import {TEXT_SAFE, checkTextBox} from '../src/platform/safeZones';
 
 const MAX_TIP = 60; // px per frame
 const wrapLines = (text: string, size: number, width: number, k = 0.56) => {
@@ -37,23 +38,38 @@ const check = (name: string, T: ResolvedTimeline) => {
     prevTip = tip;
     heads.add(uiState(c).headline.text);
   }
+  // Frame 0 must already show the dominant text (feed autoplay, scrolling, default cover).
+  const h0 = uiState(locate(T, 0).canonical).headline;
+  if (!h0.text || h0.alpha < 1) fail.push(`frame 0: headline not fully visible (alpha ${h0.alpha.toFixed(2)})`);
+  // Other readable UI blocks (static boxes from the layout).
+  const blocks = [
+    {id: 'quiz buttons', x0: LAYOUT.marginX, y0: LAYOUT.buttonsY, x1: LAYOUT.right, y1: LAYOUT.buttonsY + 76},
+    {id: 'trace card', x0: LAYOUT.marginX, y0: LAYOUT.traceY, x1: LAYOUT.right, y1: LAYOUT.traceY + LAYOUT.traceH},
+    {id: 'summary rows', x0: LAYOUT.marginX, y0: LAYOUT.summaryTop, x1: LAYOUT.right, y1: LAYOUT.summaryTop + 2 * LAYOUT.summaryStep + LAYOUT.summaryH},
+  ];
+  for (const b of blocks) fail.push(...checkTextBox(b, 'any'));
+  if (LAYOUT.traceY < LAYOUT.summaryTop) fail.push('layout order broken');
   if (maxTip > MAX_TIP) fail.push(`rod tip moves ${maxTip.toFixed(1)} px in one frame (f${maxTipF})`);
   const headRows: string[] = [];
   for (const h of heads) {
     if (!h) continue;
     const n = wrapLines(plain(h), LAYOUT.headlineSize, LAYOUT.right - LAYOUT.marginX, 0.6);
-    const bottom = LAYOUT.headlineTop + n * LAYOUT.headlineSize * 1.08;
+    const bottom = LAYOUT.headlineTop + n * LAYOUT.headlineSize * 1.06;
     if (n > 2 || bottom > LAYOUT.chipY - 10) fail.push(`headline "${plain(h)}": ${n} lines, bottom ${bottom.toFixed(0)}`);
+    fail.push(...checkTextBox({id: `headline "${plain(h)}"`, x0: LAYOUT.marginX, y0: LAYOUT.brandTop, x1: LAYOUT.right, y1: bottom}, 'title'));
     headRows.push(`| ${plain(h)} | ${n} | ${bottom.toFixed(0)} |`);
   }
   const capRows: string[] = [];
   for (const s of T.scenes) {
     const cap = plain(s.caption);
     const n = wrapLines(cap, LAYOUT.captionSize, LAYOUT.captionWidth);
-    let bottom = LAYOUT.captionTop + n * LAYOUT.captionSize * 1.1;
+    const top = s.id === 'END' ? LAYOUT.endCaptionTop : LAYOUT.captionTop;
+    let bottom = top + n * LAYOUT.captionSize * 1.1;
     if (s.id === 'END') bottom += 14 + wrapLines(END_CTA, 34, LAYOUT.captionWidth) * 34 * 1.2;
     const need = s.id === 'END' ? Math.ceil(((cap.length + END_CTA.length) / 20) * T.fps) : Math.max(30, Math.ceil((cap.length / 15) * T.fps));
-    const ok = n <= 2 && bottom <= LAYOUT.safeBottom && s.duration >= need && cap.length <= 31;
+    const zone = checkTextBox({id: `caption ${s.id}`, x0: LAYOUT.marginX, y0: top, x1: LAYOUT.marginX + LAYOUT.captionWidth, y1: bottom}, 'caption');
+    fail.push(...zone);
+    const ok = n <= 2 && bottom <= LAYOUT.safeBottom && s.duration >= need && cap.length <= 31 && !zone.length;
     if (!ok) fail.push(`caption ${s.id}: ${n} lines, bottom ${bottom.toFixed(0)}, ${s.duration} f (needs ${need}), ${cap.length} chars`);
     capRows.push(`| ${s.id} | ${cap} | ${n} | ${bottom.toFixed(0)} | ${s.duration} ≥ ${need} | ${ok ? 'OK' : 'FAIL'} |`);
   }
@@ -77,7 +93,7 @@ const check = (name: string, T: ResolvedTimeline) => {
     '|---|---|---|',
     ...headRows,
     '',
-    '| Scene | Caption | Lines | Bottom px (≤ 1640) | Frames ≥ needed | Result |',
+    `| Scene | Caption | Lines | Bottom px (≤ ${TEXT_SAFE.caption.bottom}) | Frames ≥ needed | Result |`,
     '|---|---|---|---|---|---|',
     ...capRows,
   ];

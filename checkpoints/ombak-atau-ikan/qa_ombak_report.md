@@ -2,61 +2,61 @@
 
 ## Silent
 - Duration: 2261 frames (75.37 s) · narrated: false
-- Max rod-tip motion: 35.4 px/frame at f77 (limit 60)
+- Max rod-tip motion: 29.9 px/frame at f77 (limit 60)
 
 | Headline | Lines | Bottom px |
 |---|---|---|
-| Joran tiba-tiba lurus. | 1 | 265 |
-| Ombak atau ikan? | 1 | 265 |
-| Ikan lepas atau ikan makan? | 2 | 334 |
-| Ombak itu berirama. | 1 | 265 |
-| Kamu benar berapa? | 1 | 265 |
+| Joran tiba-tiba lurus. | 1 | 412 |
+| Ombak atau ikan? | 1 | 412 |
+| Ikan lepas atau ikan makan? | 2 | 475 |
+| Ombak itu berirama. | 1 | 412 |
+| Kamu benar berapa? | 1 | 412 |
 
-| Scene | Caption | Lines | Bottom px (≤ 1640) | Frames ≥ needed | Result |
+| Scene | Caption | Lines | Bottom px (≤ 1470) | Frames ≥ needed | Result |
 |---|---|---|---|---|---|
-| S01 | Banyak yang salah baca | 1 | 1470 | 216 ≥ 44 | OK |
-| S02 | Tebak dalam 3 ronde | 1 | 1470 | 120 ≥ 38 | OK |
-| S03 | Perhatikan ujung joran | 1 | 1470 | 150 ≥ 44 | OK |
-| S04 | Seirama ombak? Biarkan. | 1 | 1470 | 240 ≥ 46 | OK |
-| S05 | Perhatikan ujung joran | 1 | 1470 | 150 ≥ 44 | OK |
-| S06 | Di luar irama = ikan | 1 | 1470 | 165 ≥ 40 | OK |
-| S07 | Tunggu melengkung, gulung | 2 | 1536 | 195 ≥ 50 | OK |
-| S08 | Yang tadi di awal | 1 | 1470 | 150 ≥ 34 | OK |
-| S09 | Ikan lari, senar kendor | 1 | 1470 | 250 ≥ 46 | OK |
-| S10 | Gulung cepat sampai tegang | 2 | 1536 | 135 ≥ 52 | OK |
-| S11 | Di luar irama? Itu ikan. | 1 | 1470 | 250 ≥ 48 | OK |
-| S12 | Tulis skormu di komentar | 1 | 1470 | 135 ≥ 48 | OK |
-| END | KOJA Fishing | Baca Ujung Joran | 2 | 1591 | 105 ≥ 105 | OK |
+| S01 | Banyak yang salah baca | 1 | 1384 | 216 ≥ 44 | OK |
+| S02 | Tebak dalam 3 ronde | 1 | 1384 | 120 ≥ 38 | OK |
+| S03 | Perhatikan ujung joran | 1 | 1384 | 150 ≥ 44 | OK |
+| S04 | Seirama ombak? Biarkan. | 1 | 1384 | 240 ≥ 46 | OK |
+| S05 | Perhatikan ujung joran | 1 | 1384 | 150 ≥ 44 | OK |
+| S06 | Di luar irama = ikan | 1 | 1384 | 165 ≥ 40 | OK |
+| S07 | Tunggu melengkung, gulung | 2 | 1450 | 195 ≥ 50 | OK |
+| S08 | Yang tadi di awal | 1 | 1384 | 150 ≥ 34 | OK |
+| S09 | Ikan lari, senar kendor | 1 | 1384 | 250 ≥ 46 | OK |
+| S10 | Gulung cepat sampai tegang | 2 | 1450 | 135 ≥ 52 | OK |
+| S11 | Di luar irama? Itu ikan. | 1 | 1384 | 250 ≥ 48 | OK |
+| S12 | Tulis skormu di komentar | 1 | 1384 | 135 ≥ 48 | OK |
+| END | KOJA Fishing | Baca Ujung Joran | 2 | 1427 | 105 ≥ 105 | OK |
 
 **All checks passed.**
 
 ## Narrated (PLACEHOLDER audio — timing test only)
 - Duration: 2333 frames (77.77 s) · narrated: true
-- Max rod-tip motion: 35.4 px/frame at f77 (limit 60)
+- Max rod-tip motion: 29.9 px/frame at f77 (limit 60)
 
 | Headline | Lines | Bottom px |
 |---|---|---|
-| Joran tiba-tiba lurus. | 1 | 265 |
-| Ombak atau ikan? | 1 | 265 |
-| Ikan lepas atau ikan makan? | 2 | 334 |
-| Ombak itu berirama. | 1 | 265 |
-| Kamu benar berapa? | 1 | 265 |
+| Joran tiba-tiba lurus. | 1 | 412 |
+| Ombak atau ikan? | 1 | 412 |
+| Ikan lepas atau ikan makan? | 2 | 475 |
+| Ombak itu berirama. | 1 | 412 |
+| Kamu benar berapa? | 1 | 412 |
 
-| Scene | Caption | Lines | Bottom px (≤ 1640) | Frames ≥ needed | Result |
+| Scene | Caption | Lines | Bottom px (≤ 1470) | Frames ≥ needed | Result |
 |---|---|---|---|---|---|
-| S01 | Banyak yang salah baca | 1 | 1470 | 224 ≥ 44 | OK |
-| S02 | Tebak dalam 3 ronde | 1 | 1470 | 120 ≥ 38 | OK |
-| S03 | Perhatikan ujung joran | 1 | 1470 | 150 ≥ 44 | OK |
-| S04 | Seirama ombak? Biarkan. | 1 | 1470 | 254 ≥ 46 | OK |
-| S05 | Perhatikan ujung joran | 1 | 1470 | 150 ≥ 44 | OK |
-| S06 | Di luar irama = ikan | 1 | 1470 | 173 ≥ 40 | OK |
-| S07 | Tunggu melengkung, gulung | 2 | 1536 | 205 ≥ 50 | OK |
-| S08 | Yang tadi di awal | 1 | 1470 | 150 ≥ 34 | OK |
-| S09 | Ikan lari, senar kendor | 1 | 1470 | 261 ≥ 46 | OK |
-| S10 | Gulung cepat sampai tegang | 2 | 1536 | 135 ≥ 52 | OK |
-| S11 | Di luar irama? Itu ikan. | 1 | 1470 | 263 ≥ 48 | OK |
-| S12 | Tulis skormu di komentar | 1 | 1470 | 143 ≥ 48 | OK |
-| END | KOJA Fishing | Baca Ujung Joran | 2 | 1591 | 105 ≥ 105 | OK |
+| S01 | Banyak yang salah baca | 1 | 1384 | 224 ≥ 44 | OK |
+| S02 | Tebak dalam 3 ronde | 1 | 1384 | 120 ≥ 38 | OK |
+| S03 | Perhatikan ujung joran | 1 | 1384 | 150 ≥ 44 | OK |
+| S04 | Seirama ombak? Biarkan. | 1 | 1384 | 254 ≥ 46 | OK |
+| S05 | Perhatikan ujung joran | 1 | 1384 | 150 ≥ 44 | OK |
+| S06 | Di luar irama = ikan | 1 | 1384 | 173 ≥ 40 | OK |
+| S07 | Tunggu melengkung, gulung | 2 | 1450 | 205 ≥ 50 | OK |
+| S08 | Yang tadi di awal | 1 | 1384 | 150 ≥ 34 | OK |
+| S09 | Ikan lari, senar kendor | 1 | 1384 | 261 ≥ 46 | OK |
+| S10 | Gulung cepat sampai tegang | 2 | 1450 | 135 ≥ 52 | OK |
+| S11 | Di luar irama? Itu ikan. | 1 | 1384 | 263 ≥ 48 | OK |
+| S12 | Tulis skormu di komentar | 1 | 1384 | 143 ≥ 48 | OK |
+| END | KOJA Fishing | Baca Ujung Joran | 2 | 1427 | 105 ≥ 105 | OK |
 
 | Narration | Start | End | Room | Result |
 |---|---|---|---|---|

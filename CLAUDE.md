@@ -15,3 +15,6 @@ Read STORYBOARD.md and storyboard.pdf; inspect the JPG keyframes and reference.m
 3. After user approval of these visual checkpoints, render a preview MP4, review transitions, then render the full 1080x1920 MP4. Use Remotion CLI and a compatible Chromium environment; if environment cannot render, provide project files and exact reproducible render commands instead of claiming success.
 
 No audio required for the first preview. Do not change the approved storyboard or style without approval.
+
+## Platform safe zones (all videos)
+Follow docs/PLATFORM_SAFE_ZONES.md (values in src/platform/safeZones.ts): dominant title inside y 300–640 and fully visible on frame 0 (grid 3:4 and feed 4:5 crops, Reels top bar); captions and all readable text end at y ≤ 1470 (Reels username/Follow/caption); nothing readable right of x 940 in the lower half (like/comment/share/save). Render a `SafeZone-<Composition>` sheet with the checkpoints.

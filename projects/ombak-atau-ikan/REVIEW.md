@@ -31,3 +31,10 @@ Surf bed + wave wash on every beat (ducked under narration), tip taps, snap, cou
 chime/stamp, reel ratchet, splash, whooshes — all synthesised (`scripts/make-sfx-beach.sh`).
 Narration QA now measures onsets on a narration-only stem (`--props '{"sfx":false}'`), peak on the full mix.
 Voice: Edge is a draft voice. Human recording route: `docs/REKAM_SUARA_ANDROID.md`.
+
+## Platform layout (draft-1c)
+Re-laid out for Instagram safe zones (docs/PLATFORM_SAFE_ZONES.md): KOJA label + headline moved to y 300–475
+(visible in grid 3:4 / feed 4:5, below the Reels top bar), first headline visible on frame 0, chip/buttons
+490–624, rod and character moved up and slightly smaller (scale 0.72 → 0.66), top-view card 640–1104, trace card
+1118–1294, captions 1318–1450 (END 1240–1440), right edge 950 → 930. Colours, font, timing and narration
+unchanged. Sheet: checkpoints/platform/safezones_after_ombak.jpg.
