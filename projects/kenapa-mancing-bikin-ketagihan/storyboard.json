@@ -1,0 +1,68 @@
+{
+  "title": "Kenapa Mancing Bikin Ketagihan?",
+  "slug": "kenapa-mancing-bikin-ketagihan",
+  "type": "edukasi-santai",
+  "language": "id-ID",
+  "targetDurationSec": 58,
+  "source": {
+    "durationSec": 59.1,
+    "language": "id",
+    "transcribed": "local speech-to-text (Whisper small), checked against on-screen text",
+    "seenClearly": "Explainer motion-graphic flat (kuning/krem/hitam): hook 'Berjam-jam menunggu, cuma satu ikan kecil, besoknya balik lagi. Kenapa?' → 3 alasan: (1) tarikan tak bisa ditebak, hadiah acak seperti permainan keberuntungan; (2) semangat saat menunggu, tiap pelampung bergerak 'ini dia'; (3) suasana tenang, jauh dari notifikasi; + tiap tarikan = kemenangan kecil, ikan lepas jadi cerita → kesimpulan: yang bikin ketagihan adalah menunggu, berharap, tenang → penutup: atur waktu, pulang dulu, ikan masih ada besok. Tidak ada iklan.",
+    "unclear": "Penjelasan 'otak suka hadiah acak' adalah gambaran populer, bukan data; ditulis sebagai bahasa santai tanpa angka atau klaim ilmiah."
+  },
+  "atm": {
+    "amati": [
+      "0–8 s: hook paradoks (lama menunggu, hasil kecil, tetap balik) + pertanyaan 'Kenapa?'",
+      "8–20 s: alasan 1 tarikan tak bisa ditebak (grafik datar lalu lonjakan, dadu, mesin slot)",
+      "20–31 s: alasan 2 semangat saat menunggu (bar energi naik, pelampung bergerak)",
+      "31–41 s: alasan 3 suasana menenangkan (matahari terbenam, riak, lonceng notifikasi dicoret)",
+      "41–46 s: bonus: tarikan = kemenangan kecil (+1), ikan lepas jadi cerita",
+      "46–53 s: kesimpulan bukan soal ikannya: menunggu, berharap, tenang",
+      "53–58 s: penutup peduli: atur waktu, pulang dulu"
+    ],
+    "tiru": [
+      "Struktur hook paradoks → 3 alasan bernomor → kesimpulan → penutup hangat",
+      "Teks bertumbuh mengikuti narasi dengan satu kata kunci disorot",
+      "Ritme cepat ±4–6 s per gagasan, satu ikon/visual per gagasan"
+    ],
+    "modifikasi": [
+      "Narasi ditulis ulang dalam bahasa pemancing santai (bukan salinan teks layar referensi)",
+      "Bang Koja sebagai tokoh yang mengalami tiap alasan (duduk menunggu, strike, cerita ikan lepas)",
+      "Latar ilustrasi KOJA (kolam/dermaga/pantai senja), bukan motion-graphic flat kuning",
+      "'Permainan keberuntungan' diganti 'kayak buka hadiah kejutan' agar tidak menyerempet judi",
+      "Penanda nomor 1/2/3 versi KOJA; penutup KOJA + ajakan follow"
+    ]
+  },
+  "voice": {
+    "source": "tts",
+    "engine": "edge",
+    "style": "Pria dewasa, santai dan hangat, seperti teman mancing curhat; jeda pendek setelah 'Kenapa?' dan tiap nomor."
+  },
+  "language_notes": {
+    "berjam-jam duduk menunggu": "seharian nongkrong nunggu",
+    "umpan disambar": "umpan disambar / joran ditarik",
+    "permainan keberuntungan": "buka hadiah kejutan (hindari kesan judi)",
+    "pelampung bergerak": "pelampung goyang / pelampung tenggelam",
+    "ini dia": "nah, ini dia!",
+    "ikan yang lepas jadi cerita": "ikan lepas pun jadi bahan cerita di tongkrongan"
+  },
+  "scenes": [
+    {"id":"S01","ref":[0,8],"durationSec":7.5,"action":"Hook: lama menunggu, hasil kecil, besok balik lagi. Kenapa?","visual":"bg_dermaga · char_bangkoja_duduk lalu duduk_ikan (ikan kecil) · jam berputar cepat · lalu mikir + fx_seru","caption":"Kenapa mancing bikin ketagihan?","vo":"Seharian nongkrong nunggu, dapatnya cuma satu ikan kecil. Tapi besok pagi, kamu balik lagi. Kenapa, ya?","confidence":"high","notes":"Judul tampil di frame 0"},
+    {"id":"S02","ref":[8,15],"durationSec":7.0,"action":"Alasan 1: tarikan tak bisa ditebak","visual":"bg_dermaga · char_bangkoja_duduk (ngantuk) → char_bangkoja_strike · fx_cipratan · label nomor 1","caption":"1. Tarikannya nggak bisa ditebak","vo":"Satu: tarikannya nggak bisa ditebak. Kadang sepuluh menit sepi, eh tiba-tiba umpan disambar.","confidence":"high","notes":""},
+    {"id":"S03","ref":[15,20],"durationSec":5.5,"action":"Hadiah acak terasa seru","visual":"bg_dermaga · char_bangkoja_menggulung · prop_kotak_hadiah muncul (ikan? ranting? sandal?) dengan tanda tanya","caption":"Kayak buka hadiah kejutan","vo":"Kita paling senang sama kejutan. Tiap lemparan rasanya kayak buka hadiah, isinya apa ya?","confidence":"high","notes":"Diubah dari 'permainan keberuntungan'"},
+    {"id":"S04","ref":[20,29],"durationSec":8.0,"action":"Alasan 2: seru sudah terasa saat menunggu","visual":"bg_kolam_pemancingan · char_bangkoja_duduk_talk · prop_pelampung goyang → fx_seru · Bang Koja nunjuk","caption":"2. Nunggunya aja udah seru","vo":"Dua: serunya bukan cuma pas ikan makan. Nunggunya aja udah deg-degan. Pelampung goyang sedikit, langsung mikir: nah, ini dia!","confidence":"high","notes":""},
+    {"id":"S05","ref":[29,31],"durationSec":3.0,"action":"Harapan itu menyenangkan","visual":"bg_kolam_pemancingan · char_bangkoja_jempol · fx_hati","caption":"Berharap pun udah bikin senang","vo":"Rasa berharap itu sendiri udah bikin senang.","confidence":"high","notes":""},
+    {"id":"S06","ref":[31,41],"durationSec":8.5,"action":"Alasan 3: suasana menenangkan, jauh dari notifikasi","visual":"bg_pantai senja · char_bangkoja_santai (mata terpejam, tarik napas) · fx_gerak angin · prop_hp_notif dicoret/terbalik","caption":"3. Suasananya bikin tenang","vo":"Tiga: suasananya bikin tenang. Air, angin, sepi, jauh dari notifikasi. Kepala yang penuh akhirnya bisa istirahat.","confidence":"high","notes":""},
+    {"id":"S07","ref":[41,46],"durationSec":6.0,"action":"Tarikan = kemenangan kecil; ikan lepas jadi cerita","visual":"bg_perahu · char_bangkoja_duduk_ikan + fx_kilau '+1' → char_bangkoja_nunjuk (cerita, tangan lebar) + fx_keringat","caption":"Ikan lepas pun jadi cerita","vo":"Tiap tarikan rasanya kayak menang kecil. Ikan yang lepas pun jadi bahan cerita di tongkrongan.","confidence":"high","notes":""},
+    {"id":"S08","ref":[46,53],"durationSec":7.0,"action":"Kesimpulan: bukan soal ikannya","visual":"bg_batu_pemecah_ombak senja · char_bangkoja_berdiri_joran · 3 kata muncul bergantian (menunggu · berharap · tenang)","caption":"Menunggu, berharap, tenang","vo":"Jadi, mancing itu bukan cuma soal ikannya. Yang bikin ketagihan: menunggu, berharap, dan rasa tenang di antaranya.","confidence":"high","notes":""},
+    {"id":"S09","ref":[53,58],"durationSec":5.0,"action":"Penutup: atur waktu, pulang dulu","visual":"bg_dermaga senja · char_bangkoja_pulang_mancing (bawa joran + cooler) berjalan · jam","caption":"Pulang dulu, ikan masih ada besok","vo":"Tapi tetap atur waktu, ya. Pulang dulu, ikannya masih ada besok.","confidence":"high","notes":""},
+    {"id":"END","ref":[58,59.1],"durationSec":3.0,"action":"Penutup KOJA","visual":"brand_koja.png · char_bangkoja_jempol","caption":"KOJA Fishing","vo":null,"confidence":"high","notes":"Tambahan KOJA, tidak ada di referensi"}
+  ],
+  "ending": {"caption": "KOJA Fishing | Kenapa Mancing Bikin Ketagihan?", "cta": "Follow KOJA buat cerita & tips mancing lainnya."},
+  "review": [
+    "'Permainan keberuntungan' diganti 'buka hadiah kejutan' (hindari asosiasi judi)",
+    "Tanpa klaim ilmiah/angka; 'otak suka hadiah acak' disederhanakan jadi 'kita senang kejutan'",
+    "Aset baru kandidat: prop_pelampung, prop_hp_notif, prop_kotak_hadiah, char_bangkoja_santai, char_bangkoja_pulang_mancing"
+  ]
+}
