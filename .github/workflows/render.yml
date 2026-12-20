@@ -141,8 +141,8 @@ jobs:
         run: |
           if [ -f "$PROJECT_DIR/project.json" ] && grep -q '"style": "koja-ilustrasi' "$PROJECT_DIR/project.json"; then
             python3 -m pip install --quiet pillow numpy scipy
-            [ -d projects/kit-koja/package ] && python3 scripts/ingest-assets.py kit-koja
-            [ -d "$PROJECT_DIR/package" ] && python3 scripts/ingest-assets.py "$PROJECT_ID"
+            if [ -d projects/kit-koja/package ]; then python3 scripts/ingest-assets.py kit-koja; fi
+            if [ -d "$PROJECT_DIR/package" ]; then python3 scripts/ingest-assets.py "$PROJECT_ID"; fi
           else
             echo "not an illustrated project"
           fi
