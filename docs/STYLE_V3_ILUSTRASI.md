@@ -8,7 +8,7 @@ and attaches it to Gemini. Code: `src/illustrated/` · colours/type: `src/illust
 ## Look
 | Element | Rule |
 |---|---|
-| Background | Warm white paper `#FAFAF7` with very light grain. Scenes are *vignettes*: the ground (dock, sand, rocks, grass, water edge) is drawn as an island that fades into white — no full-bleed painted backgrounds. |
+| Background | Warm white paper `#FAF6EC` (measured from the Gemini backgrounds) with very light grain. Scenes are *vignettes*: the ground (dock, sand, rocks, grass, water edge) is drawn as an island that fades into white — no full-bleed painted backgrounds. |
 | Line | Hand-inked black outline, slightly uneven weight (thicker on the outer contour, thinner inside), no pure-vector look. |
 | Colour | Soft flat colour with light gouache/watercolour shading and a few highlights. Muted natural palette: navy hoodie `#2B3346`, skin `#E7B48F`, wood `#B98F62`, grass `#8FA35A`, water `#BCD3D6`, silver fish. Brand accents only from the logo: teal `#005A5C`, orange `#F0680C`. |
 | Character | **Bang Koja** as in the sample: young Indonesian man, short messy black hair, round thin-rim glasses, big friendly smile with visible teeth, navy/black hoodie with drawstrings, dark trousers, black fishing gloves, dark sneakers. Same face, proportions and outfit in every asset. |

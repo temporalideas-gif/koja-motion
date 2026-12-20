@@ -1,6 +1,6 @@
 {
   "id": "demo-ilustrasi",
-  "version": "demo-1",
+  "version": "demo-2",
   "style": "koja-ilustrasi-v1",
   "fps": 30,
   "width": 1080,
@@ -9,7 +9,7 @@
   "methods": [
     {
       "id": "I",
-      "title": "Demo KOJA Ilustrasi (placeholder assets)"
+      "title": "Demo KOJA Ilustrasi (kit-koja assets)"
     }
   ],
   "voice": {
@@ -38,7 +38,7 @@
       "method": "I",
       "src": [
         0,
-        74
+        79
       ],
       "caption": "",
       "maxStretch": 1,
@@ -48,19 +48,46 @@
         "offset": 4
       },
       "shot": {
-        "bg": "bg_dermaga",
+        "bg": "bg_kantor",
         "camera": {
           "from": [
             1,
             540,
-            960
+            980
           ],
           "to": [
-            1.03,
+            1.04,
             540,
-            980
+            1000
           ]
         },
+        "layers": [
+          {
+            "asset": "char_bangkoja_pulang_kerja",
+            "at": [
+              700,
+              1290
+            ],
+            "scale": 0.56,
+            "anim": [
+              "in:rise@0",
+              "breathe"
+            ],
+            "talk": true
+          },
+          {
+            "asset": "fx_keringat",
+            "at": [
+              835,
+              700
+            ],
+            "scale": 0.18,
+            "anim": [
+              "in:pop@30",
+              "bob"
+            ]
+          }
+        ],
         "texts": [
           {
             "text": "“Pulang kerja kamu *free* nggak?”",
@@ -74,8 +101,8 @@
       "id": "S02",
       "method": "I",
       "src": [
-        75,
-        194
+        80,
+        209
       ],
       "caption": "",
       "maxStretch": 1,
@@ -88,62 +115,72 @@
         "bg": "bg_dermaga",
         "camera": {
           "from": [
-            1.03,
+            1,
             540,
             980
           ],
           "to": [
-            1.06,
+            1.05,
             540,
-            1000
+            1010
           ]
         },
         "layers": [
           {
-            "asset": "prop_joran",
+            "asset": "prop_tas",
             "at": [
-              760,
-              1430
+              230,
+              1235
             ],
-            "rotate": 28,
+            "scale": 0.24,
             "anim": [
-              "in:rise@6",
-              "sway"
+              "in:drop@20"
             ]
           },
           {
             "asset": "prop_tacklebox",
             "at": [
               820,
-              1450
+              1215
             ],
-            "scale": 0.8,
+            "scale": 0.27,
             "anim": [
-              "in:drop@24"
+              "in:drop@30"
             ]
           },
           {
-            "asset": "char_bangkoja_duduk",
+            "asset": "prop_topi",
             "at": [
-              430,
-              1450
+              810,
+              1290
             ],
+            "scale": 0.2,
             "anim": [
-              "in:pop@2",
+              "in:drop@38"
+            ]
+          },
+          {
+            "asset": "char_bangkoja_duduk_ikan",
+            "at": [
+              520,
+              1290
+            ],
+            "scale": 0.5,
+            "anim": [
+              "in:pop@4",
               "breathe"
             ],
-            "talk": true,
-            "scale": 0.82
+            "talk": true
           },
           {
             "asset": "fx_kilau",
             "at": [
-              640,
+              870,
               820
             ],
-            "scale": 0.6,
+            "scale": 0.22,
             "anim": [
-              "in:pop@40",
+              "in:pop@46",
               "wiggle"
             ]
           }
@@ -159,7 +196,7 @@
             "role": "label",
             "at": [
               84,
-              660
+              650
             ],
             "in": 4
           }
@@ -170,13 +207,13 @@
       "id": "S03",
       "method": "I",
       "src": [
-        195,
-        284
+        210,
+        299
       ],
       "caption": "Langsung ke *dermaga*.",
       "maxStretch": 1,
       "narration": {
-        "text": "Langsung ke dermaga.",
+        "text": "Langsung ke dermaga, dong.",
         "cue": "start",
         "offset": 4
       },
@@ -184,47 +221,64 @@
         "bg": "bg_dermaga",
         "camera": {
           "from": [
-            1.06,
+            1.05,
             540,
-            1000
+            1010
           ],
           "to": [
-            1.18,
-            480,
-            1120
+            1.16,
+            540,
+            1000
           ]
         },
         "layers": [
           {
-            "asset": "prop_joran",
+            "asset": "prop_tas",
             "at": [
-              760,
-              1430
+              230,
+              1235
             ],
-            "rotate": 28,
-            "anim": [
-              "sway"
-            ]
+            "scale": 0.24
           },
           {
             "asset": "prop_tacklebox",
             "at": [
               820,
-              1450
+              1215
             ],
-            "scale": 0.8
+            "scale": 0.27
           },
           {
-            "asset": "char_bangkoja_duduk",
+            "asset": "prop_topi",
             "at": [
-              430,
-              1450
+              810,
+              1290
             ],
+            "scale": 0.2
+          },
+          {
+            "asset": "char_bangkoja_duduk_ikan",
+            "at": [
+              520,
+              1290
+            ],
+            "scale": 0.5,
             "anim": [
               "breathe"
             ],
-            "talk": true,
-            "scale": 0.82
+            "talk": true
+          },
+          {
+            "asset": "fx_hati",
+            "at": [
+              760,
+              780
+            ],
+            "scale": 0.35,
+            "anim": [
+              "in:pop@20",
+              "float"
+            ]
           }
         ],
         "texts": [

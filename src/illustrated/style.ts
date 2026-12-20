@@ -4,7 +4,7 @@ import {loadFont} from '@remotion/fonts';
 import {staticFile} from 'remotion';
 
 export const ILLU = {
-  paper: '#FAFAF7',
+  paper: '#FAF6EC', // matches the paper of the Gemini backgrounds (measured)
   paperShade: '#EFEDE6',
   ink: '#151515',
   inkSoft: '#4A4A48',

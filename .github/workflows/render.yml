@@ -139,12 +139,12 @@ jobs:
 
       - name: Ingest illustrated asset package (KOJA Ilustrasi projects only)
         run: |
-          if [ -d "$PROJECT_DIR/package" ]; then
-            python3 -m pip install --quiet pillow numpy
+          if [ -f "$PROJECT_DIR/project.json" ] && grep -q '"style": "koja-ilustrasi' "$PROJECT_DIR/project.json"; then
+            python3 -m pip install --quiet pillow numpy scipy
             [ -d projects/kit-koja/package ] && python3 scripts/ingest-assets.py kit-koja
-            python3 scripts/ingest-assets.py "$PROJECT_ID"
+            [ -d "$PROJECT_DIR/package" ] && python3 scripts/ingest-assets.py "$PROJECT_ID"
           else
-            echo "no asset package for $PROJECT_ID"
+            echo "not an illustrated project"
           fi
 
       - name: Geometry / timing QA
