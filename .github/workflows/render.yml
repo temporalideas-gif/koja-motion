@@ -41,6 +41,10 @@ on:
         type: choice
         options: ['1', '0.5']
         default: '1'
+      direct_link:
+        description: 'Buat link download MP4 langsung (GitHub Release; bisa dibuka siapa pun yang punya link bila repo publik)'
+        type: boolean
+        default: true
 
 concurrency:
   group: render-${{ github.ref }}
@@ -53,6 +57,8 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      name: ${{ steps.render.outputs.name }}
     env:
       # PROJECT, PROJECT_DIR, PROJECT_ID and QA_SCRIPT are resolved from the composition (scripts/project-of.ts).
       COMPOSITION: ${{ inputs.composition }}
@@ -151,10 +157,12 @@ jobs:
         run: npx tsx "$QA_SCRIPT"
 
       - name: Render
+        id: render
         run: |
           mkdir -p out
           NAME="koja-${COMPOSITION}-$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}"
           echo "NAME=$NAME" >> "$GITHUB_ENV"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
           AUDIO=""; [ "$NARRATED" = "true" ] && AUDIO="--audio-codec=aac"
           npx remotion render src/index.ts "$COMPOSITION" "out/$NAME.mp4" \
             --codec=h264 --crf=18 --scale=${{ inputs.scale }} $AUDIO --log=info
@@ -172,7 +180,7 @@ jobs:
           {
             echo "### $COMPOSITION"
             [ -f "out/$NAME.mp4" ] && ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration -of compact "out/$NAME.mp4"
-            echo; echo "Download: **Artifacts → $NAME** (bottom of this page)."
+            echo; echo "Download: link MP4 langsung ada di ringkasan job **publish** (di atas), atau Artifacts → $NAME (zip, bawah halaman)."
             for f in out/qa/*.md; do [ -f "$f" ] && { echo; cat "$f"; }; done
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -190,3 +198,55 @@ jobs:
             public/voiceover/${{ env.PROJECT_ID }}/manifest.json
             public/voiceover/${{ env.PROJECT_ID }}/usage.json
             public/voiceover/${{ env.PROJECT_ID }}/audio/
+
+  # Direct-download link for non-technical admins: the MP4 is attached to a GitHub Release, so one tap
+  # on the link downloads/plays the .mp4 itself (no zip). Runs in its own job: only this job can write.
+  publish:
+    needs: render
+    if: inputs.direct_link && needs.render.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      NAME: ${{ needs.render.outputs.name }}
+      COMPOSITION: ${{ inputs.composition }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      KEEP_VIDEO_RELEASES: '30'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.render.outputs.name }}
+          path: dl
+
+      - name: Create release with the MP4
+        run: |
+          MP4=$(find dl -maxdepth 2 -name "$NAME.mp4" | head -1)
+          [ -n "$MP4" ] || { echo "::error::MP4 $NAME.mp4 not found in artifact"; exit 1; }
+          TAG="video-${GITHUB_RUN_ID}"
+          {
+            echo "Video **$COMPOSITION**, dirender dari \`$GITHUB_REF_NAME\` @ \`${GITHUB_SHA::7}\`."
+            echo
+            echo "Download MP4: https://github.com/$GH_REPO/releases/download/$TAG/$NAME.mp4"
+            echo
+            echo "Run: $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo "_Draft produksi: tinjau dulu sebelum diunggah ke platform._"
+          } > notes.md
+          gh release create "$TAG" "$MP4" --target "$GITHUB_SHA" --prerelease \
+            --title "$COMPOSITION · $(date -u +%Y-%m-%d\ %H:%M) UTC" --notes-file notes.md
+          URL="https://github.com/$GH_REPO/releases/download/$TAG/$NAME.mp4"
+          echo "::notice title=Download MP4::$URL"
+          {
+            echo "## ⬇️ Download MP4"
+            echo
+            echo "### [$NAME.mp4]($URL)"
+            echo
+            echo "Klik link di atas untuk langsung download / putar MP4 (bisa dari iPhone: tekan lama → Unduh File Tertaut, atau buka lalu Bagikan → Simpan ke File)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove old video releases (keep the newest ${{ env.KEEP_VIDEO_RELEASES }})
+        run: |
+          gh release list --limit 200 --json tagName,createdAt --jq '[.[] | select(.tagName | startswith("video-"))] | sort_by(.createdAt) | reverse | .['"$KEEP_VIDEO_RELEASES"':] | .[].tagName' \
+            | while read -r t; do [ -n "$t" ] && gh release delete "$t" --yes --cleanup-tag; done

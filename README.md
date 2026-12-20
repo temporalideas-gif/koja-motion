@@ -42,7 +42,9 @@ Everything runs on GitHub’s servers. You only need the GitHub app or a mobile 
    - **Max characters** — hard cap for billable text per run (1–1500, default 1500; the full script is ~656 characters).
    - **Sound effects** — off by default.
    - **Output scale** — `0.5` for a fast low-res check, `1` for full 1080×1920.
-4. Wait for the green tick (about 10–20 min at full size). Open the run → scroll to **Artifacts** → tap the artifact to download a `.zip` containing the MP4, the QA report, and (narrated) the timeline and audio clips. Most phones open the zip in Files / Google Files.
+4. Wait for the green tick (about 10–20 min at full size). Open the run: under **Annotations** a notice **Download MP4** shows the link, and the *publish* section of the Summary has **⬇️ Download MP4**. Tap that link and the `.mp4` itself downloads or plays (no zip; on iPhone: long-press → *Download Linked File*, or open it → Share → *Save to Files*). The same link is on the repo's **Releases** page (`video-<run id>`, newest first; the newest 30 are kept).
+   - The link works for anyone who has it while the repository is public. Untick **Buat link download MP4 langsung** for a run that must not get a link.
+   - Developers: **Artifacts** (bottom of the run page) still holds a `.zip` with the MP4, the QA report and (narrated) the timeline and audio clips.
 
 Artifacts are kept for 14 days. The run page’s **Summary** shows resolution/duration and the QA report.
 
