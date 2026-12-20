@@ -24,5 +24,5 @@ Actions → **Render video** → Run workflow:
 - Branch: `claude/beautiful-sagan-gldz3f`
 - composition: `OmbakAtauIkanNarrated`
 - tts_provider: **import**
-Hasil MP4 ada di bagian **Artifacts** run tersebut. Kalau ada file yang kurang, run berhenti dan
+Hasil MP4: buka run tersebut, klik link **Download MP4** (bagian Annotations atau ringkasan *publish*) (langsung file .mp4, tanpa zip). Kalau ada file yang kurang, run berhenti dan
 menyebut scene mana yang belum ada.

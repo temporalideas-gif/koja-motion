@@ -18,4 +18,8 @@ Follow `docs/WORKFLOW_KOJA_MOTION.md` exactly. Reply in Indonesian.
 4. When the package arrives: ingest, fill the shots, register in `ILLUSTRATED` (src/timeline.ts) and add the
    composition to `.github/workflows/render.yml` options, run QA, send start/middle/end stills plus the
    SafeZone sheet for approval; after approval dispatch the render workflow with `<Comp>Narrated` + `edge`
-   and give the artifact link. Never publish or use billable voices without explicit approval.
+   (`direct_link` on), wait for it, then give the user the **direct .mp4 link** from the run's `publish` job:
+   `https://github.com/<owner>/<repo>/releases/download/video-<run id>/<NAME>.mp4` (the run notice "Download MP4",
+   or `gh api repos/<owner>/<repo>/releases/tags/video-<run id>` → `assets[0].browser_download_url`).
+   Never send the zipped Artifacts link to the user: admins download on phones (iPhone cannot open zips easily).
+   Never publish or use billable voices without explicit approval.

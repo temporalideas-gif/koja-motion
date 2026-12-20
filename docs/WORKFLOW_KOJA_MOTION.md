@@ -31,7 +31,8 @@ di `project.json` (layer, pose, gerak, teks, kamera) → mendaftarkan komposisi 
 (`ILLUSTRATED`) → QA (`npx tsx scripts/qa-illustrated.ts <slug>`) → still awal/tengah/akhir + lembar
 `SafeZone-<Comp>` untuk ditinjau → setelah user setuju: workflow **Render video** di GitHub Actions
 dengan komposisi `<Comp>Narrated` dan suara **edge** (gratis; pilihan default owner). MP4 diambil dari
-Artifacts. Tidak ada publikasi tanpa review user.
+link **Download MP4** di halaman run (Annotations, atau ringkasan job *publish*): satu klik langsung MP4, tanpa zip (lihat README).
+Tidak ada publikasi ke platform tanpa review user.
 
 ## Yang tidak dilakukan
 - Tidak menyalin overlay, karakter, logo, teks atau frame video referensi.

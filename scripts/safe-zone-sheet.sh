@@ -9,7 +9,7 @@ FRAMES=("${@:-0}")
 OUT=out/qa/safezones; mkdir -p "$OUT"
 inputs=()
 for f in "${FRAMES[@]}"; do
-  npx remotion still src/index.ts "SafeZone-$COMP" "$OUT/${COMP}_$f.png" --frame="$f" --scale=0.4 --log=error
+  npx remotion still src/index.ts "SafeZone-$COMP" "$OUT/${COMP}_$f.png" --frame="$f" --scale=0.4 --log=error ${REMOTION_BROWSER:+--browser-executable=$REMOTION_BROWSER}
   inputs+=(-i "$OUT/${COMP}_$f.png")
 done
 ffmpeg -y -loglevel error "${inputs[@]}" -filter_complex "hstack=inputs=${#FRAMES[@]}" -frames:v 1 "out/qa/safezones_$COMP.jpg" 2>/dev/null \
