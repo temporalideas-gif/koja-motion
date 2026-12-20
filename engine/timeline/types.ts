@@ -70,6 +70,12 @@ export interface AudioSpec {
   /** Peak ceiling (dBFS). Clips above it are attenuated (never boosted). */
   peakTargetDb: number;
   narrationVolume: number;
+  /** Skip leading/trailing silence of each clip at playback (files are not modified). Default true. */
+  trimSilence?: boolean;
+  /** Level below which audio counts as silence. Default -45 dBFS. */
+  silenceDb?: number;
+  /** Silence kept before/after speech when trimming. Default 0.06 s. */
+  keepPadSec?: number;
 }
 
 export interface SfxEvent {
@@ -101,6 +107,9 @@ export interface ClipMeasure {
   /** Path relative to public/. */
   file: string;
   durationSec: number;
+  /** Leading/trailing silence measured in the file (seconds). */
+  leadSilenceSec?: number;
+  trailSilenceSec?: number;
   peakDb: number;
   gain: number;
   provider: ProviderId;
@@ -140,6 +149,8 @@ export interface ResolvedAudio {
   file: string;
   start: number;
   durationFrames: number;
+  /** Source frames skipped at the start of the file (leading silence). */
+  trimBefore?: number;
   volume: number;
   text?: string;
   placeholder?: boolean;

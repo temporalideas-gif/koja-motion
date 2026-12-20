@@ -17,10 +17,10 @@ on:
       composition:
         description: 'Composition to render'
         type: choice
-        options: [KojaKnots, KojaKnotsNarrated, KojaKnotsV1]
+        options: [KojaKnots, KojaKnotsNarrated, KojaKnotsV1, SenarMulticolor, SenarMulticolorNarrated, OmbakAtauIkan, OmbakAtauIkanNarrated, IlluDemo, IlluDemoNarrated]
         default: KojaKnots
       tts_provider:
-        description: 'Narration source (KojaKnotsNarrated only). google = billable'
+        description: 'Narration source (…Narrated compositions only). google = billable'
         type: choice
         options: [placeholder, edge, import, google]
         default: placeholder
@@ -54,10 +54,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      PROJECT: projects/koja-knots/project.json
-      PROJECT_ID: koja-knots
+      # PROJECT, PROJECT_DIR, PROJECT_ID and QA_SCRIPT are resolved from the composition (scripts/project-of.ts).
       COMPOSITION: ${{ inputs.composition }}
-      NARRATED: ${{ inputs.composition == 'KojaKnotsNarrated' }}
+      NARRATED: ${{ endsWith(inputs.composition, 'Narrated') }}
       TTS_PROVIDER: ${{ inputs.tts_provider }}
       TTS_CHAR_LIMIT: ${{ inputs.char_limit }}
       # Billable synthesis is only ever confirmed for a google run with the approval box ticked.
@@ -84,6 +83,9 @@ jobs:
 
       - name: Install npm dependencies
         run: npm ci
+
+      - name: Resolve project for the composition
+        run: npx tsx scripts/project-of.ts "$COMPOSITION" | tee -a "$GITHUB_ENV"
 
       - name: Install edge-tts
         if: env.NARRATED == 'true' && inputs.tts_provider == 'edge'
@@ -123,8 +125,8 @@ jobs:
         with:
           path: public/voiceover/${{ env.PROJECT_ID }}/audio
           # File names are content hashes of (provider, voice, text), so partial restores are safe.
-          key: vo-${{ inputs.tts_provider }}-${{ hashFiles('projects/koja-knots/project.json', 'projects/koja-knots/audio-import/**') }}
-          restore-keys: vo-${{ inputs.tts_provider }}-
+          key: vo-${{ env.PROJECT_ID }}-${{ inputs.tts_provider }}-${{ hashFiles(env.PROJECT, format('{0}/audio-import/**', env.PROJECT_DIR)) }}
+          restore-keys: vo-${{ env.PROJECT_ID }}-${{ inputs.tts_provider }}-
 
       - name: Build narration + timeline
         if: env.NARRATED == 'true'
@@ -135,8 +137,18 @@ jobs:
           npx tsx engine/voiceover/cli.ts plan  --project "$PROJECT" --provider "$TTS_PROVIDER"
           npx tsx engine/voiceover/cli.ts build --project "$PROJECT" --provider "$TTS_PROVIDER" ${{ inputs.enable_sfx && '--sfx' || '' }}
 
+      - name: Ingest illustrated asset package (KOJA Ilustrasi projects only)
+        run: |
+          if [ -f "$PROJECT_DIR/project.json" ] && grep -q '"style": "koja-ilustrasi' "$PROJECT_DIR/project.json"; then
+            python3 -m pip install --quiet pillow numpy scipy
+            if [ -d projects/kit-koja/package ]; then python3 scripts/ingest-assets.py kit-koja; fi
+            if [ -d "$PROJECT_DIR/package" ]; then python3 scripts/ingest-assets.py "$PROJECT_ID"; fi
+          else
+            echo "not an illustrated project"
+          fi
+
       - name: Geometry / timing QA
-        run: npx tsx scripts/qa.ts
+        run: npx tsx "$QA_SCRIPT"
 
       - name: Render
         run: |
@@ -149,7 +161,10 @@ jobs:
 
       - name: Audio QA on rendered file
         if: env.NARRATED == 'true'
-        run: npx tsx scripts/qa.ts --mix "out/$NAME.mp4"
+        run: |
+          # Narration-only stem (effects off) for onset timing; peak is checked on the full mix.
+          npx remotion render src/index.ts "$COMPOSITION" "out/qa/narration-stem.wav" --codec=wav --props='{"sfx":false}' --log=error
+          npx tsx scripts/qa-mix.ts "out/$NAME.mp4" "public/voiceover/$PROJECT_ID/timeline.json" "out/qa/narration-stem.wav"
 
       - name: Summary
         if: always()
@@ -158,7 +173,7 @@ jobs:
             echo "### $COMPOSITION"
             [ -f "out/$NAME.mp4" ] && ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration -of compact "out/$NAME.mp4"
             echo; echo "Download: **Artifacts → $NAME** (bottom of this page)."
-            [ -f out/qa/qa_report.md ] && { echo; cat out/qa/qa_report.md; }
+            for f in out/qa/*.md; do [ -f "$f" ] && { echo; cat "$f"; }; done
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload MP4 + reports
@@ -170,7 +185,7 @@ jobs:
           if-no-files-found: warn
           path: |
             out/*.mp4
-            out/qa/qa_report.md
+            out/qa/*.md
             public/voiceover/${{ env.PROJECT_ID }}/timeline.json
             public/voiceover/${{ env.PROJECT_ID }}/manifest.json
             public/voiceover/${{ env.PROJECT_ID }}/usage.json

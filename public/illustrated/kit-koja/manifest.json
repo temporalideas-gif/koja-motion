@@ -1,0 +1,500 @@
+{
+  "project": "kit-koja",
+  "assets": [
+    {
+      "id": "bg_batu_pemecah_ombak",
+      "file": "illustrated/kit-koja/bg_batu_pemecah_ombak.png",
+      "w": 1080,
+      "h": 1920,
+      "anchor": [
+        0,
+        0
+      ],
+      "kind": "bg"
+    },
+    {
+      "id": "bg_dermaga",
+      "file": "illustrated/kit-koja/bg_dermaga.png",
+      "w": 1080,
+      "h": 1920,
+      "anchor": [
+        0,
+        0
+      ],
+      "kind": "bg"
+    },
+    {
+      "id": "bg_kantor",
+      "file": "illustrated/kit-koja/bg_kantor.png",
+      "w": 1080,
+      "h": 1920,
+      "anchor": [
+        0,
+        0
+      ],
+      "kind": "bg"
+    },
+    {
+      "id": "bg_kolam_pemancingan",
+      "file": "illustrated/kit-koja/bg_kolam_pemancingan.png",
+      "w": 1080,
+      "h": 1920,
+      "anchor": [
+        0,
+        0
+      ],
+      "kind": "bg"
+    },
+    {
+      "id": "bg_pantai",
+      "file": "illustrated/kit-koja/bg_pantai.png",
+      "w": 1080,
+      "h": 1920,
+      "anchor": [
+        0,
+        0
+      ],
+      "kind": "bg"
+    },
+    {
+      "id": "bg_perahu",
+      "file": "illustrated/kit-koja/bg_perahu.png",
+      "w": 1080,
+      "h": 1920,
+      "anchor": [
+        0,
+        0
+      ],
+      "kind": "bg"
+    },
+    {
+      "id": "brand_koja",
+      "file": "illustrated/kit-koja/brand_koja.png",
+      "w": 1682,
+      "h": 588,
+      "anchor": [
+        841,
+        588
+      ],
+      "kind": "brand"
+    },
+    {
+      "id": "char_bangkoja_berdiri_joran",
+      "file": "illustrated/kit-koja/char_bangkoja_berdiri_joran.png",
+      "w": 462,
+      "h": 1339,
+      "anchor": [
+        231,
+        1339
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_berdiri_joran_talk",
+      "file": "illustrated/kit-koja/char_bangkoja_berdiri_joran_talk.png",
+      "w": 462,
+      "h": 1339,
+      "anchor": [
+        231,
+        1339
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_casting",
+      "file": "illustrated/kit-koja/char_bangkoja_casting.png",
+      "w": 752,
+      "h": 1017,
+      "anchor": [
+        376,
+        1017
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_casting_talk",
+      "file": "illustrated/kit-koja/char_bangkoja_casting_talk.png",
+      "w": 752,
+      "h": 1017,
+      "anchor": [
+        376,
+        1017
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_duduk",
+      "file": "illustrated/kit-koja/char_bangkoja_duduk.png",
+      "w": 640,
+      "h": 901,
+      "anchor": [
+        320,
+        901
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_duduk_ikan",
+      "file": "illustrated/kit-koja/char_bangkoja_duduk_ikan.png",
+      "w": 818,
+      "h": 1113,
+      "anchor": [
+        409,
+        1113
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_duduk_ikan_talk",
+      "file": "illustrated/kit-koja/char_bangkoja_duduk_ikan_talk.png",
+      "w": 818,
+      "h": 1113,
+      "anchor": [
+        409,
+        1113
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_duduk_talk",
+      "file": "illustrated/kit-koja/char_bangkoja_duduk_talk.png",
+      "w": 640,
+      "h": 901,
+      "anchor": [
+        320,
+        901
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_jempol",
+      "file": "illustrated/kit-koja/char_bangkoja_jempol.png",
+      "w": 655,
+      "h": 1112,
+      "anchor": [
+        327,
+        1112
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_jempol_talk",
+      "file": "illustrated/kit-koja/char_bangkoja_jempol_talk.png",
+      "w": 655,
+      "h": 1112,
+      "anchor": [
+        327,
+        1112
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_menggulung",
+      "file": "illustrated/kit-koja/char_bangkoja_menggulung.png",
+      "w": 672,
+      "h": 996,
+      "anchor": [
+        336,
+        996
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_menggulung_talk",
+      "file": "illustrated/kit-koja/char_bangkoja_menggulung_talk.png",
+      "w": 672,
+      "h": 996,
+      "anchor": [
+        336,
+        996
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_mikir",
+      "file": "illustrated/kit-koja/char_bangkoja_mikir.png",
+      "w": 340,
+      "h": 993,
+      "anchor": [
+        170,
+        993
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_mikir_talk",
+      "file": "illustrated/kit-koja/char_bangkoja_mikir_talk.png",
+      "w": 340,
+      "h": 993,
+      "anchor": [
+        170,
+        993
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_nunjuk",
+      "file": "illustrated/kit-koja/char_bangkoja_nunjuk.png",
+      "w": 483,
+      "h": 980,
+      "anchor": [
+        241,
+        980
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_nunjuk_talk",
+      "file": "illustrated/kit-koja/char_bangkoja_nunjuk_talk.png",
+      "w": 483,
+      "h": 980,
+      "anchor": [
+        241,
+        980
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_pulang_kerja",
+      "file": "illustrated/kit-koja/char_bangkoja_pulang_kerja.png",
+      "w": 664,
+      "h": 1131,
+      "anchor": [
+        332,
+        1131
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_pulang_kerja_talk",
+      "file": "illustrated/kit-koja/char_bangkoja_pulang_kerja_talk.png",
+      "w": 664,
+      "h": 1131,
+      "anchor": [
+        332,
+        1131
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_strike",
+      "file": "illustrated/kit-koja/char_bangkoja_strike.png",
+      "w": 785,
+      "h": 960,
+      "anchor": [
+        392,
+        960
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_strike_talk",
+      "file": "illustrated/kit-koja/char_bangkoja_strike_talk.png",
+      "w": 785,
+      "h": 960,
+      "anchor": [
+        392,
+        960
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "fx_cipratan",
+      "file": "illustrated/kit-koja/fx_cipratan.png",
+      "w": 815,
+      "h": 612,
+      "anchor": [
+        407,
+        612
+      ],
+      "kind": "fx"
+    },
+    {
+      "id": "fx_gerak",
+      "file": "illustrated/kit-koja/fx_gerak.png",
+      "w": 892,
+      "h": 863,
+      "anchor": [
+        446,
+        863
+      ],
+      "kind": "fx"
+    },
+    {
+      "id": "fx_hati",
+      "file": "illustrated/kit-koja/fx_hati.png",
+      "w": 244,
+      "h": 221,
+      "anchor": [
+        122,
+        221
+      ],
+      "kind": "fx"
+    },
+    {
+      "id": "fx_keringat",
+      "file": "illustrated/kit-koja/fx_keringat.png",
+      "w": 232,
+      "h": 397,
+      "anchor": [
+        116,
+        397
+      ],
+      "kind": "fx"
+    },
+    {
+      "id": "fx_kilau",
+      "file": "illustrated/kit-koja/fx_kilau.png",
+      "w": 482,
+      "h": 467,
+      "anchor": [
+        241,
+        467
+      ],
+      "kind": "fx"
+    },
+    {
+      "id": "fx_seru",
+      "file": "illustrated/kit-koja/fx_seru.png",
+      "w": 162,
+      "h": 627,
+      "anchor": [
+        81,
+        627
+      ],
+      "kind": "fx"
+    },
+    {
+      "id": "prop_botol",
+      "file": "illustrated/kit-koja/prop_botol.png",
+      "w": 284,
+      "h": 787,
+      "anchor": [
+        142,
+        787
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_cooler",
+      "file": "illustrated/kit-koja/prop_cooler.png",
+      "w": 648,
+      "h": 674,
+      "anchor": [
+        324,
+        674
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_ikan_kakap",
+      "file": "illustrated/kit-koja/prop_ikan_kakap.png",
+      "w": 864,
+      "h": 519,
+      "anchor": [
+        432,
+        519
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_ikan_kuwe",
+      "file": "illustrated/kit-koja/prop_ikan_kuwe.png",
+      "w": 820,
+      "h": 463,
+      "anchor": [
+        410,
+        463
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_joran",
+      "file": "illustrated/kit-koja/prop_joran.png",
+      "w": 849,
+      "h": 872,
+      "anchor": [
+        424,
+        872
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_kail",
+      "file": "illustrated/kit-koja/prop_kail.png",
+      "w": 595,
+      "h": 711,
+      "anchor": [
+        297,
+        711
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_reel",
+      "file": "illustrated/kit-koja/prop_reel.png",
+      "w": 592,
+      "h": 766,
+      "anchor": [
+        296,
+        766
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_tacklebox",
+      "file": "illustrated/kit-koja/prop_tacklebox.png",
+      "w": 822,
+      "h": 747,
+      "anchor": [
+        411,
+        747
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_tas",
+      "file": "illustrated/kit-koja/prop_tas.png",
+      "w": 566,
+      "h": 709,
+      "anchor": [
+        283,
+        709
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_timah",
+      "file": "illustrated/kit-koja/prop_timah.png",
+      "w": 339,
+      "h": 733,
+      "anchor": [
+        169,
+        733
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_topi",
+      "file": "illustrated/kit-koja/prop_topi.png",
+      "w": 733,
+      "h": 550,
+      "anchor": [
+        366,
+        550
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_umpan_lure",
+      "file": "illustrated/kit-koja/prop_umpan_lure.png",
+      "w": 807,
+      "h": 452,
+      "anchor": [
+        403,
+        452
+      ],
+      "kind": "prop"
+    }
+  ]
+}

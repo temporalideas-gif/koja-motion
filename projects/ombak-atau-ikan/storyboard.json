@@ -1,0 +1,261 @@
+{
+  "title": "Ombak atau Ikan?",
+  "slug": "ombak-atau-ikan",
+  "type": "tips",
+  "language": "id-ID",
+  "targetDurationSec": 75,
+  "source": {
+    "durationSec": 74.44,
+    "language": "en",
+    "transcribed": "local speech-to-text (Whisper small), checked against on-screen text",
+    "seenClearly": "Kuis 3 ronde membaca ujung joran surf fishing: ombak (manggut seirama), gigitan (ketukan tajam di luar irama), joran tiba-tiba lurus = ikan lari ke pantai (timah tercabut, senar kendor). Ringkasan + ajakan menulis skor. 59–74 s: iklan aplikasi.",
+    "unclear": "Fisika disederhanakan (ilustrasi). Tidak ada klaim angka; ritme ombak 2,8 s dipilih untuk visual, bukan data."
+  },
+  "atm": {
+    "amati": [
+      "0–9 s: hook joran lurus + tantangan 3 ronde",
+      "10–21 s: ronde 1 ombak (seirama)",
+      "22–35 s: ronde 2 gigitan (di luar irama) + cara strike: jangan sentak, tunggu melengkung",
+      "36–51 s: ronde 3 senar kendor = ikan lari ke pantai, diagram tampak atas, gulung cepat",
+      "52–59 s: ringkasan ritme + CTA skor di komentar",
+      "59–74 s: iklan aplikasi (dibuang)"
+    ],
+    "tiru": [
+      "Format kuis 3 ronde dengan hitung mundur dan jawaban",
+      "Hook dari kejadian paling membingungkan (joran lurus), dijawab di ronde terakhir",
+      "Grafik gerak ujung joran untuk membuat ritme terlihat",
+      "Ringkasan 3 aturan + ajakan menulis skor"
+    ],
+    "modifikasi": [
+      "Narasi ditulis ulang dalam bahasa pemancing Indonesia (bukan terjemahan): manggut-manggut, ketukan, dihentak, melengkung, timah tercabut, senar kendor, gulung",
+      "Bang Koja sebagai karakter yang bereaksi di pantai",
+      "Lingkungan ilustrasi KOJA (pantai senja berlapis), bukan foto",
+      "Desain kartu, tombol, stempel dan grafik KOJA sendiri; grafik diberi penanda 'ombak' dan lingkaran ketukan agar 'di luar irama' terlihat jelas",
+      "Ronde 2 ditambah langkah aksi (S07) agar penonton tahu kapan menghentak",
+      "Iklan aplikasi dihapus; penutup KOJA"
+    ]
+  },
+  "voice": {
+    "source": "tts",
+    "style": "Pria dewasa, santai, seperti teman mancing menjelaskan; tempo sedang, jeda pendek setelah jawaban."
+  },
+  "language_notes": {
+    "rod went straight": "joran tiba-tiba lurus",
+    "line goes slack": "senar kendor",
+    "nods then lets go": "manggut-manggut pelan, lalu balik lagi",
+    "sharp little taps": "ketukan kecil tapi tajam",
+    "off the beat": "di sela ombak, nggak ikut irama",
+    "don't yank it": "jangan buru-buru dihentak",
+    "let the rod load up": "tunggu joran melengkung dulu",
+    "reel tight": "gulung sampai senar tegang",
+    "sinker pops loose": "timah tercabut dari dasar",
+    "fish on": "ikan makan / ikan dapat",
+    "drop it in the comments": "tulis skormu di kolom komentar"
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "ref": [
+        0,
+        5.6
+      ],
+      "durationSec": 7.2,
+      "action": "Rod tip went straight (slow-mo); 'Fish gone or fish on? Most people get this wrong.'",
+      "visual": "Pantai senja (blue hour). Joran di tancapan pasir, ujungnya mengetuk 3x lalu mendadak lurus; senar kendor melengkung. Bang Koja kaget. Kartu 'Gerak Ujung Joran' menunjukkan beban lalu jatuh ke garis KENDOR. Tombol 'Ikan lepas?' / 'Ikan makan?'.",
+      "caption": "Banyak yang salah baca",
+      "vo": "Joran tiba-tiba lurus, senar kendor. Ikannya lepas, atau malah lagi makan? Banyak yang salah baca.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S02",
+      "ref": [
+        5.6,
+        9.2
+      ],
+      "durationSec": 4.0,
+      "action": "'Let's test you. Bite or wave? Three rounds.'",
+      "visual": "Panggung diredupkan, '3 RONDE' + tiga titik lime; joran kembali ke posisi normal di belakang.",
+      "caption": "Tebak dalam 3 ronde",
+      "vo": "Coba tebak dulu: ombak atau ikan? Ada tiga ronde.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S03",
+      "ref": [
+        10.1,
+        13.0
+      ],
+      "durationSec": 5.0,
+      "action": "Round 1, countdown, rod nods.",
+      "visual": "RONDE 1/3, tombol Ombak/Ikan, hitung mundur 3-2-1. Ujung joran manggut-manggut tepat saat ombak datang.",
+      "caption": "Perhatikan ujung joran",
+      "vo": "Ronde satu. Perhatikan ujung jorannya.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S04",
+      "ref": [
+        13.0,
+        21.0
+      ],
+      "durationSec": 8.0,
+      "action": "Answer WAVE: nods then lets go on the beat of the sets; 'That's just the ocean. Leave it.'",
+      "visual": "Stempel 'OMBAK.' (biru), tombol Ombak tercentang. Penanda 'ombak' muncul di grafik tepat di puncak gerakan.",
+      "caption": "Seirama ombak? Biarkan.",
+      "vo": "Ombak. Ujung joran manggut-manggut pelan, lalu balik lagi, pas seirama sama ombak. Itu cuma ombak, biarkan saja.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S05",
+      "ref": [
+        22.0,
+        25.5
+      ],
+      "durationSec": 5.0,
+      "action": "Round 2, countdown, small sharp taps.",
+      "visual": "RONDE 2/3, ombak lebih kecil, muncul ketukan tajam di sela ombak; hitung mundur.",
+      "caption": "Perhatikan ujung joran",
+      "vo": "Ronde dua.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S06",
+      "ref": [
+        25.5,
+        31.0
+      ],
+      "durationSec": 5.5,
+      "action": "Answer BITE: sharp little taps between the waves, off the beat.",
+      "visual": "Stempel 'IKAN!' (lime). Grafik: penanda ombak + lingkaran di tiap ketukan yang jatuh di luar irama.",
+      "caption": "Di luar irama = ikan",
+      "vo": "Ikan. Ketukannya kecil tapi tajam, datang di sela ombak, nggak ikut irama.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S07",
+      "ref": [
+        31.0,
+        35.0
+      ],
+      "durationSec": 6.5,
+      "action": "'That's a fish on your bait. Don't yank it. Let the rod load up, then reel tight.'",
+      "visual": "Joran melengkung dalam dan bergetar (ikan menarik): status 'TUNGGU MELENGKUNG' lalu 'GULUNG SAMPAI TEGANG'.",
+      "caption": "Tunggu melengkung, gulung",
+      "vo": "Jangan buru-buru dihentak. Tunggu joran melengkung dulu, baru gulung sampai senar tegang.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S08",
+      "ref": [
+        36.0,
+        40.0
+      ],
+      "durationSec": 5.0,
+      "action": "Last round: the clip from the start.",
+      "visual": "RONDE 3/3 'Ikan lepas atau ikan makan?': ulangan kejadian di awal (ketukan lalu joran lurus, senar kendor).",
+      "caption": "Yang tadi di awal",
+      "vo": "Ronde terakhir. Yang tadi di awal.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S09",
+      "ref": [
+        40.0,
+        48.0
+      ],
+      "durationSec": 8.33,
+      "action": "Answer FISH ON: fish grabbed the bait and swam toward the beach; sinker pops loose, line goes slack (top-view diagram).",
+      "visual": "Stempel 'IKAN MAKAN!' (oranye). Kartu TAMPAK ATAS: ikan menyambar umpan, lari ke pantai, timah tercabut, senar membusur kendor.",
+      "caption": "Ikan lari, senar kendor",
+      "vo": "Ikan makan! Umpan disambar, lalu ikannya lari ke arah pantai. Timah ikut tercabut dari dasar, makanya senar kendor.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S10",
+      "ref": [
+        48.0,
+        51.0
+      ],
+      "durationSec": 4.5,
+      "action": "'Reel fast till it comes tight.'",
+      "visual": "Kembali ke joran: senar digulung sampai lurus, joran melengkung lagi, status 'SENAR TEGANG · IKAN DAPAT'. Bang Koja jempol.",
+      "caption": "Gulung cepat sampai tegang",
+      "vo": "Gulung cepat sampai senarnya tegang lagi.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S11",
+      "ref": [
+        52.5,
+        56.9
+      ],
+      "durationSec": 8.33,
+      "action": "'Watch the rhythm. The waves keep time. Anything off the beat? Probably a fish.'",
+      "visual": "Kartu ringkasan 3 baris dengan grafik mini: Ikut irama → Ombak, biarkan · Di luar irama → Ikan, tunggu melengkung · Tiba-tiba kendor → Ikan lari, gulung cepat.",
+      "caption": "Di luar irama? Itu ikan.",
+      "vo": "Jadi, perhatikan iramanya. Ombak itu datang teratur. Kalau gerakannya keluar dari irama, besar kemungkinan itu ikan.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "S12",
+      "ref": [
+        56.9,
+        58.8
+      ],
+      "durationSec": 4.5,
+      "action": "'How many did you get? Drop it in the comments.'",
+      "visual": "Chip skor 0-1-2-3 menyala bergantian, ajakan 'Tulis skormu di komentar'. Bang Koja menunjuk.",
+      "caption": "Tulis skormu di komentar",
+      "vo": "Kamu benar berapa dari tiga? Tulis skormu di kolom komentar.",
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "END",
+      "ref": [
+        58.8,
+        59.0
+      ],
+      "durationSec": 3.5,
+      "action": "(Original continues with an app advertisement, 59–74 s: left out.)",
+      "visual": "KOJA besar di langit senja, caption + ajakan follow, Bang Koja jempol.",
+      "caption": "KOJA Fishing | Baca Ujung Joran",
+      "vo": null,
+      "voFile": null,
+      "confidence": "high",
+      "notes": ""
+    }
+  ],
+  "ending": {
+    "caption": "KOJA Fishing | Baca Ujung Joran",
+    "cta": "Follow KOJA untuk tips mancing lainnya."
+  },
+  "review": [
+    "Cek istilah lokal: 'timah' vs 'pemberat' sesuai kebiasaan audiens",
+    "Durasi 75 s (asli 59 s tanpa iklan): ditambah S07 dan jeda baca",
+    "Fisika disederhanakan; tanpa klaim angka atau kekuatan"
+  ]
+}

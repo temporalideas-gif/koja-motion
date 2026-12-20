@@ -11,12 +11,13 @@
 // Env: TTS_PROVIDER, TTS_CHAR_LIMIT (default 1500), TTS_CONFIRM_BILLABLE=true,
 //      GOOGLE_TTS_API_KEY | GOOGLE_APPLICATION_CREDENTIALS (+ GOOGLE_CLOUD_PROJECT).
 import crypto from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import type {ClipMeasure, ProviderId} from '../timeline/types';
 import {DEFAULT_AUDIO, solveTimeline} from '../timeline/solve';
 import {audioDir, loadProject, LoadedProject, manifestPath, outDir, publicRel, timelinePath, usagePath} from './project';
-import {peakDb, probeDuration, requireTools} from './media';
+import {peakDb, probeDuration, requireTools, silenceBounds} from './media';
 import {googleProvider, listGoogleVoices} from './providers/google';
 import {edgeProvider} from './providers/edge';
 import {placeholderProvider} from './providers/placeholder';
@@ -57,6 +58,9 @@ interface Job {
 }
 
 const IMPORT_EXT = ['.wav', '.mp3', '.m4a', '.flac', '.ogg'];
+/** Clean-up for human recordings (phone voice memos): low-cut, light denoise, gentle compression,
+ *  loudness normalised to -16 LUFS / -1.5 dBTP, mono 48 kHz. */
+export const VOICE_POLISH = 'highpass=f=85,lowpass=f=12000,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=9';
 
 const planJobs = (p: LoadedProject, provider: ProviderId): Job[] => {
   const voice = p.spec.voice ?? {provider};
@@ -69,8 +73,8 @@ const planJobs = (p: LoadedProject, provider: ProviderId): Job[] => {
       const candidates = s.narration.importFile ? [path.join(p.dir, base)] : IMPORT_EXT.map((e) => path.join(p.dir, base + e));
       const source = candidates.find((c) => fs.existsSync(c));
       if (!source) throw new Error(`import: no audio for ${s.id} (looked for ${candidates.map((c) => path.relative(p.root, c)).join(', ')})`);
-      const hash = sha(Buffer.concat([Buffer.from(`import:${ENGINE_VERSION}:`), fs.readFileSync(source)]));
-      const file = path.join(audioDir(p), `${s.id}-${hash}${path.extname(source).toLowerCase()}`);
+      const hash = sha(Buffer.concat([Buffer.from(`import:${ENGINE_VERSION}:${VOICE_POLISH}:`), fs.readFileSync(source)]));
+      const file = path.join(audioDir(p), `${s.id}-${hash}.wav`);
       jobs.push({sceneId: s.id, text, hash, file, cached: fs.existsSync(file), source});
     } else {
       const prov = PROVIDERS[provider];
@@ -110,7 +114,10 @@ const generate = async (p: LoadedProject) => {
   const voice = {...(p.spec.voice ?? {}), provider};
   for (const j of pending) {
     const tmp = `${j.file}.tmp${path.extname(j.file)}`;
-    if (provider === 'import') fs.copyFileSync(j.source!, tmp);
+    if (provider === 'import') {
+      const r = spawnSync('ffmpeg', ['-nostdin', '-v', 'error', '-y', '-i', j.source!, '-af', VOICE_POLISH, '-ac', '1', '-ar', '48000', tmp], {encoding: 'utf8'});
+      if (r.status !== 0) throw new Error(`import: could not process ${path.basename(j.source!)}: ${r.stderr}`);
+    }
     else await PROVIDERS[provider].synthesize(j.text, tmp, voice);
     probeDuration(tmp); // validate before committing to the cache
     fs.renameSync(tmp, j.file);
@@ -150,6 +157,9 @@ const resolve = (p: LoadedProject) => {
     const abs = path.join(p.root, 'public', c.file);
     if (!fs.existsSync(abs)) throw new Error(`manifest references missing file ${c.file}`);
     c.durationSec = probeDuration(abs);
+    const sb = silenceBounds(abs, p.spec.audio?.silenceDb ?? DEFAULT_AUDIO.silenceDb, c.durationSec);
+    c.leadSilenceSec = sb.lead;
+    c.trailSilenceSec = sb.trail;
   }
   const spec = flag('sfx') ? {...p.spec, sfx: p.spec.sfx ? {...p.spec.sfx, enabled: true} : undefined} : p.spec;
   let sfxDurations: Record<string, number> | undefined;
@@ -162,6 +172,7 @@ const resolve = (p: LoadedProject) => {
   const narr = tl.audio.filter((a) => a.kind === 'narration');
   console.log(`timeline: ${path.relative(p.root, timelinePath(p))} · ${tl.durationInFrames} frames (${(tl.durationInFrames / tl.fps).toFixed(2)} s) · ${narr.length} narration clips · sfx ${spec.sfx?.enabled ? 'on' : 'off'}`);
   for (const s of tl.scenes) console.log(`  ${s.id} start ${s.start} dur ${s.duration} stretch ${s.stretch} pauses ${JSON.stringify(s.pauses)}`);
+  for (const c of Object.values(m.clips)) if ((c.leadSilenceSec ?? 0) + (c.trailSilenceSec ?? 0) > 0.05) console.log(`  ${c.sceneId} clip ${c.durationSec.toFixed(2)} s · silence lead ${c.leadSilenceSec} s / trail ${c.trailSilenceSec} s${spec.audio?.trimSilence === false ? '' : ' (trimmed at playback)'}`);
   if (narr.some((a) => a.placeholder)) console.log('WARNING: placeholder narration — timing test only, not for publication');
   for (const w of tl.warnings) console.log(`WARNING: ${w}`);
 };

@@ -76,7 +76,7 @@ export const KojaKnots: React.FC<KojaProps> = ({timeline, qa = false, withAudio 
       {withAudio
         ? timeline.audio.map((a, i) => (
             <Sequence key={i} from={a.start} durationInFrames={a.durationFrames} layout="none">
-              <Audio src={staticFile(a.file)} volume={a.volume} />
+              <Audio src={staticFile(a.file)} volume={a.volume} trimBefore={a.trimBefore || undefined} />
             </Sequence>
           ))
         : null}

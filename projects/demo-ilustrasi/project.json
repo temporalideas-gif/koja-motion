@@ -1,0 +1,294 @@
+{
+  "id": "demo-ilustrasi",
+  "version": "demo-2",
+  "style": "koja-ilustrasi-v1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "methodFade": 8,
+  "methods": [
+    {
+      "id": "I",
+      "title": "Demo KOJA Ilustrasi (kit-koja assets)"
+    }
+  ],
+  "voice": {
+    "provider": "edge",
+    "edge": {
+      "voice": "id-ID-ArdiNeural"
+    },
+    "google": {
+      "languageCode": "id-ID",
+      "name": "id-ID-Chirp3-HD-Charon"
+    },
+    "placeholder": {
+      "charsPerSecond": 13
+    },
+    "importDir": "audio-import"
+  },
+  "audio": {
+    "tailPadFrames": 8,
+    "minGapFrames": 6,
+    "peakTargetDb": -1,
+    "narrationVolume": 1
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "method": "I",
+      "src": [
+        0,
+        79
+      ],
+      "caption": "",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Pulang kerja kamu free nggak?",
+        "cue": "start",
+        "offset": 4
+      },
+      "shot": {
+        "bg": "bg_kantor",
+        "camera": {
+          "from": [
+            1,
+            540,
+            980
+          ],
+          "to": [
+            1.04,
+            540,
+            1000
+          ]
+        },
+        "layers": [
+          {
+            "asset": "char_bangkoja_pulang_kerja",
+            "at": [
+              700,
+              1290
+            ],
+            "scale": 0.56,
+            "anim": [
+              "in:rise@0",
+              "breathe"
+            ],
+            "talk": true
+          },
+          {
+            "asset": "fx_keringat",
+            "at": [
+              835,
+              700
+            ],
+            "scale": 0.18,
+            "anim": [
+              "in:pop@30",
+              "bob"
+            ]
+          }
+        ],
+        "texts": [
+          {
+            "text": "“Pulang kerja kamu *free* nggak?”",
+            "role": "title",
+            "in": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "S02",
+      "method": "I",
+      "src": [
+        80,
+        209
+      ],
+      "caption": "",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Aku, abis pulang kerja:",
+        "cue": "start",
+        "offset": 4
+      },
+      "shot": {
+        "bg": "bg_dermaga",
+        "camera": {
+          "from": [
+            1,
+            540,
+            980
+          ],
+          "to": [
+            1.05,
+            540,
+            1010
+          ]
+        },
+        "layers": [
+          {
+            "asset": "prop_tas",
+            "at": [
+              230,
+              1235
+            ],
+            "scale": 0.24,
+            "anim": [
+              "in:drop@20"
+            ]
+          },
+          {
+            "asset": "prop_tacklebox",
+            "at": [
+              820,
+              1215
+            ],
+            "scale": 0.27,
+            "anim": [
+              "in:drop@30"
+            ]
+          },
+          {
+            "asset": "prop_topi",
+            "at": [
+              810,
+              1290
+            ],
+            "scale": 0.2,
+            "anim": [
+              "in:drop@38"
+            ]
+          },
+          {
+            "asset": "char_bangkoja_duduk_ikan",
+            "at": [
+              520,
+              1290
+            ],
+            "scale": 0.5,
+            "anim": [
+              "in:pop@4",
+              "breathe"
+            ],
+            "talk": true
+          },
+          {
+            "asset": "fx_kilau",
+            "at": [
+              870,
+              820
+            ],
+            "scale": 0.22,
+            "anim": [
+              "in:pop@46",
+              "wiggle"
+            ]
+          }
+        ],
+        "texts": [
+          {
+            "text": "“Pulang kerja kamu *free* nggak?”",
+            "role": "title",
+            "in": 0
+          },
+          {
+            "text": "aku abis pulang kerja:",
+            "role": "label",
+            "at": [
+              84,
+              650
+            ],
+            "in": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "S03",
+      "method": "I",
+      "src": [
+        210,
+        299
+      ],
+      "caption": "Langsung ke *dermaga*.",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Langsung ke dermaga, dong.",
+        "cue": "start",
+        "offset": 4
+      },
+      "shot": {
+        "bg": "bg_dermaga",
+        "camera": {
+          "from": [
+            1.05,
+            540,
+            1010
+          ],
+          "to": [
+            1.16,
+            540,
+            1000
+          ]
+        },
+        "layers": [
+          {
+            "asset": "prop_tas",
+            "at": [
+              230,
+              1235
+            ],
+            "scale": 0.24
+          },
+          {
+            "asset": "prop_tacklebox",
+            "at": [
+              820,
+              1215
+            ],
+            "scale": 0.27
+          },
+          {
+            "asset": "prop_topi",
+            "at": [
+              810,
+              1290
+            ],
+            "scale": 0.2
+          },
+          {
+            "asset": "char_bangkoja_duduk_ikan",
+            "at": [
+              520,
+              1290
+            ],
+            "scale": 0.5,
+            "anim": [
+              "breathe"
+            ],
+            "talk": true
+          },
+          {
+            "asset": "fx_hati",
+            "at": [
+              760,
+              780
+            ],
+            "scale": 0.35,
+            "anim": [
+              "in:pop@20",
+              "float"
+            ]
+          }
+        ],
+        "texts": [
+          {
+            "text": "Langsung ke *dermaga*.",
+            "role": "caption",
+            "in": 2
+          }
+        ]
+      }
+    }
+  ]
+}
