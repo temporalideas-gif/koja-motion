@@ -9,7 +9,7 @@
     "language": "en",
     "transcribed": "local speech-to-text (faster-whisper small), checked against on-screen captions",
     "seenClearly": "Tips mancing jembatan, 3 titik: (1) di belakang tiang: arus terbelah, air tenang di belakang tiang, lempar ke arah datang arus lalu hanyutkan ke batas arus; (2) garis bayangan malam: lampu jembatan membuat batas terang/gelap, umpan kecil di terang, predator menunggu di sisi gelap; (3) pasang surut: saat arus berbalik, kantong tenang pindah ke sisi tiang yang lain, saat air mati ikan menyebar. Ringkasan checklist + ajakan kirim ke teman. 58–70 s: iklan aplikasi (dibuang).",
-    "unclear": "Spesies asli (snook, trout, striper) tidak umum di Indonesia; diganti 'ikan predator seperti kakap' (perlu dicek owner). Fisika arus disederhanakan untuk ilustrasi."
+    "unclear": "Spesies asli (snook, trout, striper) diganti baramundi atas keputusan owner. Fisika arus disederhanakan untuk ilustrasi."
   },
   "atm": {
     "amati": [
@@ -31,7 +31,7 @@
       "Bang Koja di jembatan sebagai pemandu (casting, nunjuk, mikir, jempol)",
       "Latar ilustrasi KOJA (jembatan siang dan malam), bukan render 3D",
       "Diagram arus, panah, kantong tenang dan garis bayangan digambar ulang dengan gaya KOJA",
-      "Spesies diganti yang dikenal pemancing lokal; tanpa nama aplikasi; jadwal pasang surut disebut umum",
+      "Spesies diganti baramundi; tanpa nama aplikasi; jadwal pasang surut disebut umum",
       "Iklan aplikasi dihapus; penutup KOJA"
     ]
   },
@@ -48,52 +48,160 @@
     "seam": "batas arus deras dan air tenang",
     "shadow line": "garis bayangan",
     "bait fish": "ikan kecil / umpan alami",
-    "slack water": "air mati (stopan)",
+    "slack water": "air mati",
     "tide turns": "arus berbalik",
-    "send this to the buddy": "kirim ke teman mancingmu"
+    "send this to the buddy": "kirim ke teman mancingmu",
+    "snook, trout, stripers": "baramundi"
   },
   "scenes": [
-    {"id": "S01", "ref": [0, 5.7], "durationSec": 5.0, "action": "Hook: casting ke sisi tiang yang salah",
-     "visual": "bg_jembatan_siang; Bang Koja casting dari jembatan, umpan jatuh di depan tiang, tanda silang", "caption": "Sisi tiang yang salah?",
-     "vo": "Kebanyakan orang lempar umpan ke sisi tiang jembatan yang salah.", "confidence": "high"},
-    {"id": "S02", "ref": [5.7, 10], "durationSec": 5.0, "action": "3 titik ikut arus",
-     "visual": "Tiga titik lime muncul di sekitar tiang, panah arus", "caption": "3 titik, pindah ikut arus",
-     "vo": "Tiap jembatan punya tiga titik tempat ikan menunggu, dan titiknya pindah ikut arus.", "confidence": "high"},
-    {"id": "S03", "ref": [10, 19], "durationSec": 8.0, "action": "Titik 1: belakang tiang, arus terbelah, kantong tenang",
-     "visual": "Diagram tampak atas tiang: arus menabrak, terbelah, area tenang di belakang, ikan diam menyambar yang hanyut", "caption": "1. Belakang tiang",
-     "vo": "Satu, belakang tiang. Arus menabrak tiang lalu terbelah. Persis di belakangnya airnya tenang. Ikan istirahat di situ sambil menyambar apa saja yang dibawa arus.", "confidence": "high"},
-    {"id": "S04", "ref": [19, 24.8], "durationSec": 6.0, "action": "Lempar ke hulu, hanyutkan ke batas arus",
-     "visual": "Garis lempar ke hulu, umpan hanyut ke batas arus (garis putus lime)", "caption": "Lempar ke hulu arus",
-     "vo": "Jadi lempar ke arah datangnya arus, lalu biarkan umpan hanyut masuk ke batas arus itu.", "confidence": "high"},
-    {"id": "S05", "ref": [24.9, 38.6], "durationSec": 7.5, "action": "Titik 2: garis bayangan malam",
-     "visual": "bg_jembatan_malam: lampu jembatan membuat garis tajam terang/gelap; udang & ikan kecil di sisi terang", "caption": "2. Garis bayangan",
-     "vo": "Dua, garis bayangan. Malam hari, lampu jembatan bikin garis tegas di air: terang di satu sisi, gelap di sisi lain. Udang dan ikan kecil ngumpul di yang terang.", "confidence": "high"},
-    {"id": "S06", "ref": [38.6, 51.9], "durationSec": 6.5, "action": "Predator nunggu di gelap; hanyutkan umpan melintasi garis",
-     "visual": "Kakap menunggu di tepi gelap; umpan hanyut keluar dari terang melewati garis", "caption": "Hanyutkan lewati garis",
-     "vo": "Predator seperti kakap nunggu di tepi gelapnya. Hanyutkan umpan keluar dari terang, melintasi garis itu.", "confidence": "medium",
-     "notes": "Spesies asli snook/trout/striper diganti kakap: perlu dicek owner"},
-    {"id": "S07", "ref": [44.2, 52.5], "durationSec": 7.0, "action": "Titik 3: arus berbalik, kantong pindah sisi",
-     "visual": "Diagram tiang: panah arus berbalik, kantong tenang pindah ke sisi lain, ikan ikut pindah", "caption": "3. Arus berbalik",
-     "vo": "Tiga, pasang surut. Saat arus berbalik, kantong air tenang pindah ke sisi tiang yang satunya, dan ikannya ikut pindah.", "confidence": "high"},
-    {"id": "S08", "ref": [52.5, 58.3], "durationSec": 6.5, "action": "Air mati menyebar; arus jalan lagi ngumpul; jam penting",
-     "visual": "Ikan menyebar saat air mati, lalu ngumpul lagi di belakang tiang; Bang Koja mikir dengan ikon jam", "caption": "Cek jadwal pasang surut",
-     "vo": "Waktu air mati, ikan menyebar. Begitu arus jalan lagi, mereka ngumpul lagi di belakang tiang. Makanya cek jadwal pasang surut sebelum berangkat.", "confidence": "high",
-     "notes": "Iklan aplikasi 58–70 s dibuang; diganti saran umum tanpa merek"},
-    {"id": "S09", "ref": [70, 80], "durationSec": 7.0, "action": "Checklist ringkasan",
-     "visual": "Kartu checklist 3 poin terisi satu per satu; Bang Koja jempol", "caption": "Belakang tiang · Garis bayangan · Arus berbalik: pindah sisi",
-     "vo": "Jadi nanti di jembatan: belakang tiang, sepanjang garis bayangan, dan pas arus berbalik, pindah sisi.", "confidence": "high"},
-    {"id": "S10", "ref": [80, 86], "durationSec": 5.5, "action": "CTA kirim ke teman",
-     "visual": "Bang Koja nunjuk ke kamera; penutup KOJA", "caption": "Kirim ke teman mancingmu",
-     "vo": "Kirim video ini ke teman yang selalu mancing di sisi jembatan yang sama.", "confidence": "high"}
+    {
+      "id": "S01",
+      "ref": [
+        0,
+        5.7
+      ],
+      "durationSec": 5.0,
+      "action": "Hook: casting ke sisi tiang yang salah",
+      "visual": "bg_jembatan_siang; Bang Koja casting dari jembatan, umpan jatuh di depan tiang, tanda silang",
+      "caption": "Sisi tiang yang salah?",
+      "vo": "Kebanyakan orang lempar umpan ke sisi tiang jembatan yang salah.",
+      "confidence": "high"
+    },
+    {
+      "id": "S02",
+      "ref": [
+        5.7,
+        10
+      ],
+      "durationSec": 5.0,
+      "action": "3 titik ikut arus",
+      "visual": "Tiga titik lime muncul di sekitar tiang, panah arus",
+      "caption": "3 titik, pindah ikut arus",
+      "vo": "Tiap jembatan punya tiga titik tempat ikan menunggu, dan titiknya pindah ikut arus.",
+      "confidence": "high"
+    },
+    {
+      "id": "S03",
+      "ref": [
+        10,
+        19
+      ],
+      "durationSec": 8.0,
+      "action": "Titik 1: belakang tiang, arus terbelah, kantong tenang",
+      "visual": "Diagram tampak atas tiang: arus menabrak, terbelah, area tenang di belakang, ikan diam menyambar yang hanyut (prop_ikan_baramundi)",
+      "caption": "1. Belakang tiang",
+      "vo": "Satu, belakang tiang. Arus menabrak tiang lalu terbelah. Persis di belakangnya airnya tenang. Ikan istirahat di situ sambil menyambar apa saja yang dibawa arus.",
+      "confidence": "high"
+    },
+    {
+      "id": "S04",
+      "ref": [
+        19,
+        24.8
+      ],
+      "durationSec": 6.0,
+      "action": "Lempar ke hulu, hanyutkan ke batas arus",
+      "visual": "Garis lempar ke hulu, umpan hanyut ke batas arus (garis putus lime)",
+      "caption": "Lempar ke hulu arus",
+      "vo": "Jadi lempar ke arah datangnya arus, lalu biarkan umpan hanyut masuk ke batas arus itu.",
+      "confidence": "high"
+    },
+    {
+      "id": "S05",
+      "ref": [
+        24.9,
+        38.6
+      ],
+      "durationSec": 7.5,
+      "action": "Titik 2: garis bayangan malam",
+      "visual": "bg_jembatan_malam: lampu jembatan membuat garis tajam terang/gelap; udang & ikan kecil di sisi terang",
+      "caption": "2. Garis bayangan",
+      "vo": "Dua, garis bayangan. Malam hari, lampu jembatan bikin garis tegas di air: terang di satu sisi, gelap di sisi lain. Udang dan ikan kecil ngumpul di yang terang.",
+      "confidence": "high"
+    },
+    {
+      "id": "S06",
+      "ref": [
+        38.6,
+        51.9
+      ],
+      "durationSec": 6.5,
+      "action": "Predator nunggu di gelap; hanyutkan umpan melintasi garis",
+      "visual": "Baramundi menunggu di tepi gelap; umpan hanyut keluar dari terang melewati garis",
+      "caption": "Hanyutkan lewati garis",
+      "vo": "Predator seperti baramundi nunggu di tepi gelapnya. Hanyutkan umpan keluar dari terang, melintasi garis itu.",
+      "confidence": "high",
+      "notes": "Spesies asli snook/trout/striper diganti baramundi (keputusan owner)"
+    },
+    {
+      "id": "S07",
+      "ref": [
+        44.2,
+        52.5
+      ],
+      "durationSec": 7.0,
+      "action": "Titik 3: arus berbalik, kantong pindah sisi",
+      "visual": "Diagram tiang: panah arus berbalik, kantong tenang pindah ke sisi lain, ikan ikut pindah",
+      "caption": "3. Arus berbalik",
+      "vo": "Tiga, pasang surut. Saat arus berbalik, kantong air tenang pindah ke sisi tiang yang satunya, dan ikannya ikut pindah.",
+      "confidence": "high"
+    },
+    {
+      "id": "S08",
+      "ref": [
+        52.5,
+        58.3
+      ],
+      "durationSec": 6.5,
+      "action": "Air mati menyebar; arus jalan lagi ngumpul; jam penting",
+      "visual": "Ikan menyebar saat air mati, lalu ngumpul lagi di belakang tiang; Bang Koja mikir dengan ikon jam",
+      "caption": "Cek jadwal pasang surut",
+      "vo": "Waktu air mati, ikan menyebar. Begitu arus jalan lagi, mereka ngumpul lagi di belakang tiang. Makanya cek jadwal pasang surut sebelum berangkat.",
+      "confidence": "high",
+      "notes": "Iklan aplikasi 58–70 s dibuang; diganti saran umum tanpa merek"
+    },
+    {
+      "id": "S09",
+      "ref": [
+        70,
+        80
+      ],
+      "durationSec": 7.0,
+      "action": "Checklist ringkasan",
+      "visual": "Kartu checklist 3 poin terisi satu per satu; Bang Koja jempol",
+      "caption": "Belakang tiang · Garis bayangan · Arus berbalik: pindah sisi",
+      "vo": "Jadi nanti di jembatan: belakang tiang, sepanjang garis bayangan, dan pas arus berbalik, pindah sisi.",
+      "confidence": "high"
+    },
+    {
+      "id": "S10",
+      "ref": [
+        80,
+        86
+      ],
+      "durationSec": 5.5,
+      "action": "CTA kirim ke teman",
+      "visual": "Bang Koja nunjuk ke kamera; penutup KOJA",
+      "caption": "Kirim ke teman mancingmu",
+      "vo": "Kirim video ini ke teman yang selalu mancing di sisi jembatan yang sama.",
+      "confidence": "high"
+    }
   ],
-  "assetsNeeded": ["bg_jembatan_siang", "bg_jembatan_malam", "prop_tiang_jembatan", "prop_udang", "prop_ikan_kecil"],
+  "assetsNeeded": [
+    "bg_jembatan_siang",
+    "bg_jembatan_malam",
+    "prop_tiang_jembatan",
+    "prop_udang",
+    "prop_ikan_kecil",
+    "prop_ikan_baramundi"
+  ],
   "ending": {
     "caption": "KOJA Fishing | Mancing Jembatan",
     "cta": "Follow KOJA untuk tips mancing lainnya."
   },
   "review": [
-    "Spesies: kakap sebagai contoh predator jembatan (asli: snook/trout/striper), owner konfirmasi",
-    "Istilah lokal: 'air mati' vs 'stopan' sesuai audiens",
+    "Spesies: baramundi (diputuskan owner)",
+    "Istilah: 'air mati' (diputuskan owner)",
     "Iklan aplikasi dibuang; tidak ada nama merek pihak lain",
     "Fisika arus disederhanakan; tanpa klaim angka atau kekuatan"
   ]
