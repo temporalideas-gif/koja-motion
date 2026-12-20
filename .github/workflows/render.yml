@@ -17,7 +17,7 @@ on:
       composition:
         description: 'Composition to render'
         type: choice
-        options: [KojaKnots, KojaKnotsNarrated, KojaKnotsV1, SenarMulticolor, SenarMulticolorNarrated, OmbakAtauIkan, OmbakAtauIkanNarrated, IlluDemo, IlluDemoNarrated]
+        options: [KojaKnots, KojaKnotsNarrated, KojaKnotsV1, SenarMulticolor, SenarMulticolorNarrated, OmbakAtauIkan, OmbakAtauIkanNarrated, IlluDemo, IlluDemoNarrated, TitikIkanJembatan, TitikIkanJembatanNarrated]
         default: KojaKnots
       tts_provider:
         description: 'Narration source (…Narrated compositions only). google = billable'

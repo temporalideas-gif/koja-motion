@@ -7,7 +7,7 @@ import type {ResolvedTimeline} from '../../engine/timeline/types';
 import {AudioTracks, TipsQA} from '../tips/TipsShell';
 import {HAND, ILLU, ILLU_LAYOUT, TYPE, handFontReady} from './style';
 import {fontsReady} from '../fonts';
-import type {AnimToken, AssetEntry, IlluProject, LayerSpec, Manifest, TextSpec} from './types';
+import type {AnimToken, AssetEntry, IlluProject, LayerSpec, Manifest, MoveSpec, TextSpec, VectorSpec} from './types';
 
 export type IllustratedProps = {
   timeline: ResolvedTimeline;
@@ -53,6 +53,60 @@ export const animate = (tokens: AnimToken[] = [], u: number, abs: number, seed: 
   return {dx, dy, s, sy, rot, alpha, clip};
 };
 
+/** Offset of an anchor after its sequential moves at local frame u (eased, deterministic). */
+export const moveOffset = (start: [number, number], moves: MoveSpec[] = [], u: number): [number, number] => {
+  let [px, py] = start;
+  let dx = 0, dy = 0;
+  for (const m of moves) {
+    const e = ease(clamp01((u - m.at) / Math.max(1, m.len)));
+    dx += (m.to[0] - px) * e;
+    dy += (m.to[1] - py) * e;
+    [px, py] = m.to;
+  }
+  return [dx, dy];
+};
+
+const fadeOf = (u: number, inAt?: number, outAt?: number) => (inAt === undefined ? 1 : clamp01((u - inAt) / 10)) * (outAt === undefined ? 1 : 1 - clamp01((u - outAt) / 10));
+
+const Vector: React.FC<{v: VectorSpec; u: number; id: string}> = ({v, u, id}) => {
+  const alpha = fadeOf(u, v.in, v.out) * (v.opacity ?? 1);
+  if (alpha <= 0) return null;
+  const stroke = v.stroke ?? ILLU.ink;
+  const width = v.width ?? 6;
+  if (v.kind === 'ellipse' || v.kind === 'dot') {
+    const [cx, cy] = v.c ?? [0, 0];
+    const [dx, dy] = moveOffset([cx, cy], v.moves, u);
+    const [rx, ry] = v.r ?? [10, 10];
+    return <ellipse cx={cx + dx} cy={cy + dy} rx={rx} ry={v.kind === 'dot' ? rx : ry} fill={v.fill ?? 'none'} stroke={v.stroke ? stroke : 'none'} strokeWidth={width} strokeDasharray={v.dash?.join(' ')} strokeDashoffset={v.flow ? -u * v.flow : undefined} opacity={alpha} />;
+  }
+  const p = v.draw ? ease(clamp01((u - v.draw[0]) / Math.max(1, v.draw[1]))) : 1;
+  if (p <= 0) return null;
+  return (
+    <g opacity={alpha}>
+      {v.arrow ? (
+        <defs>
+          <marker id={`${id}-head`} viewBox="0 0 10 10" refX={5} refY={5} markerWidth={4} markerHeight={4} orient="auto-start-reverse" markerUnits="strokeWidth">
+            <path d="M0 0 L10 5 L0 10 Z" fill={stroke} />
+          </marker>
+        </defs>
+      ) : null}
+      {p < 1 ? (
+        <mask id={`${id}-m`} maskUnits="userSpaceOnUse" x={0} y={0} width={1080} height={1920}>
+          <path d={v.d} pathLength={1} fill="none" stroke="#fff" strokeWidth={width * 8} strokeLinecap="round" strokeDasharray={`${p} 2`} />
+        </mask>
+      ) : null}
+      <path d={v.d} fill={v.fill ?? 'none'} stroke={stroke} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={v.dash?.join(' ')} strokeDashoffset={v.flow ? -u * v.flow : undefined} markerEnd={v.arrow && p >= 0.98 ? `url(#${id}-head)` : undefined} mask={p < 1 ? `url(#${id}-m)` : undefined} />
+    </g>
+  );
+};
+
+const Vectors: React.FC<{list: VectorSpec[]; u: number; prefix: string}> = ({list, u, prefix}) =>
+  list.length ? (
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+      {list.map((v, i) => <Vector key={i} v={v} u={u} id={`${prefix}${i}`} />)}
+    </svg>
+  ) : null;
+
 const Marked: React.FC<{text: string; accent: string}> = ({text, accent}) => (
   <>{text.split(/(\*[^*]+\*)/).map((p, i) => (p.startsWith('*') ? <span key={i} style={{color: accent}}>{p.slice(1, -1)}</span> : <React.Fragment key={i}>{p}</React.Fragment>))}</>
 );
@@ -60,8 +114,10 @@ const Marked: React.FC<{text: string; accent: string}> = ({text, accent}) => (
 const Text: React.FC<{t: TextSpec; u: number}> = ({t, u}) => {
   const k = clamp01((u - (t.in ?? 0)) / 10);
   if (k <= 0 && (t.in ?? 0) > 0) return null;
+  const ko = t.out === undefined ? 1 : 1 - clamp01((u - t.out) / 10);
+  if (ko <= 0) return null;
   const type = TYPE[t.role];
-  const common: React.CSSProperties = {position: 'absolute', fontFamily: HAND, color: t.color ?? ILLU.ink, fontSize: type.size, lineHeight: type.lineHeight, opacity: (t.in ?? 0) === 0 ? 1 : k, transform: `translateY(${(1 - ease(k)) * 14}px)`, textAlign: t.align ?? (t.role === 'title' ? 'center' : 'left'), WebkitTextStroke: `${t.role === 'title' ? 12 : 10}px ${ILLU.paper}`, paintOrder: 'stroke fill'};
+  const common: React.CSSProperties = {position: 'absolute', fontFamily: HAND, color: t.color ?? ILLU.ink, fontSize: type.size, lineHeight: type.lineHeight, opacity: ((t.in ?? 0) === 0 ? 1 : k) * ko, transform: `translateY(${(1 - ease(k)) * 14}px)`, textAlign: t.align ?? (t.role === 'title' ? 'center' : 'left'), WebkitTextStroke: `${t.role === 'title' ? 12 : 10}px ${ILLU.paper}`, paintOrder: 'stroke fill'};
   const left = ILLU_LAYOUT.marginX;
   const width = ILLU_LAYOUT.right - ILLU_LAYOUT.marginX;
   const body = <Marked text={t.text} accent={t.accent ?? ILLU.orange} />;
@@ -74,6 +130,9 @@ const Text: React.FC<{t: TextSpec; u: number}> = ({t, u}) => {
 const Layer: React.FC<{l: LayerSpec; a: AssetEntry; talkAsset?: AssetEntry; u: number; abs: number; seed: number; talking: boolean}> = ({l, a, talkAsset, u, abs, seed, talking}) => {
   const tokens = [...(l.anim ?? []), ...(talking && l.talk && !talkAsset ? ['bob'] : [])];
   const m = animate(tokens, u, abs, seed);
+  const [mx, my] = moveOffset(l.at, l.moves, u);
+  m.dx += mx;
+  m.dy += my;
   const sc = (l.scale ?? 1) * m.s;
   const useTalk = talking && l.talk && talkAsset && Math.floor(abs / 4) % 2 === 0;
   const img = useTalk ? talkAsset : a;
@@ -143,11 +202,13 @@ export const IllustratedVideo: React.FC<IllustratedProps> = ({timeline, project,
       <div style={{position: 'absolute', inset: 0, filter: boil ? 'url(#boil)' : undefined}}>
         {bg ? <div style={{position: 'absolute', inset: 0, transformOrigin: '0 0', transform: cam(0.6)}}><Img src={staticFile(bg.file)} style={{width: 1080, height: 1920, objectFit: 'cover'}} /></div> : null}
         <div style={{position: 'absolute', inset: 0, transformOrigin: '0 0', transform: cam(0)}}>
+          <Vectors list={(shot.vectors ?? []).filter((v) => !v.front)} u={u} prefix={`${scene.id}b`} />
           {(shot.layers ?? []).map((l, i) => {
             const a = byId.get(l.asset);
             if (!a) return qa ? <div key={i} style={{position: 'absolute', left: l.at[0] - 120, top: l.at[1] - 60, width: 240, padding: 10, background: '#FF3B30', color: '#fff', fontSize: 24}}>missing {l.asset}</div> : null;
             return <Layer key={i} l={l} a={a} talkAsset={byId.get(`${l.asset}_talk`)} u={u} abs={frame} seed={i} talking={talking} />;
           })}
+          <Vectors list={(shot.vectors ?? []).filter((v) => v.front)} u={u} prefix={`${scene.id}f`} />
         </div>
       </div>
       {shot.logo === false ? null : <Logo manifest={manifest} />}

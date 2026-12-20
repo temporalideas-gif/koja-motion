@@ -1,0 +1,71 @@
+{
+  "project": "3-titik-ikan-jembatan",
+  "assets": [
+    {
+      "id": "bg_jembatan_malam",
+      "file": "illustrated/3-titik-ikan-jembatan/bg_jembatan_malam.png",
+      "w": 1080,
+      "h": 1920,
+      "anchor": [
+        0,
+        0
+      ],
+      "kind": "bg"
+    },
+    {
+      "id": "bg_jembatan_siang",
+      "file": "illustrated/3-titik-ikan-jembatan/bg_jembatan_siang.png",
+      "w": 1080,
+      "h": 1920,
+      "anchor": [
+        0,
+        0
+      ],
+      "kind": "bg"
+    },
+    {
+      "id": "prop_ikan_baramundi",
+      "file": "illustrated/3-titik-ikan-jembatan/prop_ikan_baramundi.png",
+      "w": 885,
+      "h": 454,
+      "anchor": [
+        442,
+        454
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_ikan_kecil",
+      "file": "illustrated/3-titik-ikan-jembatan/prop_ikan_kecil.png",
+      "w": 959,
+      "h": 503,
+      "anchor": [
+        479,
+        503
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_tiang_jembatan",
+      "file": "illustrated/3-titik-ikan-jembatan/prop_tiang_jembatan.png",
+      "w": 652,
+      "h": 844,
+      "anchor": [
+        326,
+        844
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_udang",
+      "file": "illustrated/3-titik-ikan-jembatan/prop_udang.png",
+      "w": 787,
+      "h": 556,
+      "anchor": [
+        393,
+        556
+      ],
+      "kind": "prop"
+    }
+  ]
+}
