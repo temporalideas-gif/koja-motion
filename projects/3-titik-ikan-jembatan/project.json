@@ -1,0 +1,352 @@
+{
+  "id": "3-titik-ikan-jembatan",
+  "version": "draft-1",
+  "style": "koja-ilustrasi-v1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "methodFade": 8,
+  "methods": [
+    {
+      "id": "I",
+      "title": "3 Titik Ikan di Bawah Jembatan"
+    }
+  ],
+  "voice": {
+    "provider": "edge",
+    "edge": {
+      "voice": "id-ID-ArdiNeural"
+    },
+    "google": {
+      "languageCode": "id-ID",
+      "name": "id-ID-Chirp3-HD-Charon"
+    },
+    "placeholder": {
+      "charsPerSecond": 13
+    },
+    "importDir": "audio-import"
+  },
+  "audio": {
+    "tailPadFrames": 8,
+    "minGapFrames": 6,
+    "peakTargetDb": -1,
+    "narrationVolume": 1
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "method": "I",
+      "src": [
+        0,
+        149
+      ],
+      "caption": "Sisi tiang yang salah?",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Kebanyakan orang lempar umpan ke sisi tiang jembatan yang salah.",
+        "cue": "start",
+        "offset": 6
+      },
+      "shot": {
+        "bg": "bg_jembatan_siang",
+        "layers": [
+          {
+            "asset": "char_bangkoja_casting",
+            "at": [
+              700,
+              1290
+            ],
+            "scale": 0.56,
+            "anim": [
+              "in:rise@0",
+              "breathe"
+            ],
+            "talk": true
+          }
+        ],
+        "texts": [
+          {
+            "text": "3 Titik Ikan di Bawah *Jembatan*",
+            "role": "title",
+            "in": 0
+          }
+        ],
+        "_todo": "bg_jembatan_siang; Bang Koja casting dari jembatan, umpan jatuh di depan tiang, tanda silang"
+      }
+    },
+    {
+      "id": "S02",
+      "method": "I",
+      "src": [
+        150,
+        299
+      ],
+      "caption": "3 titik, pindah ikut arus",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Tiap jembatan punya tiga titik tempat ikan menunggu, dan titiknya pindah ikut arus.",
+        "cue": "start",
+        "offset": 6
+      },
+      "shot": {
+        "bg": "bg_jembatan_siang",
+        "layers": [
+          {
+            "asset": "char_bangkoja_nunjuk",
+            "at": [
+              700,
+              1290
+            ],
+            "scale": 0.56,
+            "anim": [
+              "in:rise@0",
+              "breathe"
+            ],
+            "talk": true
+          }
+        ],
+        "texts": [],
+        "_todo": "Tiga titik lime muncul di sekitar tiang, panah arus"
+      }
+    },
+    {
+      "id": "S03",
+      "method": "I",
+      "src": [
+        300,
+        539
+      ],
+      "caption": "1. Belakang tiang",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Satu, belakang tiang. Arus menabrak tiang lalu terbelah. Persis di belakangnya airnya tenang. Ikan istirahat di situ sambil menyambar apa saja yang dibawa arus.",
+        "cue": "start",
+        "offset": 6
+      },
+      "shot": {
+        "bg": "bg_jembatan_siang",
+        "layers": [],
+        "texts": [
+          {
+            "text": "1. Belakang tiang",
+            "role": "label"
+          }
+        ],
+        "_todo": "Diagram tampak atas tiang: arus menabrak, terbelah, area tenang di belakang, ikan diam menyambar yang hanyut (prop_ikan_baramundi)"
+      }
+    },
+    {
+      "id": "S04",
+      "method": "I",
+      "src": [
+        540,
+        719
+      ],
+      "caption": "Lempar ke hulu arus",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Jadi lempar ke arah datangnya arus, lalu biarkan umpan hanyut masuk ke batas arus itu.",
+        "cue": "start",
+        "offset": 6
+      },
+      "shot": {
+        "bg": "bg_jembatan_siang",
+        "layers": [
+          {
+            "asset": "char_bangkoja_casting",
+            "at": [
+              700,
+              1290
+            ],
+            "scale": 0.56,
+            "anim": [
+              "in:rise@0",
+              "breathe"
+            ],
+            "talk": true
+          }
+        ],
+        "texts": [],
+        "_todo": "Garis lempar ke hulu, umpan hanyut ke batas arus (garis putus lime)"
+      }
+    },
+    {
+      "id": "S05",
+      "method": "I",
+      "src": [
+        720,
+        944
+      ],
+      "caption": "2. Garis bayangan",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Dua, garis bayangan. Malam hari, lampu jembatan bikin garis tegas di air: terang di satu sisi, gelap di sisi lain. Udang dan ikan kecil ngumpul di yang terang.",
+        "cue": "start",
+        "offset": 6
+      },
+      "shot": {
+        "bg": "bg_jembatan_malam",
+        "layers": [],
+        "texts": [
+          {
+            "text": "2. Garis bayangan",
+            "role": "label"
+          }
+        ],
+        "_todo": "bg_jembatan_malam: lampu jembatan membuat garis tajam terang/gelap; udang & ikan kecil di sisi terang"
+      }
+    },
+    {
+      "id": "S06",
+      "method": "I",
+      "src": [
+        945,
+        1139
+      ],
+      "caption": "Hanyutkan lewati garis",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Predator seperti baramundi nunggu di tepi gelapnya. Hanyutkan umpan keluar dari terang, melintasi garis itu.",
+        "cue": "start",
+        "offset": 6
+      },
+      "shot": {
+        "bg": "bg_jembatan_malam",
+        "layers": [],
+        "texts": [],
+        "_todo": "Baramundi menunggu di tepi gelap; umpan hanyut keluar dari terang melewati garis"
+      }
+    },
+    {
+      "id": "S07",
+      "method": "I",
+      "src": [
+        1140,
+        1349
+      ],
+      "caption": "3. Arus berbalik",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Tiga, pasang surut. Saat arus berbalik, kantong air tenang pindah ke sisi tiang yang satunya, dan ikannya ikut pindah.",
+        "cue": "start",
+        "offset": 6
+      },
+      "shot": {
+        "bg": "bg_jembatan_siang",
+        "layers": [],
+        "texts": [
+          {
+            "text": "3. Arus berbalik",
+            "role": "label"
+          }
+        ],
+        "_todo": "Diagram tiang: panah arus berbalik, kantong tenang pindah ke sisi lain, ikan ikut pindah"
+      }
+    },
+    {
+      "id": "S08",
+      "method": "I",
+      "src": [
+        1350,
+        1544
+      ],
+      "caption": "Cek jadwal pasang surut",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Waktu air mati, ikan menyebar. Begitu arus jalan lagi, mereka ngumpul lagi di belakang tiang. Makanya cek jadwal pasang surut sebelum berangkat.",
+        "cue": "start",
+        "offset": 6
+      },
+      "shot": {
+        "bg": "bg_jembatan_siang",
+        "layers": [
+          {
+            "asset": "char_bangkoja_mikir",
+            "at": [
+              700,
+              1290
+            ],
+            "scale": 0.56,
+            "anim": [
+              "in:rise@0",
+              "breathe"
+            ],
+            "talk": true
+          }
+        ],
+        "texts": [],
+        "_todo": "Ikan menyebar saat air mati, lalu ngumpul lagi di belakang tiang; Bang Koja mikir dengan ikon jam"
+      }
+    },
+    {
+      "id": "S09",
+      "method": "I",
+      "src": [
+        1545,
+        1754
+      ],
+      "caption": "Belakang tiang · Garis bayangan · Arus berbalik: pindah sisi",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Jadi nanti di jembatan: belakang tiang, sepanjang garis bayangan, dan pas arus berbalik, pindah sisi.",
+        "cue": "start",
+        "offset": 6
+      },
+      "shot": {
+        "bg": "bg_jembatan_siang",
+        "layers": [
+          {
+            "asset": "char_bangkoja_jempol",
+            "at": [
+              700,
+              1290
+            ],
+            "scale": 0.56,
+            "anim": [
+              "in:rise@0",
+              "breathe"
+            ],
+            "talk": true
+          }
+        ],
+        "texts": [],
+        "_todo": "Kartu checklist 3 poin terisi satu per satu; Bang Koja jempol"
+      }
+    },
+    {
+      "id": "S10",
+      "method": "I",
+      "src": [
+        1755,
+        1919
+      ],
+      "caption": "Kirim ke teman mancingmu",
+      "maxStretch": 1,
+      "narration": {
+        "text": "Kirim video ini ke teman yang selalu mancing di sisi jembatan yang sama.",
+        "cue": "start",
+        "offset": 6
+      },
+      "shot": {
+        "bg": "bg_jembatan_siang",
+        "layers": [
+          {
+            "asset": "char_bangkoja_nunjuk",
+            "at": [
+              700,
+              1290
+            ],
+            "scale": 0.56,
+            "anim": [
+              "in:rise@0",
+              "breathe"
+            ],
+            "talk": true
+          }
+        ],
+        "texts": [],
+        "_todo": "Bang Koja nunjuk ke kamera; penutup KOJA"
+      }
+    }
+  ]
+}
