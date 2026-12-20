@@ -1,0 +1,16 @@
+{
+  "project": "kit-koja",
+  "assets": [
+    {
+      "id": "brand_koja",
+      "file": "illustrated/kit-koja/brand_koja.png",
+      "w": 1682,
+      "h": 588,
+      "anchor": [
+        841,
+        588
+      ],
+      "kind": "brand"
+    }
+  ]
+}
