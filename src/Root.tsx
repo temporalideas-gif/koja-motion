@@ -8,6 +8,34 @@ import {CharacterSheet} from './characters/CharacterSheet';
 import {BangKojaSheet} from './characters/BangKojaSheet';
 import type {TipsProps} from './tips/TipsShell';
 import {withSafeZones} from './platform/SafeZonePreview';
+import {ILLUSTRATED, illuNarratedPath, illuTimeline} from './timeline';
+import {IllustratedVideo, IllustratedProps} from './illustrated/IllustratedVideo';
+import type {Manifest} from './illustrated/types';
+import {KIT_ID} from './illustrated/style';
+
+const IllustratedZ = withSafeZones(IllustratedVideo);
+// Illustrated projects: the asset manifest (written by scripts/ingest-assets.py) is fetched at render
+// time; the narrated variant also loads the voice-over timeline.
+const illuMetadata =
+  (narrated: boolean): CalculateMetadataFunction<IllustratedProps> =>
+  async ({props}) => {
+    // Shared base kit (projects/kit-koja/package, made once with docs/GEMINI_PROMPTS.md) + this video's own assets.
+    const load = async (id: string) => {
+      const r = await fetch(staticFile(`illustrated/${id}/manifest.json`));
+      return r.ok ? ((await r.json()) as Manifest).assets : [];
+    };
+    const own = await load(props.project.id);
+    const kit = props.project.id === KIT_ID ? [] : await load(KIT_ID);
+    const manifest: Manifest = {project: props.project.id, assets: [...kit.filter((k) => !own.some((o) => o.id === k.id)), ...own]};
+    if (!narrated) return {durationInFrames: props.timeline.durationInFrames, props: {...props, manifest}};
+    const res = await fetch(staticFile(illuNarratedPath(props.project)));
+    if (!res.ok) {
+      if (props.qa) return {durationInFrames: props.timeline.durationInFrames, props: {...props, manifest, note: 'NO NARRATION TIMELINE'}};
+      throw new Error(`needs public/${illuNarratedPath(props.project)} — run the voice-over build first`);
+    }
+    const timeline = (await res.json()) as ResolvedTimeline;
+    return {durationInFrames: timeline.durationInFrames, props: {...props, manifest, timeline, withAudio: true}};
+  };
 
 const KojaKnotsZ = withSafeZones(KojaKnots);
 const SenarMulticolorZ = withSafeZones(SenarMulticolor);
@@ -64,6 +92,16 @@ export const Root: React.FC = () => (
     <Composition id="SafeZone-KojaKnots" component={KojaKnotsZ} durationInFrames={TIMELINE_SILENT.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_SILENT, qa: false} as KojaProps} />
     <Composition id="SafeZone-SenarMulticolor" component={SenarMulticolorZ} durationInFrames={TIMELINE_MULTICOLOR.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_MULTICOLOR, qa: false} as TipsProps} />
     <Composition id="SafeZone-OmbakAtauIkan" component={OmbakAtauIkanZ} durationInFrames={TIMELINE_OMBAK.durationInFrames} fps={30} width={1080} height={1920} defaultProps={{timeline: TIMELINE_OMBAK, qa: false} as TipsProps} />
+    {/* KOJA Ilustrasi (style v3): one silent + one narrated composition per project, plus a safe-zone check. */}
+    {ILLUSTRATED.flatMap(({comp, project}) => {
+      const t = illuTimeline(project);
+      const base = {fps: 30, width: 1080, height: 1920, durationInFrames: t.durationInFrames, defaultProps: {timeline: t, project, manifest: {project: project.id, assets: []}, qa: false} as IllustratedProps};
+      return [
+        <Composition key={comp} id={comp} component={IllustratedVideo} {...base} calculateMetadata={illuMetadata(false)} />,
+        <Composition key={`${comp}N`} id={`${comp}Narrated`} component={IllustratedVideo} {...base} calculateMetadata={illuMetadata(true)} />,
+        <Composition key={`${comp}Z`} id={`SafeZone-${comp}`} component={IllustratedZ} {...base} calculateMetadata={illuMetadata(false)} />,
+      ];
+    })}
     <Composition id="KojaCharacterConcepts" component={CharacterSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="BangKojaSheet" component={BangKojaSheet} durationInFrames={1} fps={30} width={1080} height={1920} />
   </>

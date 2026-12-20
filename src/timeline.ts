@@ -27,6 +27,14 @@ export const PROJECT_OMBAK = projectOmbak as unknown as ProjectSpec;
 export const TIMELINE_OMBAK: ResolvedTimeline = solveTimeline(PROJECT_OMBAK);
 export const NARRATED_OMBAK_PATH = `voiceover/${PROJECT_OMBAK.id}/timeline.json`;
 
+// --- KOJA Ilustrasi (style v3) projects: rendered by src/illustrated/IllustratedVideo.tsx ---
+import projectDemoIllu from '../projects/demo-ilustrasi/project.json';
+import type {IlluProject} from './illustrated/types';
+/** Add new illustrated projects here (composition id → project). */
+export const ILLUSTRATED: {comp: string; project: IlluProject}[] = [{comp: 'IlluDemo', project: projectDemoIllu as unknown as IlluProject}];
+export const illuTimeline = (p: IlluProject): ResolvedTimeline => solveTimeline(p as unknown as ProjectSpec);
+export const illuNarratedPath = (p: IlluProject) => `voiceover/${p.id}/timeline.json`;
+
 /** Composition id -> silent timeline / narrated timeline path (used by scripts). */
 export const COMPOSITIONS: Record<string, {silent: ResolvedTimeline; narratedPath?: string; project: string; qa: string}> = {
   KojaKnots: {silent: TIMELINE_SILENT, project: 'projects/koja-knots/project.json', qa: 'scripts/qa.ts'},
@@ -37,3 +45,8 @@ export const COMPOSITIONS: Record<string, {silent: ResolvedTimeline; narratedPat
   OmbakAtauIkan: {silent: TIMELINE_OMBAK, project: 'projects/ombak-atau-ikan/project.json', qa: 'scripts/qa-ombak.ts'},
   OmbakAtauIkanNarrated: {silent: TIMELINE_OMBAK, narratedPath: NARRATED_OMBAK_PATH, project: 'projects/ombak-atau-ikan/project.json', qa: 'scripts/qa-ombak.ts'},
 };
+for (const {comp, project} of ILLUSTRATED) {
+  const dir = `projects/${project.id}/project.json`;
+  COMPOSITIONS[comp] = {silent: illuTimeline(project), project: dir, qa: 'scripts/qa-illustrated.ts'};
+  COMPOSITIONS[`${comp}Narrated`] = {silent: illuTimeline(project), narratedPath: illuNarratedPath(project), project: dir, qa: 'scripts/qa-illustrated.ts'};
+}

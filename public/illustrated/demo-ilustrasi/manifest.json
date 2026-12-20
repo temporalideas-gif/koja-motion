@@ -1,0 +1,71 @@
+{
+  "project": "demo-ilustrasi",
+  "assets": [
+    {
+      "id": "bg_dermaga",
+      "file": "illustrated/demo-ilustrasi/bg_dermaga.png",
+      "w": 1080,
+      "h": 1920,
+      "anchor": [
+        0,
+        0
+      ],
+      "kind": "bg"
+    },
+    {
+      "id": "char_bangkoja_duduk",
+      "file": "illustrated/demo-ilustrasi/char_bangkoja_duduk.png",
+      "w": 349,
+      "h": 709,
+      "anchor": [
+        174,
+        709
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_duduk_talk",
+      "file": "illustrated/demo-ilustrasi/char_bangkoja_duduk_talk.png",
+      "w": 349,
+      "h": 709,
+      "anchor": [
+        174,
+        709
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "fx_kilau",
+      "file": "illustrated/demo-ilustrasi/fx_kilau.png",
+      "w": 189,
+      "h": 189,
+      "anchor": [
+        94,
+        189
+      ],
+      "kind": "fx"
+    },
+    {
+      "id": "prop_joran",
+      "file": "illustrated/demo-ilustrasi/prop_joran.png",
+      "w": 71,
+      "h": 871,
+      "anchor": [
+        35,
+        871
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_tacklebox",
+      "file": "illustrated/demo-ilustrasi/prop_tacklebox.png",
+      "w": 391,
+      "h": 271,
+      "anchor": [
+        195,
+        271
+      ],
+      "kind": "prop"
+    }
+  ]
+}

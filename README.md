@@ -7,9 +7,14 @@
 | Video | Compositions | Project | Status |
 |---|---|---|---|
 | 2 Cara Ikat Mata Kail | `KojaKnots`, `KojaKnotsNarrated`, `KojaKnotsV1` | `projects/koja-knots/` | preview |
+| Ombak atau Ikan? (quiz) | `OmbakAtauIkan`, `OmbakAtauIkanNarrated` | `projects/ombak-atau-ikan/` | draft-1c |
+| Demo KOJA Ilustrasi (placeholder art) | `IlluDemo`, `IlluDemoNarrated` | `projects/demo-ilustrasi/` | pipeline test |
 | Cara Baca Warna Senar Multicolor (tips) | `SenarMulticolor`, `SenarMulticolorNarrated` | `projects/cara-baca-warna-senar-multicolor/` | checkpoints for review (`REVIEW.md`) |
 
-New videos come from a GPT package (storyboard JSON + optional VO/assets/reference). The package is saved
+**New videos (from Dec 2026) use the KOJA Ilustrasi style** — start with `/start-koja-motion`; see
+`docs/WORKFLOW_KOJA_MOTION.md`, `docs/STYLE_V3_ILUSTRASI.md`, `docs/GEMINI_PROMPTS.md`, `docs/ASSET_PACKAGE.md`.
+
+Earlier videos came from a GPT package (storyboard JSON + optional VO/assets/reference). The package is saved
 as `projects/<slug>/storyboard.gpt.json`, turned into `project.json` + a scene module, checked
 (`npm run qa:tips` / `npm run qa`), reviewed as checkpoints, and only then rendered with the
 **Render video** workflow (pick the composition).

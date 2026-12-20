@@ -17,7 +17,7 @@ on:
       composition:
         description: 'Composition to render'
         type: choice
-        options: [KojaKnots, KojaKnotsNarrated, KojaKnotsV1, SenarMulticolor, SenarMulticolorNarrated, OmbakAtauIkan, OmbakAtauIkanNarrated]
+        options: [KojaKnots, KojaKnotsNarrated, KojaKnotsV1, SenarMulticolor, SenarMulticolorNarrated, OmbakAtauIkan, OmbakAtauIkanNarrated, IlluDemo, IlluDemoNarrated]
         default: KojaKnots
       tts_provider:
         description: 'Narration source (…Narrated compositions only). google = billable'
@@ -136,6 +136,16 @@ jobs:
         run: |
           npx tsx engine/voiceover/cli.ts plan  --project "$PROJECT" --provider "$TTS_PROVIDER"
           npx tsx engine/voiceover/cli.ts build --project "$PROJECT" --provider "$TTS_PROVIDER" ${{ inputs.enable_sfx && '--sfx' || '' }}
+
+      - name: Ingest illustrated asset package (KOJA Ilustrasi projects only)
+        run: |
+          if [ -d "$PROJECT_DIR/package" ]; then
+            python3 -m pip install --quiet pillow numpy
+            [ -d projects/kit-koja/package ] && python3 scripts/ingest-assets.py kit-koja
+            python3 scripts/ingest-assets.py "$PROJECT_ID"
+          else
+            echo "no asset package for $PROJECT_ID"
+          fi
 
       - name: Geometry / timing QA
         run: npx tsx "$QA_SCRIPT"

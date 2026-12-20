@@ -18,3 +18,6 @@ No audio required for the first preview. Do not change the approved storyboard o
 
 ## Platform safe zones (all videos)
 Follow docs/PLATFORM_SAFE_ZONES.md (values in src/platform/safeZones.ts): dominant title inside y 300–640 and fully visible on frame 0 (grid 3:4 and feed 4:5 crops, Reels top bar); captions and all readable text end at y ≤ 1470 (Reels username/Follow/caption); nothing readable right of x 940 in the lower half (like/comment/share/save). Render a `SafeZone-<Composition>` sheet with the checkpoints.
+
+## House style v3 — KOJA Ilustrasi (new videos, approved Dec 2026)
+New videos use docs/STYLE_V3_ILUSTRASI.md: hand-inked illustration on paper, Bang Koja as in the owner's sample, Gochi Hand type, cut-out animation of Gemini-made assets (docs/GEMINI_PROMPTS.md, docs/ASSET_PACKAGE.md) rendered by src/illustrated/. Workflow: docs/WORKFLOW_KOJA_MOTION.md (`/start-koja-motion`). Voice: Edge by default. Earlier videos keep their own style. Logo: only the approved file (brand_koja.png); otherwise plain-text KOJA.
