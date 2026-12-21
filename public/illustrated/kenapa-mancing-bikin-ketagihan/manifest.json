@@ -1,0 +1,126 @@
+{
+  "project": "kenapa-mancing-bikin-ketagihan",
+  "assets": [
+    {
+      "id": "char_bangkoja_cerita",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/char_bangkoja_cerita.png",
+      "w": 690,
+      "h": 978,
+      "anchor": [
+        345,
+        978
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_cerita_talk",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/char_bangkoja_cerita_talk.png",
+      "w": 690,
+      "h": 978,
+      "anchor": [
+        345,
+        978
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_kesal",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/char_bangkoja_kesal.png",
+      "w": 779,
+      "h": 872,
+      "anchor": [
+        389,
+        872
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_kesal_talk",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/char_bangkoja_kesal_talk.png",
+      "w": 779,
+      "h": 872,
+      "anchor": [
+        389,
+        872
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_pulang_mancing",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/char_bangkoja_pulang_mancing.png",
+      "w": 625,
+      "h": 1035,
+      "anchor": [
+        312,
+        1035
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_pulang_mancing_talk",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/char_bangkoja_pulang_mancing_talk.png",
+      "w": 625,
+      "h": 1035,
+      "anchor": [
+        312,
+        1035
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_santai",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/char_bangkoja_santai.png",
+      "w": 788,
+      "h": 729,
+      "anchor": [
+        394,
+        729
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "char_bangkoja_santai_talk",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/char_bangkoja_santai_talk.png",
+      "w": 788,
+      "h": 729,
+      "anchor": [
+        394,
+        729
+      ],
+      "kind": "char"
+    },
+    {
+      "id": "prop_cooler_kosong",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/prop_cooler_kosong.png",
+      "w": 681,
+      "h": 816,
+      "anchor": [
+        340,
+        816
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_hp",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/prop_hp.png",
+      "w": 354,
+      "h": 786,
+      "anchor": [
+        177,
+        786
+      ],
+      "kind": "prop"
+    },
+    {
+      "id": "prop_pelampung",
+      "file": "illustrated/kenapa-mancing-bikin-ketagihan/prop_pelampung.png",
+      "w": 557,
+      "h": 698,
+      "anchor": [
+        278,
+        698
+      ],
+      "kind": "prop"
+    }
+  ]
+}

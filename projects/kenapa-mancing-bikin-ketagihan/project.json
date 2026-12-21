@@ -38,7 +38,7 @@
    "method": "I",
    "src": [
     0,
-    239
+    314
    ],
    "caption": "Udah zonk, kok besok mancing lagi?",
    "maxStretch": 1.25,
@@ -49,19 +49,135 @@
    },
    "shot": {
     "bg": "bg_kolam_pemancingan",
+    "camera": {
+     "from": [
+      1,
+      540,
+      980
+     ],
+     "to": [
+      1.04,
+      540,
+      1000
+     ]
+    },
+    "vectors": [
+     {
+      "kind": "ellipse",
+      "c": [
+       170,
+       760
+      ],
+      "r": [
+       62,
+       62
+      ],
+      "fill": "#F4B860",
+      "opacity": 0.85,
+      "moves": [
+       {
+        "to": [
+         540,
+         700
+        ],
+        "at": 0,
+        "len": 90
+       },
+       {
+        "to": [
+         900,
+         790
+        ],
+        "at": 90,
+        "len": 100
+       }
+      ]
+     }
+    ],
     "layers": [
      {
       "asset": "char_bangkoja_duduk",
       "at": [
-       700,
-       1290
+       430,
+       1190
       ],
-      "scale": 0.56,
+      "scale": 0.622,
       "anim": [
-       "in:rise@0",
-       "breathe"
+       "breathe",
+       "out:fade@118"
+      ]
+     },
+     {
+      "asset": "prop_cooler_kosong",
+      "at": [
+       760,
+       1215
+      ],
+      "scale": 0.257,
+      "anim": [
+       "in:drop@70",
+       "out:fade@205"
+      ]
+     },
+     {
+      "asset": "char_bangkoja_kesal",
+      "at": [
+       430,
+       1190
+      ],
+      "scale": 0.642,
+      "anim": [
+       "in:pop@118",
+       "out:fade@205"
       ],
       "talk": true
+     },
+     {
+      "asset": "fx_keringat",
+      "at": [
+       620,
+       760
+      ],
+      "scale": 0.277,
+      "anim": [
+       "in:pop@130",
+       "out:fade@205",
+       "wiggle"
+      ]
+     },
+     {
+      "asset": "char_bangkoja_pulang_mancing",
+      "at": [
+       330,
+       1190
+      ],
+      "scale": 0.58,
+      "anim": [
+       "in:slideL@212"
+      ],
+      "talk": true,
+      "moves": [
+       {
+        "to": [
+         470,
+         1190
+        ],
+        "at": 212,
+        "len": 60
+       }
+      ]
+     },
+     {
+      "asset": "fx_seru",
+      "at": [
+       700,
+       760
+      ],
+      "scale": 0.207,
+      "anim": [
+       "in:pop@262",
+       "wiggle"
+      ]
      }
     ],
     "texts": [
@@ -69,17 +185,27 @@
       "text": "Udah *zonk*, kok besok mancing lagi?",
       "role": "title",
       "in": 0
+     },
+     {
+      "text": "Seharian, *nggak dapat* ikan",
+      "role": "caption",
+      "in": 30,
+      "out": 200
+     },
+     {
+      "text": "Besoknya? *Berangkat lagi*",
+      "role": "caption",
+      "in": 214
      }
-    ],
-    "_todo": "Matahari (vektor) bergeser; prop_cooler_kosong; swap → char_bangkoja_kesal + fx_keringat; lalu char_bangkoja_pulang_mancing slide-in (berangkat lagi)"
+    ]
    }
   },
   {
    "id": "S02",
    "method": "I",
    "src": [
-    240,
-    329
+    315,
+    424
    ],
    "caption": "Penjelasan psikologinya",
    "maxStretch": 1.25,
@@ -90,31 +216,60 @@
    },
    "shot": {
     "bg": "bg_kolam_pemancingan",
+    "camera": {
+     "from": [
+      1.04,
+      540,
+      1000
+     ],
+     "to": [
+      1.06,
+      540,
+      1000
+     ]
+    },
     "layers": [
      {
       "asset": "char_bangkoja_nunjuk",
       "at": [
-       700,
-       1290
+       400,
+       1190
       ],
-      "scale": 0.56,
+      "scale": 0.571,
       "anim": [
        "in:rise@0",
        "breathe"
       ],
       "talk": true
+     },
+     {
+      "asset": "fx_seru",
+      "at": [
+       660,
+       760
+      ],
+      "scale": 0.207,
+      "anim": [
+       "in:pop@18",
+       "wiggle"
+      ]
      }
     ],
-    "texts": [],
-    "_todo": "Bang Koja nunjuk ke label; fx_seru pop"
+    "texts": [
+     {
+      "text": "Penjelasan *psikologinya*",
+      "role": "title",
+      "in": 0
+     }
+    ]
    }
   },
   {
    "id": "S03",
    "method": "I",
    "src": [
-    330,
-    614
+    425,
+    854
    ],
    "caption": "1. Hasilnya nggak bisa ditebak",
    "maxStretch": 1.25,
@@ -125,31 +280,121 @@
    },
    "shot": {
     "bg": "bg_dermaga",
+    "camera": {
+     "from": [
+      1,
+      540,
+      980
+     ],
+     "to": [
+      1.05,
+      560,
+      1000
+     ]
+    },
     "layers": [
      {
       "asset": "char_bangkoja_casting",
       "at": [
-       700,
-       1290
+       560,
+       1075
       ],
-      "scale": 0.56,
+      "scale": 0.452,
       "anim": [
        "in:rise@0",
+       "breathe",
+       "out:fade@122"
+      ],
+      "talk": true
+     },
+     {
+      "asset": "prop_cooler_kosong",
+      "at": [
+       830,
+       1060
+      ],
+      "scale": 0.221,
+      "anim": [
+       "in:drop@84",
+       "out:fade@122"
+      ]
+     },
+     {
+      "asset": "char_bangkoja_strike",
+      "at": [
+       580,
+       1075
+      ],
+      "scale": 0.479,
+      "anim": [
+       "in:pop@124",
        "breathe"
       ],
       "talk": true
+     },
+     {
+      "asset": "fx_cipratan",
+      "at": [
+       190,
+       1150
+      ],
+      "scale": 0.31,
+      "anim": [
+       "in:pop@130",
+       "out:fade@260"
+      ]
+     },
+     {
+      "asset": "fx_kilau",
+      "at": [
+       860,
+       860
+      ],
+      "scale": 0.236,
+      "anim": [
+       "in:pop@170",
+       "float"
+      ]
      }
     ],
-    "texts": [],
-    "_todo": "casting → prop_cooler_kosong (zonk) → char_bangkoja_strike + fx_cipratan"
+    "texts": [
+     {
+      "text": "1. Hasilnya nggak bisa *ditebak*",
+      "role": "title",
+      "in": 0
+     },
+     {
+      "text": "Kadang *zonk*…",
+      "role": "caption",
+      "in": 84,
+      "out": 122
+     },
+     {
+      "text": "…kadang *strike!*",
+      "role": "caption",
+      "in": 126,
+      "out": 160
+     },
+     {
+      "text": "Hadiah *acak* paling bikin nagih",
+      "role": "caption",
+      "in": 166,
+      "out": 305
+     },
+     {
+      "text": "Pasti dapat? Malah *cepat bosan*",
+      "role": "caption",
+      "in": 312
+     }
+    ]
    }
   },
   {
    "id": "S04",
    "method": "I",
    "src": [
-    615,
-    854
+    855,
+    1144
    ],
    "caption": "2. Nunggunya aja udah bikin senang",
    "maxStretch": 1.25,
@@ -160,31 +405,169 @@
    },
    "shot": {
     "bg": "bg_kolam_pemancingan",
+    "camera": {
+     "from": [
+      1,
+      540,
+      980
+     ],
+     "to": [
+      1.04,
+      540,
+      990
+     ]
+    },
+    "vectors": [
+     {
+      "kind": "ellipse",
+      "c": [
+       770,
+       900
+      ],
+      "r": [
+       165,
+       165
+      ],
+      "fill": "#BCD3D6",
+      "stroke": "#151515",
+      "width": 6,
+      "in": 8,
+      "front": false
+     },
+     {
+      "kind": "path",
+      "d": "M640 1030 L 560 1110",
+      "stroke": "#151515",
+      "width": 5,
+      "in": 8
+     }
+    ],
     "layers": [
      {
       "asset": "char_bangkoja_duduk",
       "at": [
-       700,
-       1290
+       330,
+       1190
       ],
-      "scale": 0.56,
+      "scale": 0.622,
       "anim": [
        "in:rise@0",
+       "breathe",
+       "out:fade@196"
+      ],
+      "talk": true
+     },
+     {
+      "asset": "prop_pelampung",
+      "at": [
+       770,
+       1010
+      ],
+      "scale": 0.358,
+      "anim": [
+       "in:pop@10",
+       "bob"
+      ],
+      "moves": [
+       {
+        "to": [
+         770,
+         1040
+        ],
+        "at": 104,
+        "len": 4
+       },
+       {
+        "to": [
+         770,
+         1010
+        ],
+        "at": 110,
+        "len": 6
+       },
+       {
+        "to": [
+         770,
+         1045
+        ],
+        "at": 122,
+        "len": 4
+       },
+       {
+        "to": [
+         770,
+         1010
+        ],
+        "at": 128,
+        "len": 8
+       }
+      ]
+     },
+     {
+      "asset": "fx_seru",
+      "at": [
+       520,
+       760
+      ],
+      "scale": 0.191,
+      "anim": [
+       "in:pop@112",
+       "out:fade@196",
+       "wiggle"
+      ]
+     },
+     {
+      "asset": "char_bangkoja_jempol",
+      "at": [
+       330,
+       1190
+      ],
+      "scale": 0.504,
+      "anim": [
+       "in:pop@198",
        "breathe"
       ],
       "talk": true
+     },
+     {
+      "asset": "fx_hati",
+      "at": [
+       520,
+       780
+      ],
+      "scale": 0.498,
+      "anim": [
+       "in:pop@206",
+       "float"
+      ]
      }
     ],
-    "texts": [],
-    "_todo": "Close-up prop_pelampung ngedut (bob kecil) di air; fx_seru; Bang Koja tegang (mikir)"
+    "texts": [
+     {
+      "text": "2. Nunggunya aja udah bikin *senang*",
+      "role": "title",
+      "in": 0
+     },
+     {
+      "text": "Pelampung *ngedut*, jantung deg-degan",
+      "role": "caption",
+      "in": 100,
+      "out": 192
+     },
+     {
+      "text": "Berharap aja udah *enak*",
+      "role": "caption",
+      "in": 200
+     }
+    ]
    }
   },
   {
    "id": "S05",
    "method": "I",
    "src": [
-    855,
-    1109
+    1145,
+    1449
    ],
    "caption": "3. Nyaris dapat bikin makin penasaran",
    "maxStretch": 1.25,
@@ -195,31 +578,128 @@
    },
    "shot": {
     "bg": "bg_perahu",
+    "camera": {
+     "from": [
+      1,
+      540,
+      980
+     ],
+     "to": [
+      1.04,
+      540,
+      990
+     ]
+    },
     "layers": [
      {
       "asset": "char_bangkoja_menggulung",
       "at": [
-       700,
-       1290
+       380,
+       1190
       ],
-      "scale": 0.56,
+      "scale": 0.562,
       "anim": [
        "in:rise@0",
+       "breathe",
+       "out:fade@150"
+      ],
+      "talk": true
+     },
+     {
+      "asset": "prop_ikan_kakap",
+      "at": [
+       790,
+       1080
+      ],
+      "scale": 0.289,
+      "anim": [
+       "in:pop@60",
+       "out:fade@132",
+       "wiggle"
+      ],
+      "moves": [
+       {
+        "to": [
+         800,
+         960
+        ],
+        "at": 96,
+        "len": 14
+       },
+       {
+        "to": [
+         860,
+         1110
+        ],
+        "at": 112,
+        "len": 18
+       }
+      ]
+     },
+     {
+      "asset": "fx_cipratan",
+      "at": [
+       860,
+       1130
+      ],
+      "scale": 0.31,
+      "anim": [
+       "in:pop@118",
+       "out:fade@200"
+      ]
+     },
+     {
+      "asset": "char_bangkoja_cerita",
+      "at": [
+       470,
+       1190
+      ],
+      "scale": 0.573,
+      "anim": [
+       "in:pop@152",
        "breathe"
       ],
       "talk": true
+     },
+     {
+      "asset": "fx_keringat",
+      "at": [
+       680,
+       720
+      ],
+      "scale": 0.252,
+      "anim": [
+       "in:pop@170",
+       "wiggle"
+      ]
      }
     ],
-    "texts": [],
-    "_todo": "Ikan lepas (prop_ikan_kakap terlempar + fx_cipratan) → char_bangkoja_cerita + fx_keringat"
+    "texts": [
+     {
+      "text": "3. Nyaris dapat bikin makin *penasaran*",
+      "role": "title",
+      "in": 0
+     },
+     {
+      "text": "Umpan dicolek, ikan *lepas*",
+      "role": "caption",
+      "in": 56,
+      "out": 150
+     },
+     {
+      "text": "Bukan kalah: *tinggal dikit lagi*",
+      "role": "caption",
+      "in": 156
+     }
+    ]
    }
   },
   {
    "id": "S06",
    "method": "I",
    "src": [
-    1110,
-    1349
+    1450,
+    1699
    ],
    "caption": "4. Pikiran dapat istirahat",
    "maxStretch": 1.25,
@@ -230,14 +710,111 @@
    },
    "shot": {
     "bg": "bg_pantai",
+    "camera": {
+     "from": [
+      1,
+      540,
+      970
+     ],
+     "to": [
+      1.06,
+      520,
+      990
+     ]
+    },
+    "vectors": [
+     {
+      "kind": "ellipse",
+      "c": [
+       830,
+       800
+      ],
+      "r": [
+       70,
+       70
+      ],
+      "fill": "#F4B860",
+      "opacity": 0.85,
+      "in": 0
+     },
+     {
+      "kind": "path",
+      "d": "M90 820 C 160 790 220 850 300 815",
+      "stroke": "#151515",
+      "width": 5,
+      "opacity": 0.55,
+      "draw": [
+       96,
+       26
+      ],
+      "front": true
+     },
+     {
+      "kind": "path",
+      "d": "M60 900 C 140 870 200 930 290 895",
+      "stroke": "#151515",
+      "width": 5,
+      "opacity": 0.55,
+      "draw": [
+       106,
+       26
+      ],
+      "front": true
+     },
+     {
+      "kind": "path",
+      "d": "M120 980 C 180 955 230 1000 300 975",
+      "stroke": "#151515",
+      "width": 5,
+      "opacity": 0.55,
+      "draw": [
+       116,
+       26
+      ],
+      "front": true
+     }
+    ],
     "layers": [
+     {
+      "asset": "prop_tas",
+      "at": [
+       790,
+       1215
+      ],
+      "scale": 0.31,
+      "anim": [
+       "in:rise@6"
+      ]
+     },
+     {
+      "asset": "prop_hp",
+      "at": [
+       790,
+       820
+      ],
+      "scale": 0.293,
+      "anim": [
+       "in:pop@14",
+       "out:fade@86"
+      ],
+      "moves": [
+       {
+        "to": [
+         790,
+         1110
+        ],
+        "at": 60,
+        "len": 22
+       }
+      ]
+     },
      {
       "asset": "char_bangkoja_santai",
       "at": [
-       700,
-       1290
+       380,
+       1190
       ],
-      "scale": 0.56,
+      "scale": 0.645,
       "anim": [
        "in:rise@0",
        "breathe"
@@ -245,16 +822,32 @@
       "talk": true
      }
     ],
-    "texts": [],
-    "_todo": "prop_hp drop ke prop_tas; fx_gerak angin; matahari senja (vektor); drift kamera"
+    "texts": [
+     {
+      "text": "4. Pikiran dapat *istirahat*",
+      "role": "title",
+      "in": 0
+     },
+     {
+      "text": "HP masuk *tas*",
+      "role": "caption",
+      "in": 40,
+      "out": 120
+     },
+     {
+      "text": "Cuma air sama *angin*",
+      "role": "caption",
+      "in": 124
+     }
+    ]
    }
   },
   {
    "id": "S07",
    "method": "I",
    "src": [
-    1350,
-    1544
+    1700,
+    1919
    ],
    "caption": "Zonk = alasan buat balik lagi",
    "maxStretch": 1.25,
@@ -265,31 +858,88 @@
    },
    "shot": {
     "bg": "bg_batu_pemecah_ombak",
+    "camera": {
+     "from": [
+      1,
+      540,
+      980
+     ],
+     "to": [
+      1.05,
+      540,
+      990
+     ]
+    },
+    "vectors": [
+     {
+      "kind": "ellipse",
+      "c": [
+       830,
+       780
+      ],
+      "r": [
+       70,
+       70
+      ],
+      "fill": "#F4B860",
+      "opacity": 0.85,
+      "in": 0
+     }
+    ],
     "layers": [
      {
       "asset": "char_bangkoja_berdiri_joran",
       "at": [
-       700,
-       1290
+       470,
+       1190
       ],
-      "scale": 0.56,
+      "scale": 0.448,
       "anim": [
        "in:rise@0",
-       "breathe"
+       "breathe",
+       "sway"
       ],
       "talk": true
+     },
+     {
+      "asset": "fx_kilau",
+      "at": [
+       720,
+       760
+      ],
+      "scale": 0.257,
+      "anim": [
+       "in:pop@120",
+       "float"
+      ]
      }
     ],
-    "texts": [],
-    "_todo": "Matahari senja (vektor); sway joran"
+    "texts": [
+     {
+      "text": "Zonk = alasan buat *balik lagi*",
+      "role": "title",
+      "in": 0
+     },
+     {
+      "text": "Bukan alasan *berhenti*",
+      "role": "caption",
+      "in": 20,
+      "out": 110
+     },
+     {
+      "text": "Besok *balik lagi*",
+      "role": "caption",
+      "in": 116
+     }
+    ]
    }
   },
   {
    "id": "S08",
    "method": "I",
    "src": [
-    1545,
-    1709
+    1920,
+    2084
    ],
    "caption": "Atur waktu, di rumah ada yang nunggu",
    "maxStretch": 1.25,
@@ -300,53 +950,132 @@
    },
    "shot": {
     "bg": "bg_dermaga",
+    "camera": {
+     "from": [
+      1,
+      540,
+      980
+     ],
+     "to": [
+      1.03,
+      540,
+      990
+     ]
+    },
+    "vectors": [
+     {
+      "kind": "ellipse",
+      "c": [
+       820,
+       840
+      ],
+      "r": [
+       66,
+       66
+      ],
+      "fill": "#F4B860",
+      "opacity": 0.85,
+      "in": 0,
+      "moves": [
+       {
+        "to": [
+         820,
+         900
+        ],
+        "at": 0,
+        "len": 160
+       }
+      ]
+     }
+    ],
     "layers": [
      {
       "asset": "char_bangkoja_pulang_mancing",
       "at": [
-       700,
-       1290
+       380,
+       1075
       ],
-      "scale": 0.56,
+      "scale": 0.454,
       "anim": [
-       "in:rise@0",
-       "breathe"
+       "in:rise@0"
       ],
-      "talk": true
+      "talk": true,
+      "moves": [
+       {
+        "to": [
+         1300,
+         1075
+        ],
+        "at": 96,
+        "len": 66
+       }
+      ]
+     },
+     {
+      "asset": "fx_hati",
+      "at": [
+       300,
+       800
+      ],
+      "scale": 0.452,
+      "anim": [
+       "in:pop@40",
+       "float"
+      ]
      }
     ],
-    "texts": [],
-    "_todo": "Bang Koja jalan keluar frame (slide); matahari rendah (vektor)"
+    "texts": [
+     {
+      "text": "Atur waktu, di rumah ada yang *nunggu*",
+      "role": "title",
+      "in": 0
+     }
+    ]
    }
   },
   {
    "id": "END",
    "method": "I",
    "src": [
-    1710,
-    1799
+    2085,
+    2174
    ],
    "caption": "KOJA Fishing",
    "maxStretch": 1.25,
    "shot": {
-    "bg": "bg_dermaga",
     "layers": [
      {
       "asset": "char_bangkoja_jempol",
       "at": [
-       700,
-       1290
+       540,
+       1240
       ],
-      "scale": 0.56,
+      "scale": 0.504,
       "anim": [
-       "in:rise@0",
+       "in:pop@0",
        "breathe"
+      ]
+     },
+     {
+      "asset": "fx_kilau",
+      "at": [
+       760,
+       760
       ],
-      "talk": false
+      "scale": 0.257,
+      "anim": [
+       "in:pop@10",
+       "float"
+      ]
      }
     ],
-    "texts": [],
-    "_todo": "Penutup KOJA, logo dari Logo layer; fx_kilau"
+    "texts": [
+     {
+      "text": "Follow *KOJA* buat cerita mancing lainnya",
+      "role": "title",
+      "in": 0
+     }
+    ]
    }
   }
  ]

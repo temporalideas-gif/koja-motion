@@ -30,11 +30,13 @@ export const NARRATED_OMBAK_PATH = `voiceover/${PROJECT_OMBAK.id}/timeline.json`
 // --- KOJA Ilustrasi (style v3) projects: rendered by src/illustrated/IllustratedVideo.tsx ---
 import projectDemoIllu from '../projects/demo-ilustrasi/project.json';
 import projectJembatan from '../projects/3-titik-ikan-jembatan/project.json';
+import projectZonk from '../projects/kenapa-mancing-bikin-ketagihan/project.json';
 import type {IlluProject} from './illustrated/types';
 /** Add new illustrated projects here (composition id → project). */
 export const ILLUSTRATED: {comp: string; project: IlluProject}[] = [
   {comp: 'IlluDemo', project: projectDemoIllu as unknown as IlluProject},
   {comp: 'TitikIkanJembatan', project: projectJembatan as unknown as IlluProject},
+  {comp: 'ZonkMancingLagi', project: projectZonk as unknown as IlluProject},
 ];
 export const illuTimeline = (p: IlluProject): ResolvedTimeline => solveTimeline(p as unknown as ProjectSpec);
 export const illuNarratedPath = (p: IlluProject) => `voiceover/${p.id}/timeline.json`;
