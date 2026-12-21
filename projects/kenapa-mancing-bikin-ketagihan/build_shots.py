@@ -75,7 +75,7 @@ SHOTS = {
                  moves=[mv((470, GROUND), 212, 60)]),
             L('fx_seru', (700, 760), 130, ('in:pop@262', 'wiggle')),
         ],
-        'texts': [title('Udah *zonk*, kok besok mancing lagi?', 0),
+        'texts': [title('Udah *ZONK*, kok besok mancing lagi?', 0),
                   cap('Seharian, *nggak dapat* ikan', 30, 200), cap('Besoknya? *Berangkat lagi*', 214)],
     },
     'S02': {
@@ -97,7 +97,7 @@ SHOTS = {
             L('fx_kilau', (860, 860), 110, ('in:pop@170', 'float')),
         ],
         'texts': [title('1. Hasilnya nggak bisa *ditebak*', 0),
-                  cap('Kadang *zonk*…', 84, 122), cap('…kadang *strike!*', 126, 160),
+                  cap('Kadang *ZONK*…', 84, 122), cap('…kadang *strike!*', 126, 160),
                   cap('Hadiah *acak* paling bikin nagih', 166, 305), cap('Pasti dapat? Malah *cepat bosan*', 312)],
     },
     # 2. Anticipation: close-up float twitches twice, heart rate, hoping already feels good.
@@ -153,7 +153,7 @@ SHOTS = {
         'vectors': [sun((830, 780), 70, i=0)],
         'layers': [char('char_bangkoja_berdiri_joran', 470, anim=('in:rise@0', 'breathe', 'sway'), h=600),
                    L('fx_kilau', (720, 760), 120, ('in:pop@120', 'float'))],
-        'texts': [title('Zonk = alasan buat *balik lagi*', 0),
+        'texts': [title('ZONK = alasan buat *balik lagi*', 0),
                   cap('Bukan alasan *berhenti*', 20, 110), cap('Besok *balik lagi*', 116)],
     },
     'S08': {

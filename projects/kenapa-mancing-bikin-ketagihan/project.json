@@ -182,7 +182,7 @@
     ],
     "texts": [
      {
-      "text": "Udah *zonk*, kok besok mancing lagi?",
+      "text": "Udah *ZONK*, kok besok mancing lagi?",
       "role": "title",
       "in": 0
      },
@@ -364,7 +364,7 @@
       "in": 0
      },
      {
-      "text": "Kadang *zonk*…",
+      "text": "Kadang *ZONK*…",
       "role": "caption",
       "in": 84,
       "out": 122
@@ -916,7 +916,7 @@
     ],
     "texts": [
      {
-      "text": "Zonk = alasan buat *balik lagi*",
+      "text": "ZONK = alasan buat *balik lagi*",
       "role": "title",
       "in": 0
      },
